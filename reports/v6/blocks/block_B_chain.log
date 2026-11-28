@@ -1,0 +1,105 @@
+== 00 base board adc6548, refilled (reference numbers)
+   drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 76; unconnected 76; parity 0
+   B: open inside 8, open with one end in B 5, DRC errors 0 (-), dangling 3
+     open inside by net: ISOGND 4, 3V3_ISO 1, 5V_ISOL 1, INU_SHUNT2 1, ISO_AFE_SDM_RAW_VOLTAGE 1
+        Pad 2 [ISOGND] of C162 on B.Cu @(-98.37,44.29) | Pad 1 [ISOGND] of C37 on B.Cu @(-94.03,60.77)
+        Pad 5 [ISOGND] of U4 on B.Cu @(-94.06,61.91) | Pad 1 [ISOGND] of C37 on B.Cu @(-94.03,60.77)
+        PTH pad 2 [ISOGND] of U30 @(-58.25,50.12) | Pad 1 [ISOGND] of C37 on B.Cu @(-94.03,60.77)
+        Track [ISOGND] on In1.Cu, length 10.5184 mm @(-62.57,11.73) | PTH pad 2 [ISOGND] of U30 @(-58.25,50.12)
+        Pad 8 [3V3_ISO] of U4 on B.Cu @(-94.06,65.72) | Pad 2 [3V3_ISO] of C37 on B.Cu @(-93.07,60.77)
+        PTH pad 1 [5V_ISOL] of U30 @(-58.25,47.58) | Pad 1 [5V_ISOL] of C162 on B.Cu @(-99.92,44.29)
+        PTH pad 4 [INU_SHUNT2] of U30 @(-58.25,55.20) | Track [INU_SHUNT2] on F.Cu, length 4.1500 mm @(-62.40,58.20)
+        PTH pad 6 [ISO_AFE_SDM_RAW_VOLTAGE] of U30 @(-58.25,60.28) | Track [ISO_AFE_SDM_RAW_VOLTAGE] on In3.Cu, length 2.7577 mm @(-90.20,58.80)
+     open one end in B: 3V3_ISO 1, /05 VSI/INDUCTOR_OUTPUT 1, 5V_ISOL 1, INU_ADCLK 1, MDATA_INU 1
+        Pad 2 [3V3_ISO] of C37 on B.Cu @(-93.07,60.77) | Via [3V3_ISO] on F.Cu - B.Cu @(66.34,38.73)
+        Pad 2 [/05 VSI/INDUCTOR_OUTPUT] of R62 on B.Cu @(-20.07,48.00) | Zone 'Proteus B.Cu pour 14' [/05 VSI/INDUCTOR_OUTPUT] on B.Cu, priorit @(-77.44,69.59)
+        Pad 1 [5V_ISOL] of C155 on F.Cu @(8.50,43.73) | PTH pad 1 [5V_ISOL] of U30 @(-58.25,47.58)
+        Track [INU_ADCLK] on B.Cu, length 0.5000 mm @(74.00,45.50) | Pad 7 [INU_ADCLK] of U4 on B.Cu @(-94.06,64.45)
+        Track [MDATA_INU] on B.Cu, length 2.2000 mm @(64.90,41.15) | Pad 2 [MDATA_INU] of R50 on B.Cu @(-96.58,64.53)
+      track_dangling Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 2.3556 mm @(-56.70,40.40)
+      track_dangling Track [INU_SHUNT2] on F.Cu, length 4.1500 mm @(-62.40,58.20)
+      track_dangling Track [ISO_AFE_SDM_RAW_VOLTAGE] on In3.Cu, length 2.7577 mm @(-90.20,58.80)
+   islands: 72 pour layers, 76 islands
+   domain_gaps: OK
+   check_layout: OK
+   assign_nets: after zone fill: 346 groups, 0 shorts, 0 orphans, 0 opens, 0 items with a foreign net; 41 v5 opens pending GUI layout
+   assign_nets: OK (report reports/assign_nets.txt)
+   block_B_hv: 23 pairs closer than the HV rule in B
+== 10 design -> CSV (drawn on the refilled base: geo.Ctx reads the pour fills)
+   dead copper: 2 tracks
+   INU_SHUNT2 kept In3 via to U30-4: 5.4 mm on F.Cu
+   ISO_AFE_SDM_RAW_VOLTAGE R94-2 via to U30-6: 32.6 mm on In3.Cu
+   /05 VSI/INDUCTOR_OUTPUT pour 14 tongue to the D port: 34.5 mm on B.Cu
+   /05 VSI/INDUCTOR_OUTPUT straight onto the port: 3.0 mm on B.Cu
+   ISOGND U4-5 to C37-1: 1.1 mm on B.Cu
+   via 3V3_ISO at (-95.6, 66.5) with a stub to U4-8
+   via INU_ADCLK at (-95.5, 65.1) with a stub to U4-7
+   via MDATA_INU at (-97.3, 65.0) with a stub to R50-2
+   via ISOGND at (-95.3, 61.0) with a stub to C37-1
+   via 3V3_ISO at (-93.6, 59.8) with a stub to C37-2
+   3V3_ISO C37-2 via to U4-8 via: 7.5 mm on In4.Cu
+   ISOGND C162-2 to its via: 1.2 mm on B.Cu
+   5V_ISOL C162-1 to its via: 1.2 mm on B.Cu
+   ISOGND C37-1 via to C162-2 via, west of the ISO_AFE_SDM_RAW_VOLTAGE via: 16.9 mm on In3.Cu
+   ISOGND C162-2 via to U30-2: 41.8 mm on In4.Cu
+   ISOGND into U30-2 from the north: 4.4 mm on In4.Cu
+   5V_ISOL C162-1 via to the J9 / J7 gap: 34.3 mm on In4.Cu
+   5V_ISOL J9 / J7 gap to U30-1, west of U30-2: 14.6 mm on In4.Cu
+   5V_ISOL U30-1 to the D2 port: 21.6 mm on In4.Cu
+   5V_ISOL U30-1 to the D2 port: straight onto the port: 3.0 mm on In4.Cu
+   column slack 0.167 mm: MDATA_INU (-55.322, 63.9) -> (-53.997, 55.9); INU_ADCLK (-55.051, 64.3) -> (-53.743, 56.4); 3V3_ISO (-54.781, 64.7) -> (-53.49, 56.9)
+   3V3_ISO U4 side via to the column: 47.7 mm on In4.Cu
+   3V3_ISO down the column and east onto the D port: 23.4 mm on In4.Cu
+   INU_ADCLK U4 side via to the column: 60.9 mm on In4.Cu
+   INU_ADCLK down the column and east onto the D port: 23.8 mm on In4.Cu
+   MDATA_INU U4 side via to the column: 60.7 mm on In4.Cu
+   MDATA_INU down the column and east onto the D port: 24.1 mm on In4.Cu
+   ISOGND U30-2 to the relay group's ISOGND via (F's port): 42.3 mm on In3.Cu
+   fill keep-outs: 3 (F.Cu 1, B.Cu 2)
+   block_B_make: {'pad': 12, 'needtrack': 3, 'needvia': 3, 'needzone': 6, 'deadtrack': 2, 'track': 92, 'via': 7, 'keepout': 3} -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/tools/v6/route/block_B_copper.csv
+   block_B_make: dev board /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/build/blockB/make.kicad_pcb
+== 20 replay on a fresh adc6548 board
+   block_B: 12 pads checked: all at their positions with their nets
+   block_B: 12 kept items (tracks, vias, zones) the new copper joins or keeps: all present
+   block_B: dead kept copper deleted: 2 tracks, 0 vias; 0 tracks shortened
+   block_B: added 92 tracks, 7 vias (locked), 0 copper zones, 3 fill keep-outs; no part moves
+   block_B: saved /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/build/blockB/replay.kicad_pcb
+   same: 5529 / 5529 tracks + vias; only in A 0, only in B 0; zones 132 / 132, only in A 0, only in B 0; footprints differing 0 []
+   (second run refuses: block_B: 5 listed item(s) not found (not the adc6548 board, or B applied already); nothing saved)
+== 30 checks on the replayed board (refilled)
+   drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 79; unconnected 68; parity 0
+   B: open inside 0, open with one end in B 5, DRC errors 0 (-), dangling 6
+     open inside by net: 
+     open one end in B: 3V3_ISO 1, /05 VSI/INDUCTOR_OUTPUT 1, 5V_ISOL 1, INU_ADCLK 1, MDATA_INU 1
+        Track [3V3_ISO] on F.Cu, length 1.4686 mm @(66.72,40.15) | Track [3V3_ISO] on In4.Cu, length 15.4900 mm @(-53.49,56.90)
+        Pad 2 [/05 VSI/INDUCTOR_OUTPUT] of R62 on B.Cu @(-20.07,48.00) | Track [/05 VSI/INDUCTOR_OUTPUT] on B.Cu, length 3.0000 mm @(-41.00,57.60)
+        Pad 1 [5V_ISOL] of C155 on F.Cu @(8.50,43.73) | Track [5V_ISOL] on In4.Cu, length 3.0000 mm @(-41.00,40.60)
+        Track [INU_ADCLK] on In4.Cu, length 15.7430 mm @(-53.74,56.40) | Track [INU_ADCLK] on B.Cu, length 0.5000 mm @(74.00,45.50)
+        Track [MDATA_INU] on In4.Cu, length 15.9970 mm @(-54.00,55.90) | Track [MDATA_INU] on B.Cu, length 2.2000 mm @(64.90,41.15)
+      track_dangling Track [3V3_ISO] on In4.Cu, length 15.4900 mm @(-53.49,56.90)
+      track_dangling Track [/05 VSI/INDUCTOR_OUTPUT] on B.Cu, length 3.0000 mm @(-41.00,57.60)
+      track_dangling Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 2.3556 mm @(-56.70,40.40)
+      track_dangling Track [5V_ISOL] on In4.Cu, length 3.0000 mm @(-41.00,40.60)
+      track_dangling Track [INU_ADCLK] on In4.Cu, length 15.7430 mm @(-53.74,56.40)
+      track_dangling Track [MDATA_INU] on In4.Cu, length 15.9970 mm @(-54.00,55.90)
+   islands: 72 pour layers, 76 islands; none worse than the base
+   domain_gaps: OK
+   check_layout: OK
+   assign_nets: after zone fill: 338 groups, 0 shorts, 0 orphans, 0 opens, 0 items with a foreign net; 39 v5 opens pending GUI layout
+   assign_nets: OK (report reports/assign_nets.txt)
+   block_B_hv: 11 pairs closer than the HV rule in B, 0 with block B copper, 11 on the base board
+== 40 renders of B
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_In1.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_In4.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_sense_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_sense_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_sense_In1.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_sense_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_sense_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B/B_sense_In4.Cu.png
+== 50 rows for lib/v6_copper.csv
+   block_B_rows: 96 unrouted rows, 5 area rows -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a6997a638c6809fed/reports/v6/blocks/block_B_copper_rows.csv
