@@ -16,8 +16,9 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
   1. Done 2026-11-28 as step 9 (`tools/v6/v6_9_block_a_tweaks.py`, report `reports/v6/v6_9_block_a_tweaks.md`, check_all
      passes): C64 turned (no via saved, MDAT blocks it; 3 mm less VCC path), R90 0.2 mm south (2.52 mm), PGND pour 7
      at 2.5 mm (also fixes C79-1), R48 turned and moved 1.8 mm north (one B.Cu zone to FILTER_OUT1 instead of the
-     12-via field, -12 vias), SW_INV_B / SW_AFE_1 in `hv.py` + `hv_clearances.json`. Open proposals: a wider LEMOUT
-     feed to R48 pad 3 (full choke current on a 2 mm track today); one more fill keep-out (pour 24, at C64's via).
+     12-via field, -12 vias), SW_INV_B / SW_AFE_1 in `hv.py` + `hv_clearances.json`. Step 10 (2026-11-28, user: "go
+     with the recommended widenings"): a 4.6 ... 5.6 mm LEMOUT zone on B.Cu along the 2 mm feed to R48 pad 3
+     (`tools/v6/v6_10_lemout_feed.py`); step 9's extra fill keep-out at C64's via accepted. check_all passes.
   2. Block B (west of F, inverter side: CM3, J7S / J10 links, U30 / R91 sense). Brief as for A, with A's lessons:
      helpers link `tools/p2k` from the main checkout, never let `chain.sh` overwrite the board, deliver area rows
      for `lib/v6_copper.csv` (one per new run + one per deleted v4 piece), check the 2.5 mm HV rule with a

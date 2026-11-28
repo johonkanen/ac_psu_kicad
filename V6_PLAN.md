@@ -462,3 +462,7 @@ approved as a follow-up step.
 **Step 9 (2026-11-28, `tools/v6/v6_9_block_a_tweaks.py`):** the four block A part changes the user approved (C64 180°,
 R90 0.2 mm south, PGND pour 7 clearance 2.5 mm, R48 turned to -90° and moved 1.8 mm north so pad 4 sits under
 FILTER_OUT1), and SW_INV_B / SW_AFE_1 in `tools/v6/route/hv.py`. 76 open, check_all passes.
+
+**Step 10 (2026-11-28, `tools/v6/v6_10_lemout_feed.py`, user: "go with the recommended widenings"):** LEMOUT zone on
+B.Cu along the 2 mm track from C21-1 east around FILTER_OUT1 to R48 pad 3 (full choke current), one priority above
+LEMOUT pour 10; no new high-voltage pairs. Step 9's fill keep-out at C64's via accepted.

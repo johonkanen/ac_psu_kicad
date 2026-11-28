@@ -284,3 +284,5 @@ unrouted,*,-27.77,-82.55,-27.27,-78.25,,"v6 step 9 (tools/v6/v6_9_block_a_tweaks
 unrouted,*,-29.25,-79.65,-28.23,-78.25,,"v6 step 9 (tools/v6/v6_9_block_a_tweaks.py): new VCC copper on B.Cu"
 unrouted,*,-29.33,-79.73,-28.67,-79.07,,"v6 step 9 (tools/v6/v6_9_block_a_tweaks.py): new VCC via"
 area,F.Cu,-31.81,-82.21,-26.19,-76.59,,"v6 step 9 (tools/v6/v6_9_block_a_tweaks.py): fill keep-out 'v6 step 9 HV keep-out F.Cu 1' (an HV pour loses copper inside it)"
+unrouted,*,-44.50,-46.50,-24.00,-41.50,,v6 step 10: LEMOUT feed zone to R48 pad 3, leg east of C21-1 (user 2026-11-28)
+unrouted,*,-35.40,-65.85,-24.00,-41.50,,v6 step 10: LEMOUT feed zone to R48 pad 3, the legs down along x -27 and into the pad (one box: the fill is one cluster)
