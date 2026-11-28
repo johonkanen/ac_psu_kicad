@@ -458,3 +458,7 @@ inside A closed by script (AFE sense side 2, AFE_CHOKE1 zones and via field, fau
 run redrawn); ports to C on x = -2 (15V -48.6 In4, GND -49.86 In1, VCC -52.4 In4, 5V -53.6 In4); no B / G ports.
 User 2026-11-27: the 15 fill keep-outs stay; C64 180°, R90 0.2 mm, PGND pour 7 at 2.5 mm and R48 rotated are
 approved as a follow-up step.
+
+**Step 9 (2026-11-28, `tools/v6/v6_9_block_a_tweaks.py`):** the four block A part changes the user approved (C64 180°,
+R90 0.2 mm south, PGND pour 7 clearance 2.5 mm, R48 turned to -90° and moved 1.8 mm north so pad 4 sits under
+FILTER_OUT1), and SW_INV_B / SW_AFE_1 in `tools/v6/route/hv.py`. 76 open, check_all passes.

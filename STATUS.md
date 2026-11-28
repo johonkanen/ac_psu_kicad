@@ -4,7 +4,7 @@
 
 Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see there; v5 step 13: PE6 / PE7 accepted as they are; v5 step 12: PE screw holes 3.0 mm; v5 step 11: cable ties removed, blade tabs for the DAB wires; v5 step 10: spare isolator U17 removed); 2026-11-18 (v5 step 9: aux flyback area placed; v5 step 8: aux flyback on the EEL19 with the SMD controller ICE5AR0680AG; v5 step 7: aux flyback controller ICE5AR0680BZS; v5 step 6: DC bus wire link past J11); 2026-11-17 (v5 step 5: card-area placement revision 2, routing open); 2026-11-15 (v5 steps 3–4: six layers, card area placed in three isolated domains, routing open); 2026-11-15 (BOM complete, REF3125 for REF3025); 2026-11-12 (v5 passives: JLC codes in fab/jlc_bom.csv); 2026-11-09 (v5 step 2: refdes AFE_OUT1, FILTER_IN1, FILTER_OUT1 so the GUI "Update PCB from Schematic" works); 2026-11-05 (v5 step 1: aux flyback + CTRL isolation in the schematic, board staged for the GUI layout); 2026-11-05 (v4 fix 16: pours without holes, KiCad clearances, domain DRC rules); 2026-11-01 (v4 fix 15: cable-tie anchors at 8 soldered lead pins; user confirmed IEC 61010-1 and the 5.0 / 2.5 mm spacing); 2026-10-31 (v4 fix 13/14 on branch `v4-terminals`: M4 terminals on 7 lead connections, insulation spacing P-I 5.0 mm / P,I-PE 2.5 mm; tools/v4/domain_gaps.py in check_all); 2026-10-30 (v4 fix 11/12: measurement filters from reports/noise, AMC1306M05 in the BOM); 2026-10-29: U8 → K7805-2000R3 with C93/C94, fix 10; user answers to the JLC questions recorded; v5 aux flyback planned, decisions taken except D4; board frozen, edited by tools/v4/fix_*.py)
 
-## Where the work stopped (end of session 2026-11-27)
+## Where the work stopped (2026-11-28, updated during the session)
 
 - **State:** `v6-baseboard` (not pushed; the user pushes) = steps 5 / 5c (inductor holes, SW landings J7S / J5S) +
   blocks E, F, A of the block routing (V6_PLAN §16) replayed on top. **76 connections open** on the board (88 at the
@@ -13,11 +13,11 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
   filter / sense, 0 open inside, 15 fill keep-outs approved by the user). Reports in `reports/v6/blocks/block_*.md`;
   helper branches `block-E`, `block-F`, `block-A` (merged, worktrees under `~/dev/ac_psu_kicad/.claude/worktrees/`).
 - **Next, in order:**
-  1. Block A follow-ups approved by the user 2026-11-27 (all four): rotate C64 180°, move R90 0.2 mm (2.32 mm gap
-     to R20-3), PGND pour 7 clearance 2.5 mm (2.0 mm gap to DC+ pour 5), rotate R48 (short B.Cu choke-current link
-     instead of the 12-via field). As one numbered step on top of the integrated board, with block A's copper at
-     those parts redrawn (hand to a helper with `reports/v6/blocks/block_A.md`). Also add SW_INV_B / SW_AFE_1 to
-     `tools/v6/route/hv.py` (block A proposal 4) and check what `gen_clearances.py` regenerates.
+  1. Done 2026-11-28 as step 9 (`tools/v6/v6_9_block_a_tweaks.py`, report `reports/v6/v6_9_block_a_tweaks.md`, check_all
+     passes): C64 turned (no via saved, MDAT blocks it; 3 mm less VCC path), R90 0.2 mm south (2.52 mm), PGND pour 7
+     at 2.5 mm (also fixes C79-1), R48 turned and moved 1.8 mm north (one B.Cu zone to FILTER_OUT1 instead of the
+     12-via field, -12 vias), SW_INV_B / SW_AFE_1 in `hv.py` + `hv_clearances.json`. Open proposals: a wider LEMOUT
+     feed to R48 pad 3 (full choke current on a 2 mm track today); one more fill keep-out (pour 24, at C64's via).
   2. Block B (west of F, inverter side: CM3, J7S / J10 links, U30 / R91 sense). Brief as for A, with A's lessons:
      helpers link `tools/p2k` from the main checkout, never let `chain.sh` overwrite the board, deliver area rows
      for `lib/v6_copper.csv` (one per new run + one per deleted v4 piece), check the 2.5 mm HV rule with a
