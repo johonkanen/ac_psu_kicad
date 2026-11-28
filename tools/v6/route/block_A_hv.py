@@ -3,12 +3,13 @@
 high-voltage net (hv.py, plus the switch node SW_AFE_1), closer than 2.5 mm (HV <-> HV of another net: 1.0 mm).
 Objects: pads, tracks, vias and filled zones that touch block A (blocks.block_of == "A", +3 mm).
 
-  kipy block_A_hv.py BOARD [--new NEW.csv] [-v]
+  kipy block_A_hv.py BOARD [--new NEW.csv] [-v] [--all] [--only NET,NET]
 
 Two pads of one footprint are not counted (the part's own pin pitch). A pair is reported once, with the gap.
 --new: pairs with a track / via of the CSV rows (kind track / via, matched by net, layer and ends) are "new"; the
 other pairs are "old" (present on the base board before block A; listed with -v).
 Exit 1 if a "new" pair exists (or any pair without --new).
+--all: the whole board instead of block A. --only: only pairs with an object of one of these nets (short names).
 """
 import csv
 import os
@@ -23,7 +24,10 @@ from hv import is_hv as _is_hv  # noqa: E402
 
 F, T = pcbnew.FromMM, pcbnew.ToMM
 A = BLOCKS["A"][1]
-EXTRA_HV = {"SW_AFE_1"}
+if "--all" in sys.argv:
+    A = (-1000.0, -1000.0, 1000.0, 1000.0)
+ONLY = set(sys.argv[sys.argv.index("--only") + 1].split(",")) if "--only" in sys.argv else None
+EXTRA_HV = {"SW_AFE_1"}          # in hv.py since v6 step 9; kept so the script reads older boards the same
 # side-1 nets of one floating modulator: one group, they keep their Proteus spacing (09_sense_replay.py)
 GROUPS = [{"SHUNT1", "SHUNT2", "Net-(U5-VIN+)", "Net-(U5-VIN-)", "SDM_RAW_VOLTAGE", "Net-(D8-K)"},
           {"INU_SHUNT1", "INU_SHUNT2", "Net-(U4-VIN+)", "Net-(U4-VIN-)", "ISO_AFE_SDM_RAW_VOLTAGE", "Net-(D9-K)"}]
@@ -96,8 +100,13 @@ def check(b):
         for i, a in enumerate(its):
             if not is_hv(a[0]):
                 continue
+            if ONLY is not None and a[0].split("/")[-1] not in ONLY and not any(
+                    o[0].split("/")[-1] in ONLY for o in its):
+                continue
             for j, o in enumerate(its):
                 if j == i or o[0] == a[0] or (is_hv(o[0]) and j < i) or same_group(a[0], o[0]):
+                    continue
+                if ONLY is not None and a[0].split("/")[-1] not in ONLY and o[0].split("/")[-1] not in ONLY:
                     continue
                 if a[3] == "pad" and o[3] == "pad" and a[4] == o[4]:
                     continue
@@ -155,7 +164,8 @@ def main():
             print(f"  {tag}{L}: {a[5]} [{a[0].split('/')[-1]}] - {o[5]} [{o[0].split('/')[-1]}] gap {g:.2f} < {req}"
                   + (f" near ({pos[0]:.2f}, {pos[1]:.2f})" if pos else ""))
     if new is None:
-        print(f"block_A_hv: {len(bad)} pairs closer than the HV rule in A")
+        print(f"block_A_hv: {len(bad)} pairs closer than the HV rule in {'the board' if '--all' in sys.argv else 'A'}"
+              + (f" (pairs with {', '.join(sorted(ONLY))})" if ONLY else ""))
         sys.exit(1 if bad else 0)
     print(f"block_A_hv: {len(bad)} pairs closer than the HV rule in A, {nnew} with block A copper, "
           f"{len(bad) - nnew} on the base board")

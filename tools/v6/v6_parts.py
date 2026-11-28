@@ -27,6 +27,8 @@ MOVED = {**{r: "v6: AFE current sense at the choke-lead terminal FILTER_OUT1" fo
             ("R48", "U5", "D8", "R59", "R57", "R58", "C52", "C53", "C91", "C71", "C73", "C64", "R55")},
          **{r: "v6: inverter current sense at the choke-lead terminal J9" for r in
             ("R91", "U4", "D9", "R94", "R92", "R93", "C51", "C54", "C90", "C55", "C78", "C37", "R50")},
+         # v6 step 9 (user 2026-11-27); R48 (turned to -90 deg, 1.8 mm north) and C64 (turned 180 deg) are listed above
+         "R90": "v6 step 9: 0.2 mm south, 2.5 mm from the relay contact R20-3 (AC_IN_1), user 2026-11-27",
 }
 MOVED_NOT_PROTEUS = ("C90", "C91")
 
