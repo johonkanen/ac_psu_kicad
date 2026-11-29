@@ -29,6 +29,8 @@ MOVED = {**{r: "v6: AFE current sense at the choke-lead terminal FILTER_OUT1" fo
             ("R91", "U4", "D9", "R94", "R92", "R93", "C51", "C54", "C90", "C55", "C78", "C37", "R50")},
          # v6 step 9 (user 2026-11-27); R48 (turned to -90 deg, 1.8 mm north) and C64 (turned 180 deg) are listed above
          "R90": "v6 step 9: 0.2 mm south, 2.5 mm from the relay contact R20-3 (AC_IN_1), user 2026-11-27",
+         # v6 step 11 (user 2026-11-29): C37 0.2 mm west is listed above; C162 (moved next to U30) is a v6 part
+         # (lib/v6_deviations.csv 'part' row), not a Proteus one, so it takes no 'moved' row
 }
 MOVED_NOT_PROTEUS = ("C90", "C91")
 

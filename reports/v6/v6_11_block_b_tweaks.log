@@ -1,0 +1,16 @@
+== v6 step 11: block B tweaks (C162 to U30, C37 0.2 mm, In3 reserve cut, INDUCTOR_OUTPUT link)
+  deleted: 15 tracks, 2 vias (5V_ISOL at the old C162, 3V3_ISO at U4-8)
+  C162: (-99.146, 44.294) 0 deg -> (-59.000, 45.400) 180 deg
+  C37: (-93.553, 60.771) 0 deg -> (-93.753, 60.771) 0 deg
+  C37-2 [3V3_ISO] to R94-2 [ISO_AFE_SDM_RAW_VOLTAGE]: 2.336 -> 2.513 mm
+  track 5V_ISOL B.Cu w 0.3 (C162-1 to U30-1): (-58.225,45.400) (-58.250,47.584)
+  track ISOGND B.Cu w 0.3 (C162-2 to U30-2): (-59.775,45.400) (-59.775,49.450) (-59.101,50.124) (-58.250,50.124)
+  track 3V3_ISO B.Cu w 0.2 (C37-2 to U4-8, east of U4-5 ... U4-7): (-93.273,60.771) (-92.850,61.194) (-92.850,65.370) (-93.200,65.720) (-94.065,65.720)
+  fill keep-out 'v6 block B HV keep-out F.Cu 1': x -102.73 .. -95.56, y 40.28 .. 48.30 -> circle r 2.81 round the ISOGND via (-98.370898, 45.49366) (40 points)
+  fill keep-out 'v6 block B HV keep-out B.Cu 1': x -102.95 .. -95.34, y 40.28 .. 48.30 -> circle r 2.81 round the ISOGND via (-98.370898, 45.49366) (40 points)
+  rule area 'v6 route reserve sdm west run In3': [(-62.0, 52.6), (5.0, 52.6), (5.0, 60.0), (-62.0, 60.0)] -> [(-38.0, 52.6), (5.0, 52.6), (5.0, 60.0), (-38.0, 60.0)]
+  zone 'v6 INDUCTOR_OUTPUT link B.Cu' [INDUCTOR_OUTPUT] B.Cu priority 15 clearance 2.5: x -68.0 .. -61.5, y 34.0 .. 50.5
+  fill keep-out 'v6 step 11 HV keep-out B.Cu 1': x -95.95 .. -90.17, y 58.09 .. 68.40
+  8 new tracks, 1 zone, 1 fill keep-outs, 2 keep-outs shrunk, 1 rule area cut; via balance: -2 +0
+  34 rows for lib/v6_copper.csv -> reports/v6/v6_11_copper_rows.csv
+  saved /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a75ea21fdbe7ef9f7/kicad/ac_psu.kicad_pcb
