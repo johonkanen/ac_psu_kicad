@@ -19,9 +19,11 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
      12-via field, -12 vias), SW_INV_B / SW_AFE_1 in `hv.py` + `hv_clearances.json`. Step 10 (2026-11-28, user: "go
      with the recommended widenings"): a 4.6 ... 5.6 mm LEMOUT zone on B.Cu along the 2 mm feed to R48 pad 3
      (`tools/v6/v6_10_lemout_feed.py`); step 9's extra fill keep-out at C64's via accepted. check_all passes.
-  2. Block B done (2026-11-28/29, integrated, 68 open, check_all passes). Follow-ups approved by the user
-     2026-11-29: C162 next to U30, C37 or R94 0.2 mm (2.34 mm gap), cut the In3 reserve "sdm west run" to x >= -38,
-     widen the INDUCTOR_OUTPUT tongue in pour 14. As step 11, like step 9.
+  2. Block B done (2026-11-28/29, 68 open) and step 11 (e758ce8, `tools/v6/v6_11_block_b_tweaks.py`, check_all
+     passes): C162 next to U30 (-1 via), C37 0.2 mm west (2.51 mm, -1 via), In3 reserve cut to x >= -38,
+     INDUCTOR_OUTPUT link zone (neck 0.64 -> 1.67 mm); its new B.Cu keep-out accepted. Step 12 (user 2026-11-29):
+     U4's ISOGND to U30 on In3 (frees the kept via at (-98.37, 45.49) and the two shrunk keep-outs), widen the
+     INDUCTOR_OUTPUT neck (AC_OUT_2 tracks south-east of CM3-2 or a second track to R91-3).
   3. Blocks C and D (D sorts E's north ports), then trunks between ports, plane stitching, the integration chain.
 - Rules that stay: one heavy job at a time, `free -g` >= 6 GB, `flock ~/.cache/ac_psu_heavy.lock`; helpers on Opus;
   zone fills with `kicad-cli pcb drc --refill-zones --save-board`; pushed branches take changes by merge.

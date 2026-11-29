@@ -473,3 +473,7 @@ script; 92 tracks, 7 vias, 3 fill keep-outs (user: keep). Ports to D on x = -38 
 In4, 3V3_ISO 56.9 In4, INDUCTOR_OUTPUT 57.6 B.Cu) and to D2 (5V_ISOL 40.6 In4); no A ports. Whole board 68 open.
 User 2026-11-29: all four follow-ups approved (C162 next to U30, C37 or R94 0.2 mm, the In3 reserve "sdm west run"
 cut to x >= -38, a wider INDUCTOR_OUTPUT tongue in pour 14).
+
+**Step 11 (2026-11-29, `tools/v6/v6_11_block_b_tweaks.py`):** C162 beside U30, C37 0.2 mm west, the In3 reserve
+"sdm west run" cut to x >= -38, an INDUCTOR_OUTPUT link zone on B.Cu; its fill keep-out under U4 accepted by the user.
+Step 12 approved: U4's ISOGND to U30 on In3, a wider INDUCTOR_OUTPUT neck.
