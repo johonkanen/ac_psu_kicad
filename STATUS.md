@@ -25,8 +25,9 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
      passes): U4's ISOGND to U30 all on In3 (0.4 mm, no via; the old via and two keep-outs gone), INDUCTOR_OUTPUT neck
      1.67 -> 2.79 mm by moving both AC_OUT diagonals south-east of CM3-2 1.5 mm (AC_OUT_1 moved with AC_OUT_2 to keep
      their spacing; flagged to the user).
-  3. Block C done (2026-11-29, 44 open, check_all passes); C follow-ups approved (step 13: strip keep-out at C7-2,
-     shorter PWM lanes, GND port into G). Then D (D sorts E's north ports), then trunks between ports, plane stitching, the integration chain.
+  3. Block C done; step 13 (C7-2 keep-out, G GND to J23-2; PWM lanes left as they are); block D + D2 done
+     (2026-11-29): **14 open**, check_all passes. Next: the final pass (the 14 opens, the D follow-ups, pour
+     stitching such as DC+ band to pour 5), then trunks between ports, plane stitching, the integration chain.
 - Rules that stay: one heavy job at a time, `free -g` >= 6 GB, `flock ~/.cache/ac_psu_heavy.lock`; helpers on Opus;
   zone fills with `kicad-cli pcb drc --refill-zones --save-board`; pushed branches take changes by merge.
 - User decisions 2026-11-27: J5S as a pigtail hole; via-in-pad allowed (about 51); U21 reserve shrink accepted;

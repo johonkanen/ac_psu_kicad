@@ -489,3 +489,14 @@ J23 (the way west is closed by the earth clearance of PE8 / C7 / C10); A's four 
 and (84.25, -54.6), 15V F.Cu (92.2, -54.6). Whole board 44 open. Still open from C: DC+ band to pour 5 (pour
 stitching), G's GND to J23-2, PWM_TRANS3's E half. User 2026-11-29: strip keep-out at C7-2, shorter PWM lanes
 (PE8 about 5 mm west or a port-order swap in E), a GND port into G at (82.6, -54.6) In2.
+
+**Step 13 (2026-11-29, `tools/v6/v6_13_block_c_tweaks.py`):** In4 strip keep-out at C7-2; G's GND to J23-2 through a
+port at (82.6, -54.6) In2. PWM lanes unchanged: PE8 west opens nothing (C7-1 / C10-2 are on its earth net) and the
+port swap moves the layer change into E; the user chose to leave the lanes (the C7 gap needs 0.127 mm tracks).
+
+**Block D + D2 done (2026-11-29, `tools/v6/route/block_D.py`, report `reports/v6/blocks/block_D.md`):** the 12
+connections inside D / D2 and 14 of 15 crossing ones closed; 171 tracks, 33 vias, a small maze router of its own
+(`block_D_maze.py`). Accepted by the user: the fill keep-out round J24 / C154 / C155 in ISODC+ pour 11, the pour 8
+keep-out plus F.Cu bond at J38, the five sdm reserve rule areas deleted. Whole board 14 open. Approved for the final
+pass: E routes GPIO_BYPASS_RLY_ISO to (62.2, 46) B.Cu, wider ISOPGND tongues at J38, swap E's TRANS4 / LO_SEC /
+HI_SEC ports to J26's order.
