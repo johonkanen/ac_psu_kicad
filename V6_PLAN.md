@@ -477,3 +477,7 @@ cut to x >= -38, a wider INDUCTOR_OUTPUT tongue in pour 14).
 **Step 11 (2026-11-29, `tools/v6/v6_11_block_b_tweaks.py`):** C162 beside U30, C37 0.2 mm west, the In3 reserve
 "sdm west run" cut to x >= -38, an INDUCTOR_OUTPUT link zone on B.Cu; its fill keep-out under U4 accepted by the user.
 Step 12 approved: U4's ISOGND to U30 on In3, a wider INDUCTOR_OUTPUT neck.
+
+**Step 12 (2026-11-29, `tools/v6/v6_12_block_b_isognd.py`):** U4's ISOGND to U30 on In3 (52 mm, no via), the kept
+via at (-98.37, 45.49) and block B's keep-outs F.Cu 1 / B.Cu 1 removed; INDUCTOR_OUTPUT neck 2.79 mm (AC_OUT_1 and
+AC_OUT_2 diagonals south-east of CM3-2 shifted 1.5 mm together).

@@ -21,10 +21,11 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
      (`tools/v6/v6_10_lemout_feed.py`); step 9's extra fill keep-out at C64's via accepted. check_all passes.
   2. Block B done (2026-11-28/29, 68 open) and step 11 (e758ce8, `tools/v6/v6_11_block_b_tweaks.py`, check_all
      passes): C162 next to U30 (-1 via), C37 0.2 mm west (2.51 mm, -1 via), In3 reserve cut to x >= -38,
-     INDUCTOR_OUTPUT link zone (neck 0.64 -> 1.67 mm); its new B.Cu keep-out accepted. Step 12 (user 2026-11-29):
-     U4's ISOGND to U30 on In3 (frees the kept via at (-98.37, 45.49) and the two shrunk keep-outs), widen the
-     INDUCTOR_OUTPUT neck (AC_OUT_2 tracks south-east of CM3-2 or a second track to R91-3).
-  3. Blocks C and D (D sorts E's north ports), then trunks between ports, plane stitching, the integration chain.
+     INDUCTOR_OUTPUT link zone (neck 0.64 -> 1.67 mm); its new B.Cu keep-out accepted. Step 12 done (f5828ee, `tools/v6/v6_12_block_b_isognd.py`, check_all
+     passes): U4's ISOGND to U30 all on In3 (0.4 mm, no via; the old via and two keep-outs gone), INDUCTOR_OUTPUT neck
+     1.67 -> 2.79 mm by moving both AC_OUT diagonals south-east of CM3-2 1.5 mm (AC_OUT_1 moved with AC_OUT_2 to keep
+     their spacing; flagged to the user).
+  3. Block C running (helper on branch `block-C` from e2b584e), then D (D sorts E's north ports), then trunks between ports, plane stitching, the integration chain.
 - Rules that stay: one heavy job at a time, `free -g` >= 6 GB, `flock ~/.cache/ac_psu_heavy.lock`; helpers on Opus;
   zone fills with `kicad-cli pcb drc --refill-zones --save-board`; pushed branches take changes by merge.
 - User decisions 2026-11-27: J5S as a pigtail hole; via-in-pad allowed (about 51); U21 reserve shrink accepted;
