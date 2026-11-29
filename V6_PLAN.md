@@ -500,3 +500,8 @@ connections inside D / D2 and 14 of 15 crossing ones closed; 171 tracks, 33 vias
 keep-out plus F.Cu bond at J38, the five sdm reserve rule areas deleted. Whole board 14 open. Approved for the final
 pass: E routes GPIO_BYPASS_RLY_ISO to (62.2, 46) B.Cu, wider ISOPGND tongues at J38, swap E's TRANS4 / LO_SEC /
 HI_SEC ports to J26's order.
+
+**Final passes (2026-11-29):** final G (G's ISOGND / GND / 5V, ISOPGND tongues at J38), the DC+ link at J31's tongue
+(F.Cu + In1 zones, 7 stitching vias, one PGND B.Cu keep-out; the bus band had never reached pour 5), final E (8 opens
+plus, approved by the user, CLK1 with SDATA1 redrawn and the J26 port swap with 15V_ISO redrawn). **0 open, check_all
+passes.** Next: manufacturing clean-up and fab outputs.

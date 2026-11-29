@@ -4,35 +4,22 @@
 
 Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see there; v5 step 13: PE6 / PE7 accepted as they are; v5 step 12: PE screw holes 3.0 mm; v5 step 11: cable ties removed, blade tabs for the DAB wires; v5 step 10: spare isolator U17 removed); 2026-11-18 (v5 step 9: aux flyback area placed; v5 step 8: aux flyback on the EEL19 with the SMD controller ICE5AR0680AG; v5 step 7: aux flyback controller ICE5AR0680BZS; v5 step 6: DC bus wire link past J11); 2026-11-17 (v5 step 5: card-area placement revision 2, routing open); 2026-11-15 (v5 steps 3–4: six layers, card area placed in three isolated domains, routing open); 2026-11-15 (BOM complete, REF3125 for REF3025); 2026-11-12 (v5 passives: JLC codes in fab/jlc_bom.csv); 2026-11-09 (v5 step 2: refdes AFE_OUT1, FILTER_IN1, FILTER_OUT1 so the GUI "Update PCB from Schematic" works); 2026-11-05 (v5 step 1: aux flyback + CTRL isolation in the schematic, board staged for the GUI layout); 2026-11-05 (v4 fix 16: pours without holes, KiCad clearances, domain DRC rules); 2026-11-01 (v4 fix 15: cable-tie anchors at 8 soldered lead pins; user confirmed IEC 61010-1 and the 5.0 / 2.5 mm spacing); 2026-10-31 (v4 fix 13/14 on branch `v4-terminals`: M4 terminals on 7 lead connections, insulation spacing P-I 5.0 mm / P,I-PE 2.5 mm; tools/v4/domain_gaps.py in check_all); 2026-10-30 (v4 fix 11/12: measurement filters from reports/noise, AMC1306M05 in the BOM); 2026-10-29: U8 → K7805-2000R3 with C93/C94, fix 10; user answers to the JLC questions recorded; v5 aux flyback planned, decisions taken except D4; board frozen, edited by tools/v4/fix_*.py)
 
-## Where the work stopped (2026-11-28, updated during the session)
+## Where the work stopped (2026-11-29): the v6 baseboard is fully routed
 
-- **State:** `v6-baseboard` (not pushed; the user pushes) = steps 5 / 5c (inductor holes, SW landings J7S / J5S) +
-  blocks E, F, A of the block routing (V6_PLAN §16) replayed on top. **76 connections open** on the board (88 at the
-  start of the day). check_all passes after each integration (block A: see the step 8 commit message).
-- **Blocks done:** E (control card, 7 real opens left inside, listed in §16), F (middle, 0 open), A (south-west AFE
-  filter / sense, 0 open inside, 15 fill keep-outs approved by the user). Reports in `reports/v6/blocks/block_*.md`;
-  helper branches `block-E`, `block-F`, `block-A` (merged, worktrees under `~/dev/ac_psu_kicad/.claude/worktrees/`).
-- **Next, in order:**
-  1. Done 2026-11-28 as step 9 (`tools/v6/v6_9_block_a_tweaks.py`, report `reports/v6/v6_9_block_a_tweaks.md`, check_all
-     passes): C64 turned (no via saved, MDAT blocks it; 3 mm less VCC path), R90 0.2 mm south (2.52 mm), PGND pour 7
-     at 2.5 mm (also fixes C79-1), R48 turned and moved 1.8 mm north (one B.Cu zone to FILTER_OUT1 instead of the
-     12-via field, -12 vias), SW_INV_B / SW_AFE_1 in `hv.py` + `hv_clearances.json`. Step 10 (2026-11-28, user: "go
-     with the recommended widenings"): a 4.6 ... 5.6 mm LEMOUT zone on B.Cu along the 2 mm feed to R48 pad 3
-     (`tools/v6/v6_10_lemout_feed.py`); step 9's extra fill keep-out at C64's via accepted. check_all passes.
-  2. Block B done (2026-11-28/29, 68 open) and step 11 (e758ce8, `tools/v6/v6_11_block_b_tweaks.py`, check_all
-     passes): C162 next to U30 (-1 via), C37 0.2 mm west (2.51 mm, -1 via), In3 reserve cut to x >= -38,
-     INDUCTOR_OUTPUT link zone (neck 0.64 -> 1.67 mm); its new B.Cu keep-out accepted. Step 12 done (f5828ee, `tools/v6/v6_12_block_b_isognd.py`, check_all
-     passes): U4's ISOGND to U30 all on In3 (0.4 mm, no via; the old via and two keep-outs gone), INDUCTOR_OUTPUT neck
-     1.67 -> 2.79 mm by moving both AC_OUT diagonals south-east of CM3-2 1.5 mm (AC_OUT_1 moved with AC_OUT_2 to keep
-     their spacing; flagged to the user).
-  3. Block C done; step 13 (C7-2 keep-out, G GND to J23-2; PWM lanes left as they are); block D + D2 done
-     (2026-11-29): **14 open**, check_all passes. Next: the final pass (the 14 opens, the D follow-ups, pour
-     stitching such as DC+ band to pour 5), then trunks between ports, plane stitching, the integration chain.
-- Rules that stay: one heavy job at a time, `free -g` >= 6 GB, `flock ~/.cache/ac_psu_heavy.lock`; helpers on Opus;
-  zone fills with `kicad-cli pcb drc --refill-zones --save-board`; pushed branches take changes by merge.
-- User decisions 2026-11-27: J5S as a pigtail hole; via-in-pad allowed (about 51); U21 reserve shrink accepted;
-  block A keep-outs kept; the four part tweaks above.
-- Inductor core: likely Kool Mu / sendust, about 0.3 / 0.15 / 0.06 mH at 10 / 25 / 50 A (estimate, to measure).
+- **State:** `v6-baseboard`: **0 open connections**, DRC 0 copper errors, schematic parity 0, check_all passes. Done by
+  block routing (V6_PLAN §16): blocks E, F, A, B, C, D + D2, the final passes G / DC+ link / E, and the part / copper
+  follow-up steps 9–13. Every block is a replay script in `tools/v6/route/` with its report in `reports/v6/blocks/`.
+- **DRC left (accepted or warnings):** 35 accepted courtyard overlaps; 17 dangling track ends and 5 dangling vias
+  (warnings); 401 silkscreen warnings; 1 library-footprint mismatch warning.
+- **Next, before ordering:**
+  1. Manufacturing clean-up: delete the dangling track ends / vias (DRC decides, not pcbnew connectivity), fiducials,
+     via sizes for the fab, silkscreen clean-up, the library-footprint mismatch.
+  2. Fab outputs and checklist (Gerbers, drill, BOM / CPL, via-in-pad filled and capped for the about 51 vias in pads,
+     6-layer stack-up), and a review of the whole board's renders.
+  3. Open points from the blocks worth a look before ordering: the DC+ link (F.Cu + In1 15.3 mm together, but only 7
+     stitching vias for In1's share, about 7-10 A; more need MDATA or the 15V run moved), PE8 / C7 / C10 forcing long
+     primary PWM lanes (accepted), 126 old 2.5 mm pairs on the whole board (old v4 copper; none in new copper).
+- Rules that stay: one heavy job at a time, `free -g` >= 6 GB, `flock ~/.cache/ac_psu_heavy.lock`; helpers on Opus.
 - **Open questions for the user:** inductance at current; disc cap height (16 mm assumed under the AFE choke); the
   5 mm inductor spacers as an assembly item; pigtail wire gauge and lug; B0512S minimum load; IPC-2152 rating of the
   ISO lane; U18 temperature at 450 V; double-pulse test of the card (decides R_off); control card out when an ISO
