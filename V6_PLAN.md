@@ -481,3 +481,11 @@ Step 12 approved: U4's ISOGND to U30 on In3, a wider INDUCTOR_OUTPUT neck.
 **Step 12 (2026-11-29, `tools/v6/v6_12_block_b_isognd.py`):** U4's ISOGND to U30 on In3 (52 mm, no via), the kept
 via at (-98.37, 45.49) and block B's keep-outs F.Cu 1 / B.Cu 1 removed; INDUCTOR_OUTPUT neck 2.79 mm (AC_OUT_1 and
 AC_OUT_2 diagonals south-east of CM3-2 shifted 1.5 mm together).
+
+**Block C done (2026-11-29, `tools/v6/route/block_C.py`, report `reports/v6/blocks/block_C.md`):** the 9 connections
+inside C closed by script; the nine primary PWMs from E's ports (y -46) down the channel east of C7 to J21 / J22 /
+J23 (the way west is closed by the earth clearance of PE8 / C7 / C10); A's four ports and the two GND pairs closed;
+132 tracks, 14 vias, one DC+ fill keep-out round C150 / C151 / J22 (user: keep). Ports to G: 5V In3 (67.0, -54.45)
+and (84.25, -54.6), 15V F.Cu (92.2, -54.6). Whole board 44 open. Still open from C: DC+ band to pour 5 (pour
+stitching), G's GND to J23-2, PWM_TRANS3's E half. User 2026-11-29: strip keep-out at C7-2, shorter PWM lanes
+(PE8 about 5 mm west or a port-order swap in E), a GND port into G at (82.6, -54.6) In2.
