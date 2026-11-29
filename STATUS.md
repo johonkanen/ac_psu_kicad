@@ -19,10 +19,9 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
      12-via field, -12 vias), SW_INV_B / SW_AFE_1 in `hv.py` + `hv_clearances.json`. Step 10 (2026-11-28, user: "go
      with the recommended widenings"): a 4.6 ... 5.6 mm LEMOUT zone on B.Cu along the 2 mm feed to R48 pad 3
      (`tools/v6/v6_10_lemout_feed.py`); step 9's extra fill keep-out at C64's via accepted. check_all passes.
-  2. Block B (west of F, inverter side: CM3, J7S / J10 links, U30 / R91 sense). Brief as for A, with A's lessons:
-     helpers link `tools/p2k` from the main checkout, never let `chain.sh` overwrite the board, deliver area rows
-     for `lib/v6_copper.csv` (one per new run + one per deleted v4 piece), check the 2.5 mm HV rule with a
-     `block_A_hv.py`-style check (domain_gaps does not cover it).
+  2. Block B done (2026-11-28/29, integrated, 68 open, check_all passes). Follow-ups approved by the user
+     2026-11-29: C162 next to U30, C37 or R94 0.2 mm (2.34 mm gap), cut the In3 reserve "sdm west run" to x >= -38,
+     widen the INDUCTOR_OUTPUT tongue in pour 14. As step 11, like step 9.
   3. Blocks C and D (D sorts E's north ports), then trunks between ports, plane stitching, the integration chain.
 - Rules that stay: one heavy job at a time, `free -g` >= 6 GB, `flock ~/.cache/ac_psu_heavy.lock`; helpers on Opus;
   zone fills with `kicad-cli pcb drc --refill-zones --save-board`; pushed branches take changes by merge.

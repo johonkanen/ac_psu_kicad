@@ -466,3 +466,10 @@ FILTER_OUT1), and SW_INV_B / SW_AFE_1 in `tools/v6/route/hv.py`. 76 open, check_
 **Step 10 (2026-11-28, `tools/v6/v6_10_lemout_feed.py`, user: "go with the recommended widenings"):** LEMOUT zone on
 B.Cu along the 2 mm track from C21-1 east around FILTER_OUT1 to R48 pad 3 (full choke current), one priority above
 LEMOUT pour 10; no new high-voltage pairs. Step 9's fill keep-out at C64's via accepted.
+
+**Block B done (2026-11-28, `tools/v6/route/block_B.py`, report `reports/v6/blocks/block_B.md`):** the 8 connections
+inside B (the inverter sense group: U30's high-voltage side after its step 5 move, U4 side 2, C37 / C162) closed by
+script; 92 tracks, 7 vias, 3 fill keep-outs (user: keep). Ports to D on x = -38 (MDATA_INU 55.9 In4, INU_ADCLK 56.4
+In4, 3V3_ISO 56.9 In4, INDUCTOR_OUTPUT 57.6 B.Cu) and to D2 (5V_ISOL 40.6 In4); no A ports. Whole board 68 open.
+User 2026-11-29: all four follow-ups approved (C162 next to U30, C37 or R94 0.2 mm, the In3 reserve "sdm west run"
+cut to x >= -38, a wider INDUCTOR_OUTPUT tongue in pour 14).
