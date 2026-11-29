@@ -1,0 +1,218 @@
+== 00 base board 055bd19, refilled (reference numbers)
+   drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 34; unconnected 14; parity 0
+   final_E: open whole board 14, touching E 10, DRC errors 0 (-), dangling in E 27
+      open ISOGND Pad 2 [ISOGND] of C94 on B.Cu @(96.08,-24.25)[G] | Track [ISOGND] on B.Cu, length 9.2500 mm @(95.90,-34.55)[G]
+      open ISOGND Track [ISOGND] on F.Cu, length 0.0762 mm @(97.10,-5.30)[G] | Track [ISOGND] on B.Cu, length 0.0762 mm @(96.18,-13.50)[G]
+      open DC+ Zone 'v6 bus DC+ In3' [DC+] on In3.Cu, priority 6 @(116.00,-66.50)[C] | Zone 'Proteus F.Cu pour 5 (fix 14)' [DC+] on F.Cu, priority  @(32.90,-21.22)[F]
+      open GND Track [GND] on B.Cu, length 0.7128 mm @(60.37,-0.78)[E] | Track [GND] on F.Cu, length 0.7984 mm @(60.60,-0.18)[E]
+      open GND Track [GND] on B.Cu, length 0.9008 mm @(76.46,-8.00)[G] | Via [GND] on F.Cu - B.Cu @(73.10,-12.50)[G]
+      open GND Zone 'Proteus F.Cu pour 19' [GND] on F.Cu, priority 36 @(102.50,-39.50)[E] | Zone 'Proteus F.Cu pour 19 (part 2)' [GND] on F.Cu, priority @(110.58,-40.34)[E]
+      open 5V Track [5V] on In2.Cu, length 1.0311 mm @(63.57,-18.00)[E] | Track [5V] on In3.Cu, length 4.3841 mm @(70.10,-24.55)[G]
+      open CTRLGND_A Track [CTRLGND_A] on B.Cu, length 0.6686 mm @(68.58,28.95)[E] | Pad 3 [CTRLGND_A] of U19 on B.Cu @(65.56,30.85)[E]
+      open ADA3 Track [ADA3] on F.Cu, length 4.3408 mm @(55.80,-0.60)[E] | Track [ADA3] on F.Cu, length 2.3390 mm @(51.30,1.56)[E]
+      open CLK1 Pad 3 [CLK1] of R87 on B.Cu @(59.59,4.96)[E] | Pad 12 [CLK1] of U13 on F.Cu @(63.76,3.62)[E]
+      open PWM_TRANS3 Track [PWM_TRANS3] on In3.Cu, length 16.0500 mm @(49.55,-46.90)[C] | Track [PWM_TRANS3] on F.Cu, length 2.6000 mm @(67.15,0.60)[E]
+      open GPIO_BYPASS_RLY Track [GPIO_BYPASS_RLY] on F.Cu, length 3.0688 mm @(45.52,-22.04)[E] | Pad 12 [GPIO_BYPASS_RLY] of U15 on F.Cu @(51.77,3.62)[E]
+      open ADCLK Track [ADCLK] on In2.Cu, length 12.1325 mm @(42.03,-17.95)[E] | Pad 2 [ADCLK] of R22 on F.Cu @(55.60,0.49)[E]
+      open GPIO_BYPASS_RLY_ISO Pad 15 [GPIO_BYPASS_RLY_ISO] of U19 on B.Cu @(66.83,40.15)[E] | Track [GPIO_BYPASS_RLY_ISO] on B.Cu, length 3.9598 mm @(62.20,46.00)[D]
+      track_dangling Track [ISOGND] on F.Cu, length 0.0107 mm @(96.85,38.17)
+      track_dangling Track [3V3_ISO] on B.Cu, length 3.0011 mm @(102.94,13.77)
+      track_dangling Track [3V3_ISO] on B.Cu, length 0.4789 mm @(96.00,2.62)
+      track_dangling Track [GND] on F.Cu, length 0.0026 mm @(60.60,-2.05)
+      track_dangling Track [GND] on F.Cu, length 0.7984 mm @(60.60,-0.18)
+      track_dangling Track [GND] on B.Cu, length 0.1842 mm @(61.19,-5.00)
+      track_dangling Track [GND] on In1.Cu, length 4.7625 mm @(64.30,-24.51)
+      track_dangling Track [GND] on In1.Cu, length 2.1920 mm @(109.20,-41.20)
+      track_dangling Track [5V] on B.Cu, length 2.7942 mm @(113.72,-43.18)
+      track_dangling Track [5V] on In2.Cu, length 5.7800 mm @(64.30,-18.73)
+      via_dangling Via [15V_ISO] on F.Cu - B.Cu @(90.35,43.90)
+      track_dangling Track [VCC] on F.Cu, length 1.0382 mm @(74.29,-2.51)
+      via_dangling Via [VCC] on F.Cu - B.Cu @(43.69,-20.29)
+      via_dangling Via [5V_ISOL] on F.Cu - B.Cu @(99.05,42.65)
+      via_dangling Via [5V_ISOL] on F.Cu - B.Cu @(81.88,42.30)
+      via_dangling Via [5V_ISOL] on F.Cu - B.Cu @(93.12,41.30)
+      track_dangling Track [PWM_G1] on F.Cu, length 2.8835 mm @(65.87,-22.16)
+      track_dangling Track [PWM_G1] on In2.Cu, length 2.4053 mm @(65.87,-24.57)
+      track_dangling Track [REF_1V65_ISO] on B.Cu, length 0.4840 mm @(105.10,9.46)
+      track_dangling Track [Net-(U7B--)] on B.Cu, length 0.9233 mm @(103.18,9.21)
+      track_dangling Track [Net-(U11-X)] on B.Cu, length 0.5388 mm @(59.89,-5.46)
+      track_dangling Track [ADA3] on F.Cu, length 2.3390 mm @(51.30,1.56)
+      track_dangling Track [ADA3] on F.Cu, length 4.3408 mm @(55.80,-0.60)
+      track_dangling Track [ISO_DAB_SDM_RAW_VOLTAGE] on F.Cu, length 1.5481 mm @(100.24,33.06)
+      track_dangling Track [PWM_TRANS3] on F.Cu, length 2.6000 mm @(67.15,0.60)
+      track_dangling Track [GPIO_BYPASS_RLY] on F.Cu, length 3.0688 mm @(45.52,-22.04)
+      track_dangling Track [ADCLK] on In2.Cu, length 12.1325 mm @(42.03,-17.95)
+   islands: 74 pour layers, 78 islands
+   domain_gaps: OK
+   check_layout: OK
+   check_layout_v6: OK
+   assign_nets: after zone fill: 284 groups, 0 shorts, 0 orphans, 0 opens, 0 items with a foreign net; 11 v5 opens pending GUI layout
+   assign_nets: OK (report reports/assign_nets.txt)
+   (high voltage, whole board) block_A_hv: 126 pairs closer than the HV rule in the board
+== 10 design -> CSVs (drawn on the refilled base: geo.Ctx reads the pour fills)
+   ==== group main
+   dead copper: 10 tracks, 0 vias deleted
+   == gnd
+   GND U11-5 -> U11-6 (as U11-6 -> U11-7): 0.6 mm on F.Cu
+   GND pour 19 via -> U9-2 (B.Cu): 5.3 mm, 0 vias, B.Cu (104.60,-42.20) (104.90,-42.50) (107.90,-42.50) (109.20,-41.20) [0 s]
+   == ctrlgnd
+   CTRLGND_A into the In1 / In4 CTRLGND_A planes: via in pad U19-4 at (64.285, 30.8), 0.050 mm from its centre
+   == west
+   ADCLK In2 end -> R22-2: 25.9 mm, 3 vias, In2.Cu (42.03,-17.95) (41.90,-17.80) (41.80,-17.70) | B.Cu (41.80,-17.70) (41.80,-10.80) (49.80,-2.80) | In3.Cu (49.80,-2.80) (52.50,-0.10) (52.50,0.00) (52.80,0.30) (52.80,0.50) | F.Cu (52.80,0.50) (55.60,0.49) [5 s]
+   GPIO_BYPASS_RLY v4 via -> U15-12: 31.3 mm, 0 vias, F.Cu (45.52,-22.04) (45.50,-1.80) (49.90,2.60) (49.90,4.70) (50.10,4.90) (50.90,4.90) (51.80,4.00) (51.80,3.70) (51.77,3.62) [4 s]
+   == logic
+   ADA3 R9-1 -> U11-12 run: 14.8 mm, 2 vias, F.Cu (51.31,1.56) (51.25,1.60) (50.70,2.15) (50.00,2.15) (49.20,1.35) (49.20,-1.60) (49.30,-1.70) | B.Cu (49.30,-1.70) (53.10,-1.70) (54.60,-3.20) | F.Cu (54.60,-3.20) (55.80,-2.00) (55.80,-0.60) [5 s]
+   == trans3
+   PWM_TRANS3 U13-15 stub -> C's via: 76.3 mm, 4 vias, F.Cu (67.15,0.60) | In3.Cu (67.15,0.60) (66.15,0.60) (64.05,-1.50) | F.Cu (64.05,-1.50) (62.55,-3.00) | In3.Cu (62.55,-3.00) (62.55,-3.50) (46.95,-19.10) (46.95,-21.30) | In2.Cu (46.95,-21.30) (46.95,-44.00) (49.55,-46.60) (49.55,-62.60) (49.15,-63.00) (46.85,-63.00) (46.70,-62.95) [15 s]
+   == gpio_iso
+   GPIO_BYPASS_RLY_ISO U19-15 -> D's end: 16.0 mm, 2 vias, B.Cu (66.83,40.15) (66.85,40.10) (66.85,38.55) (67.05,38.35) (68.25,38.35) | In3.Cu (68.25,38.35) (68.90,38.35) (69.90,39.35) (69.90,39.95) (63.85,46.00) (62.20,46.00) | B.Cu (62.20,46.00) [4 s]
+   final_E_make main: {'pad': 8, 'needtrack': 6, 'needvia': 2, 'needzone': 4, 'deadtrack': 10, 'track': 53, 'via': 13} -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/tools/v6/route/final_E_copper.csv
+   ==== group p5
+   dead copper: 10 tracks, 0 vias deleted
+   == p5
+   CLK1 R87-3 -> U13-12: 5.5 mm, 1 vias, B.Cu (59.59,4.96) (59.60,5.00) (59.60,5.30) (59.80,5.50) (62.20,5.50) | F.Cu (62.20,5.50) (63.75,3.95) (63.75,3.65) (63.76,3.62) [1 s]
+   SDATA1 R87-2 -> its via at U13-10: 5.0 mm, 1 vias, B.Cu (59.09,4.96) (59.10,5.00) (59.10,5.30) (58.90,5.50) (58.05,5.50) | In3.Cu (58.05,5.50) (60.55,5.50) (61.25,4.80) (61.32,4.77) [1 s]
+   final_E_make p5: {'pad': 3, 'needvia': 1, 'deadtrack': 10, 'track': 14, 'via': 2} -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/tools/v6/route/final_E_p5_copper.csv
+   ==== group p10
+   dead copper: 44 tracks, 9 vias deleted
+   == p10
+   DAB_PWM_HI_SEC in-pad via -> B.Cu via: 1.3 mm on In3.Cu
+   DAB_PWM_HI_SEC west over LO / TRANS4 to its port 86.19: 5.6 mm on B.Cu
+   DAB_PWM_LO_SEC in-pad via -> B.Cu via: 2.8 mm on In3.Cu
+   DAB_PWM_LO_SEC to its port 87.45: 2.2 mm on B.Cu
+   PWM_TRANS4 in-pad via north and east over LO: 6.4 mm on In3.Cu
+   PWM_TRANS4 to its port 88.72: 0.6 mm on B.Cu
+   DAB_PWM_HI_SEC port -> J26-1: 8.1 mm on B.Cu
+   DAB_PWM_LO_SEC port -> J26-3: 8.5 mm on B.Cu
+   PWM_TRANS4 port -> J26-5: 8.9 mm on B.Cu
+   15V_ISO E port -> In3 round J26 -> J26-6: 10.9 mm, 1 vias, B.Cu (95.00,46.00) (95.30,46.30) | In3.Cu (95.30,46.30) (98.20,49.20) (98.20,51.40) (97.70,51.90) (95.50,51.90) (94.70,51.10) (94.70,50.94) [0 s]
+   final_E_make p10: {'pad': 4, 'needtrack': 1, 'needvia': 3, 'deadtrack': 44, 'deadvia': 9, 'track': 28, 'via': 4} -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/tools/v6/route/final_E_p10_copper.csv
+   final_E_make: failures: 0
+   final_E_make: dev board /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/build/finalE/make.kicad_pcb
+== 20 replay on a fresh 055bd19 board (main), and with both proposals
+   final_E: [main] 8 pads checked: all at their positions with their nets
+   final_E: 12 kept items (tracks, vias, zones) the new copper joins or keeps: all present
+   final_E: dead / re-planned copper deleted: 10 tracks, 0 vias
+   final_E: added 53 tracks, 13 vias (locked); no zones, no keep-outs, no part moves
+   final_E: saved /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/build/finalE/replay.kicad_pcb
+   final_E: [main] 8 pads checked: all at their positions with their nets
+   final_E: 12 kept items (tracks, vias, zones) the new copper joins or keeps: all present
+   final_E: dead / re-planned copper deleted: 10 tracks, 0 vias
+   final_E: added 53 tracks, 13 vias (locked); no zones, no keep-outs, no part moves
+   final_E: [p5] 3 pads checked: all at their positions with their nets
+   final_E: 1 kept items (tracks, vias, zones) the new copper joins or keeps: all present
+   final_E: dead / re-planned copper deleted: 10 tracks, 0 vias
+   final_E: added 14 tracks, 2 vias (locked); no zones, no keep-outs, no part moves
+   final_E: [p10] 4 pads checked: all at their positions with their nets
+   final_E: 4 kept items (tracks, vias, zones) the new copper joins or keeps: all present
+   final_E: dead / re-planned copper deleted: 44 tracks, 9 vias
+   final_E: added 28 tracks, 4 vias (locked); no zones, no keep-outs, no part moves
+   final_E: saved /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/build/finalE/replay_p.kicad_pcb
+   same: 5774 / 5774 tracks + vias; only in A 0, only in B 0; zones 132 / 132, only in A 0, only in B 0; footprints differing 0 []
+   (second run refuses: final_E: 10 listed item(s) not found (main: not the 055bd19 board, or applied already); nothing saved)
+   final_E_padtest: R22 moved 0.1 mm east -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/build/finalE/padtest.kicad_pcb
+   (moved pad refuses: final_E: 1 pad(s) differ from the table (main); nothing saved (redraw with final_E_make.py))
+== 30 checks on the replayed board (main, refilled)
+   drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 24; unconnected 6; parity 0
+   final_E: open whole board 6, touching E 2, DRC errors 0 (-), dangling in E 19
+      open ISOGND Pad 2 [ISOGND] of C94 on B.Cu @(96.08,-24.25)[G] | Track [ISOGND] on B.Cu, length 9.2500 mm @(95.90,-34.55)[G]
+      open ISOGND Track [ISOGND] on F.Cu, length 0.0762 mm @(97.10,-5.30)[G] | Track [ISOGND] on B.Cu, length 0.0762 mm @(96.18,-13.50)[G]
+      open DC+ Zone 'v6 bus DC+ In3' [DC+] on In3.Cu, priority 6 @(116.00,-66.50)[C] | Zone 'Proteus F.Cu pour 5 (fix 14)' [DC+] on F.Cu, priority  @(32.90,-21.22)[F]
+      open GND Track [GND] on B.Cu, length 0.9008 mm @(76.46,-8.00)[G] | Via [GND] on F.Cu - B.Cu @(73.10,-12.50)[G]
+      open 5V Track [5V] on In2.Cu, length 1.0311 mm @(63.57,-18.00)[E] | Track [5V] on In3.Cu, length 4.3841 mm @(70.10,-24.55)[G]
+      open CLK1 Pad 3 [CLK1] of R87 on B.Cu @(59.59,4.96)[E] | Pad 12 [CLK1] of U13 on F.Cu @(63.76,3.62)[E]
+      track_dangling Track [ISOGND] on F.Cu, length 0.0107 mm @(96.85,38.17)
+      track_dangling Track [3V3_ISO] on B.Cu, length 3.0011 mm @(102.94,13.77)
+      track_dangling Track [3V3_ISO] on B.Cu, length 0.4789 mm @(96.00,2.62)
+      track_dangling Track [GND] on B.Cu, length 0.1842 mm @(61.19,-5.00)
+      track_dangling Track [GND] on In1.Cu, length 4.7625 mm @(64.30,-24.51)
+      track_dangling Track [5V] on B.Cu, length 2.7942 mm @(113.72,-43.18)
+      track_dangling Track [5V] on In2.Cu, length 5.7800 mm @(64.30,-18.73)
+      via_dangling Via [15V_ISO] on F.Cu - B.Cu @(90.35,43.90)
+      track_dangling Track [VCC] on F.Cu, length 1.0382 mm @(74.29,-2.51)
+      via_dangling Via [VCC] on F.Cu - B.Cu @(43.69,-20.29)
+      via_dangling Via [5V_ISOL] on F.Cu - B.Cu @(99.05,42.65)
+      via_dangling Via [5V_ISOL] on F.Cu - B.Cu @(81.88,42.30)
+      via_dangling Via [5V_ISOL] on F.Cu - B.Cu @(93.12,41.30)
+      track_dangling Track [PWM_G1] on F.Cu, length 2.8835 mm @(65.87,-22.16)
+      track_dangling Track [PWM_G1] on In2.Cu, length 2.4053 mm @(65.87,-24.57)
+      track_dangling Track [REF_1V65_ISO] on B.Cu, length 0.4840 mm @(105.10,9.46)
+      track_dangling Track [Net-(U7B--)] on B.Cu, length 0.9233 mm @(103.18,9.21)
+      track_dangling Track [Net-(U11-X)] on B.Cu, length 0.5388 mm @(59.89,-5.46)
+      track_dangling Track [ISO_DAB_SDM_RAW_VOLTAGE] on F.Cu, length 1.5481 mm @(100.24,33.06)
+   islands: 74 pour layers, 78 islands; none worse than the base
+   domain_gaps: OK
+   check_layout: OK
+   check_layout_v6: OK
+   assign_nets: after zone fill: 276 groups, 0 shorts, 0 orphans, 0 opens, 0 items with a foreign net; 5 v5 opens pending GUI layout
+   assign_nets: OK (report reports/assign_nets.txt)
+   (high voltage, whole board) block_A_hv: 126 pairs closer than the HV rule in the board
+== 35 checks with both proposals (refilled)
+   drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 24; unconnected 5; parity 0
+   final_E: open whole board 5, touching E 1, DRC errors 0 (-), dangling in E 19
+      open ISOGND Pad 2 [ISOGND] of C94 on B.Cu @(96.08,-24.25)[G] | Track [ISOGND] on B.Cu, length 9.2500 mm @(95.90,-34.55)[G]
+      open ISOGND Track [ISOGND] on F.Cu, length 0.0762 mm @(97.10,-5.30)[G] | Track [ISOGND] on B.Cu, length 0.0762 mm @(96.18,-13.50)[G]
+      open DC+ Zone 'v6 bus DC+ In3' [DC+] on In3.Cu, priority 6 @(116.00,-66.50)[C] | Zone 'Proteus F.Cu pour 5 (fix 14)' [DC+] on F.Cu, priority  @(32.90,-21.22)[F]
+      open GND Track [GND] on B.Cu, length 0.9008 mm @(76.46,-8.00)[G] | Via [GND] on F.Cu - B.Cu @(73.10,-12.50)[G]
+      open 5V Track [5V] on In2.Cu, length 1.0311 mm @(63.57,-18.00)[E] | Track [5V] on In3.Cu, length 4.3841 mm @(70.10,-24.55)[G]
+      track_dangling Track [ISOGND] on F.Cu, length 0.0107 mm @(96.85,38.17)
+      track_dangling Track [3V3_ISO] on B.Cu, length 3.0011 mm @(102.94,13.77)
+      track_dangling Track [3V3_ISO] on B.Cu, length 0.4789 mm @(96.00,2.62)
+      track_dangling Track [GND] on B.Cu, length 0.1842 mm @(61.19,-5.00)
+      track_dangling Track [GND] on In1.Cu, length 4.7625 mm @(64.30,-24.51)
+      track_dangling Track [5V] on B.Cu, length 2.7942 mm @(113.72,-43.18)
+      track_dangling Track [5V] on In2.Cu, length 5.7800 mm @(64.30,-18.73)
+      via_dangling Via [15V_ISO] on F.Cu - B.Cu @(90.35,43.90)
+      track_dangling Track [VCC] on F.Cu, length 1.0382 mm @(74.29,-2.51)
+      via_dangling Via [VCC] on F.Cu - B.Cu @(43.69,-20.29)
+      via_dangling Via [5V_ISOL] on F.Cu - B.Cu @(99.05,42.65)
+      via_dangling Via [5V_ISOL] on F.Cu - B.Cu @(81.88,42.30)
+      via_dangling Via [5V_ISOL] on F.Cu - B.Cu @(93.12,41.30)
+      track_dangling Track [PWM_G1] on F.Cu, length 2.8835 mm @(65.87,-22.16)
+      track_dangling Track [PWM_G1] on In2.Cu, length 2.4053 mm @(65.87,-24.57)
+      track_dangling Track [REF_1V65_ISO] on B.Cu, length 0.4840 mm @(105.10,9.46)
+      track_dangling Track [Net-(U7B--)] on B.Cu, length 0.9233 mm @(103.18,9.21)
+      track_dangling Track [Net-(U11-X)] on B.Cu, length 0.5388 mm @(59.89,-5.46)
+      track_dangling Track [ISO_DAB_SDM_RAW_VOLTAGE] on F.Cu, length 1.5481 mm @(100.24,33.06)
+   islands: 74 pour layers, 78 islands; none worse than the base
+   domain_gaps: OK
+   check_layout: OK
+   check_layout_v6: OK
+   assign_nets: after zone fill: 275 groups, 0 shorts, 0 orphans, 0 opens, 0 items with a foreign net; 4 v5 opens pending GUI layout
+   assign_nets: OK (report reports/assign_nets.txt)
+   (high voltage, whole board) block_A_hv: 126 pairs closer than the HV rule in the board
+== 40 renders
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/J26_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/J26_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/J26_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/J26_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/P_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/P_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/P_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/P_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/S_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/S_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/U19_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/U19_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/U19_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/U19_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/U9_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/U9_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/J26_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/J26_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/J26_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/J26_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/P_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/P_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/P_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/P_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/S_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/S_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/U19_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/U19_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/U19_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/U19_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/U9_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E/proposals/U9_F.Cu.png
+== 50 rows for lib/v6_copper.csv (main)
+   final_E_rows: 66 unrouted rows, 10 area rows -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-aaa854d0a083fa980/reports/v6/blocks/final_E_copper_rows.csv
