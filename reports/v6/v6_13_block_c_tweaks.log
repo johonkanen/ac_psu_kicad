@@ -1,0 +1,14 @@
+== v6 step 13: block C tweaks (In4 strip keep-out at C7-2, G's GND to J23-2)
+  pads: C7-2 DC+ (44.2, -55.0), J23-2 GND (88.01, -58.165); 'v5 aux P In2.Cu GND' net GND (domain P); barrier strip x 82.93 .. 87.91, y -52.98 .. -4.01
+  fill keep-out 'v6 step 13 HV keep-out In4 C7-2' on In4: C7-2's pad + 2.58 mm, 48 points, x 40.62 .. 47.78, y -58.58 .. -51.42
+  track GND In2 w 0.5 (G's In2 GND fill -> port (82.6, -54.6) -> J23-2), 7.19 mm (0.30 mm in G): (82.600,-54.300) (82.600,-54.600) (86.165,-58.165) (88.010,-58.165)
+  3 new tracks, 0 vias, 1 fill keep-out; nothing deleted, no part moved
+  4 rows for lib/v6_copper.csv -> reports/v6/v6_13_copper_rows.csv
+  saved /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a3ad7928579145a58/kicad/ac_psu.kicad_pcb
+drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 64; unconnected 43; parity 0
+C: open inside 0, open with one end in C 2, DRC errors 0 (-), dangling 1
+  open inside by net: 
+  open one end in C: DC+ 1, PWM_TRANS3 1
+     Zone 'v6 bus DC+ In1' [DC+] on In1.Cu, priority 6 @(116.00,-66.50) | Zone 'Proteus F.Cu pour 5 (fix 14)' [DC+] on F.Cu, priority 22 @(32.90,-21.22)
+     Track [PWM_TRANS3] on In3.Cu, length 16.0500 mm @(49.55,-46.90) | Track [PWM_TRANS3] on F.Cu, length 2.6000 mm @(67.15,0.60)
+   track_dangling Track [PWM_TRANS3] on In3.Cu, length 0.9000 mm @(45.50,-46.00)

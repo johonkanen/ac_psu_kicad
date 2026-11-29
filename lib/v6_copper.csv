@@ -658,3 +658,7 @@ unrouted,*,55.00,-56.83,56.45,-55.37,,"block C replay (V6_PLAN section 16, tools
 unrouted,*,104.63,-51.33,106.09,-49.87,,"block C replay (V6_PLAN section 16, tools/v6/route/block_C.py): new GND via"
 unrouted,*,107.76,-51.33,109.22,-49.87,,"block C replay (V6_PLAN section 16, tools/v6/route/block_C.py): new 5V via"
 area,F.Cu,47.20,-62.87,60.30,-51.95,,"block C replay (V6_PLAN section 16, tools/v6/route/block_C.py): v6 block C HV keep-out F.Cu 1: high-voltage pour cut back from other nets' copper"
+area,In4.Cu,40.12,-59.08,48.28,-50.92,,"v6 step 13 (tools/v6/v6_13_block_c_tweaks.py): fill keep-out 'v6 step 13 HV keep-out In4 C7-2' (the In4 GND strip 2.5 mm from C7-2)"
+unrouted,*,81.85,-55.35,83.35,-53.55,,"v6 step 13 (tools/v6/v6_13_block_c_tweaks.py): new GND copper on In2.Cu (G's GND to J23-2)"
+unrouted,*,81.85,-58.91,86.92,-53.85,,"v6 step 13 (tools/v6/v6_13_block_c_tweaks.py): new GND copper on In2.Cu (G's GND to J23-2)"
+unrouted,*,85.42,-58.91,88.76,-57.41,,"v6 step 13 (tools/v6/v6_13_block_c_tweaks.py): new GND copper on In2.Cu (G's GND to J23-2)"
