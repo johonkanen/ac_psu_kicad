@@ -1,0 +1,134 @@
+== 00 base board e2b584e, refilled (reference numbers)
+   drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 79; unconnected 68; parity 0
+   C: open inside 9, open with one end in C 17, DRC errors 0 (-), dangling 4
+     open inside by net: GND 6, 5V 2, PGND 1
+        PTH pad 4 [GND] of J21 @(2.73,-49.86) | PTH pad 2 [GND] of J21 @(1.46,-49.86)
+        Pad 2 [GND] of C148 on F.Cu @(2.77,-46.00) | Track [GND] on In1.Cu, length 0.0258 mm @(3.10,-49.25)
+        PTH pad 9 [GND] of J21 @(6.54,-51.13) | Track [GND] on B.Cu, length 0.4293 mm @(3.10,-50.14)
+        Pad 2 [GND] of C149 on F.Cu @(6.78,-46.00) | Pad 2 [GND] of C148 on F.Cu @(2.77,-46.00)
+        Pad 2 [GND] of C150 on F.Cu @(51.77,-55.00) | PTH pad 2 [GND] of J22 @(51.21,-58.86)
+        Pad 2 [GND] of C151 on F.Cu @(57.27,-55.00) | PTH pad 9 [GND] of J22 @(56.29,-60.13)
+        Pad 1 [5V] of C151 on F.Cu @(55.73,-55.00) | Track [5V] on In3.Cu, length 0.0250 mm @(55.02,-60.13)
+        Pad 2 [5V] of C57 on F.Cu @(108.49,-49.00) | Track [5V] on F.Cu, length 0.0250 mm @(95.70,-63.30)
+        Zone 'v6 bus PGND B' [PGND] on B.Cu, priority 6 @(8.00,-66.50) | PTH pad 1 [PGND] of C10 @(23.20,-55.00)
+     open one end in C: GND 3, 15V 2, DC+ 1, 5V 1, PWM_G3 1, PWM_G4 1, PWM_TRANS2 1, VCC 1, PWM_G1 1, PWM_G2 1, PWM_TRANS1 1, DAB_PWM_PRI_HI 1, DAB_PWM_PRI_LO 1, PWM_TRANS3 1
+        Zone 'v6 bus DC+ In3' [DC+] on In3.Cu, priority 6 @(116.00,-66.50) | Zone 'Proteus F.Cu pour 5 (fix 14)' [DC+] on F.Cu, priority 22 @(32.90,-21.22)
+        Track [15V] on In4.Cu, length 4.0000 mm @(-6.00,-48.60) | Track [15V] on F.Cu, length 3.3234 mm @(3.55,-49.35)
+        Track [15V] on B.Cu, length 13.8593 mm @(39.10,-44.20) | Pad 1 [15V] of C150 on F.Cu @(50.23,-55.00)
+        PTH pad 2 [GND] of J21 @(1.46,-49.86) | Track [GND] on In1.Cu, length 4.0000 mm @(-6.00,-49.86)
+        PTH pad 9 [GND] of J21 @(6.54,-51.13) | Zone 'v6 strip In4 GND' [GND] on In4.Cu, priority 4 @(-2.00,-80.00)
+        Track [GND] on F.Cu, length 0.0399 mm @(81.94,-51.50) | PTH pad 2 [GND] of J23 @(88.01,-58.16)
+        Track [5V] on F.Cu, length 1.0607 mm @(6.00,-51.95) | Track [5V] on In4.Cu, length 4.0000 mm @(-6.00,-53.60)
+        Track [PWM_G3] on In3.Cu, length 0.5000 mm @(43.00,-45.50) | PTH pad 1 [PWM_G3] of J22 @(51.21,-60.13)
+        Track [PWM_G4] on In3.Cu, length 10.9602 mm @(56.90,-37.30) | PTH pad 3 [PWM_G4] of J22 @(52.48,-60.13)
+        Track [PWM_TRANS2] on In2.Cu, length 0.5000 mm @(44.00,-45.50) | PTH pad 5 [PWM_TRANS2] of J22 @(53.75,-60.13)
+        Track [VCC] on In4.Cu, length 4.0000 mm @(-6.00,-52.40) | Track [VCC] on B.Cu, length 0.0691 mm @(2.60,-52.20)
+        Track [PWM_G1] on In3.Cu, length 0.5000 mm @(41.50,-45.50) | Track [PWM_G1] on In3.Cu, length 0.0500 mm @(7.00,-51.80)
+        PTH pad 3 [PWM_G2] of J21 @(2.73,-51.13) | Track [PWM_G2] on In2.Cu, length 0.5000 mm @(42.00,-45.50)
+        PTH pad 5 [PWM_TRANS1] of J21 @(4.00,-51.13) | Track [PWM_TRANS1] on In3.Cu, length 0.5000 mm @(42.50,-45.50)
+        Track [DAB_PWM_PRI_HI] on In2.Cu, length 0.5000 mm @(44.50,-45.50) | PTH pad 1 [DAB_PWM_PRI_HI] of J23 @(88.01,-59.44)
+        Track [DAB_PWM_PRI_LO] on In2.Cu, length 0.5000 mm @(45.00,-45.50) | PTH pad 3 [DAB_PWM_PRI_LO] of J23 @(89.28,-59.44)
+        Track [PWM_TRANS3] on F.Cu, length 2.6000 mm @(67.15,0.60) | PTH pad 5 [PWM_TRANS3] of J23 @(90.55,-59.44)
+      track_dangling Track [15V] on In3.Cu, length 0.0500 mm @(3.20,-49.05)
+      track_dangling Track [GND] on In1.Cu, length 0.0258 mm @(3.10,-49.25)
+      track_dangling Track [VCC] on B.Cu, length 0.0691 mm @(2.60,-52.20)
+      track_dangling Track [PWM_G1] on In3.Cu, length 0.0500 mm @(7.00,-51.80)
+   islands: 74 pour layers, 78 islands
+   domain_gaps: OK
+   check_layout: OK
+   check_layout_v6: OK
+   assign_nets: after zone fill: 338 groups, 0 shorts, 0 orphans, 0 opens, 0 items with a foreign net; 39 v5 opens pending GUI layout
+   assign_nets: OK (report reports/assign_nets.txt)
+   block_C_hv: 7 pairs closer than the HV rule in C
+   block_C_hv: 149 pairs closer than the HV rule in the board
+== 10 design -> CSV (drawn on the refilled base: geo.Ctx reads the pour fills)
+   dead copper: 57 tracks
+   15V A port -48.6 In4 to J21-6 from the north: 7.3 mm on In4.Cu
+   5V A port -53.6 In4 to J21-7 from the south: 9.7 mm on In4.Cu
+   VCC A port -52.4 In4 to its via: 2.3 mm on In4.Cu
+   VCC via to C's VCC copper at (2.6, -52.2): 2.3 mm on B.Cu
+   GND A port -49.86 In1 through J21-2 to J21-4: 4.7 mm on In1.Cu
+   GND J21-4 north of the pin row to J21-9: 8.5 mm on In1.Cu
+   GND C148-2 to its via: 1.2 mm on F.Cu
+   GND C148-2 via down to the J21 GND run: 1.9 mm on In1.Cu
+   GND C149-2 to its via: 1.1 mm on F.Cu
+   GND C149-2 via down to the J21 GND run: 2.0 mm on In1.Cu
+   GND J21-9 down the J32 / J31 gap into the In4 strip: 15.6 mm on In4.Cu
+   PWM_TRANS3 E port down the channel east of C7 and west to the U-turn via: 23.8 mm on In3.Cu
+   PWM_G4 E port down the channel east of C7 and west to the U-turn via: 25.2 mm on In3.Cu
+   PWM_G3 E port down the channel east of C7 and west to the U-turn via: 25.0 mm on In3.Cu
+   DAB_PWM_PRI_LO E port down the channel east of C7 and west to the U-turn via: 23.6 mm on In2.Cu
+   DAB_PWM_PRI_HI E port down the channel east of C7 and west to the U-turn via: 23.4 mm on In2.Cu
+   PWM_TRANS2 E port down the channel east of C7 and west to the U-turn via: 23.1 mm on In2.Cu
+   PWM_G1 E port down the channel east of C7, west, up between C10-1 / C10-2, to J21-1: 73.2 mm on In3.Cu
+   PWM_G2 E port down the channel east of C7, west, up between C10-1 / C10-2, to J21-3: 71.4 mm on In2.Cu
+   PWM_TRANS1 E port down the channel east of C7, west, up between C10-1 / C10-2, to J21-5: 69.4 mm on In3.Cu
+   PWM_TRANS1 via up into J21-5 (the swap with PWM_G1): 1.9 mm on F.Cu
+   PWM_G3 U-turn via to J22-1: 7.8 mm on B.Cu
+   PWM_G4 U-turn via to J22-3: 9.4 mm on B.Cu
+   PWM_TRANS2 U-turn via to J22-5: 10.4 mm on B.Cu
+   DAB_PWM_PRI_HI U-turn via north of J22, under J34 / J33 beside the 15V run, to J23-1: 58.7 mm on In4.Cu
+   DAB_PWM_PRI_LO U-turn via north of J22, under J34 / J33 beside the 15V run, to J23-3: 59.8 mm on In4.Cu
+   PWM_TRANS3 U-turn via north of J22, under J34 / J33 beside the 15V run, to J23-5: 60.9 mm on In4.Cu
+   15V 15V In4 run's end turned east of the J23 PWMs: 4.8 mm on In4.Cu
+   15V C150-1 to J22-6 from the north: 6.6 mm on F.Cu
+   GND C150-2 to its via: 1.1 mm on F.Cu
+   GND C150-2 via to J22-2 from the north: 3.1 mm on In1.Cu
+   5V C151-1 to its via: 1.1 mm on F.Cu
+   5V C151-1 via to the 5V In3 trunk (J22 -> J23): 6.1 mm on In3.Cu
+   GND C151-2 to J22-9 from the east: 6.1 mm on F.Cu
+   5V 5V F.Cu run J21 - J22 at y -63.65 (was -61.1): 41.4 mm on F.Cu
+   PGND C10-1 to the PGND bus band (B.Cu): 12.0 mm on B.Cu
+   GND C57-1 to its via: 1.6 mm on F.Cu
+   GND C57-1 via to the In4 strip: 15.4 mm on In4.Cu
+   5V C57-2 to its via: 1.6 mm on F.Cu
+   5V C57-2 via to J23's 5V via: 23.0 mm on B.Cu
+   fill keep-outs: 1 (F.Cu, DC+ pour 5)
+   block_C_make: {'pad': 37, 'needtrack': 7, 'needvia': 4, 'needzone': 9, 'deadtrack': 57, 'track': 132, 'via': 14, 'keepout': 1} -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/tools/v6/route/block_C_copper.csv
+   block_C_make: dev board /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/build/blockC/make.kicad_pcb
+== 20 replay on a fresh e2b584e board
+   block_C: 37 pads checked: all at their positions with their nets
+   block_C: 20 kept items (tracks, vias, zones) the new copper joins or keeps: all present
+   block_C: dead kept copper deleted: 57 tracks, 0 vias; 0 tracks shortened
+   block_C: added 132 tracks, 14 vias (locked), 0 copper zones, 1 fill keep-outs; no part moves
+   block_C: saved /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/build/blockC/replay.kicad_pcb
+   same: 5609 / 5609 tracks + vias; only in A 0, only in B 0; zones 136 / 136, only in A 0, only in B 0; footprints differing 0 []
+   (second run refuses: block_C: 58 listed item(s) not found (not the e2b584e board, or C applied already); nothing saved)
+== 30 checks on the replayed board (refilled)
+   drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 64; unconnected 44; parity 0
+   C: open inside 0, open with one end in C 3, DRC errors 0 (-), dangling 1
+     open inside by net: 
+     open one end in C: DC+ 1, GND 1, PWM_TRANS3 1
+        Zone 'v6 bus DC+ In3' [DC+] on In3.Cu, priority 6 @(116.00,-66.50) | Zone 'Proteus F.Cu pour 5 (fix 14)' [DC+] on F.Cu, priority 22 @(32.90,-21.22)
+        Track [GND] on F.Cu, length 0.0399 mm @(81.94,-51.50) | PTH pad 2 [GND] of J23 @(88.01,-58.16)
+        Track [PWM_TRANS3] on In3.Cu, length 16.0500 mm @(49.55,-46.90) | Track [PWM_TRANS3] on F.Cu, length 2.6000 mm @(67.15,0.60)
+      track_dangling Track [PWM_TRANS3] on In3.Cu, length 0.9000 mm @(45.50,-46.00)
+   islands: 74 pour layers, 78 islands; none worse than the base
+   domain_gaps: OK
+   check_layout: OK
+   check_layout_v6: OK
+   assign_nets: after zone fill: 314 groups, 0 shorts, 0 orphans, 0 opens, 0 items with a foreign net; 28 v5 opens pending GUI layout
+   assign_nets: OK (report reports/assign_nets.txt)
+   block_C_hv: 1 pairs closer than the HV rule in C, 0 with block C copper, 1 on the base board
+   block_C_hv: 143 pairs closer than the HV rule in the board
+== 40 renders of C
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_In1.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_In4.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j21_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j21_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j21_In1.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j21_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j21_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j21_In4.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j22_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j22_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j22_In1.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j22_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j22_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C/C_j22_In4.Cu.png
+== 50 rows for lib/v6_copper.csv
+   block_C_rows: 145 unrouted rows, 58 area rows -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a55633504b021d0ba/reports/v6/blocks/block_C_copper_rows.csv
