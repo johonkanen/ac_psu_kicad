@@ -39,7 +39,8 @@ HEIGHT = dict(L.HEIGHT)
 # soldered wire landings (pigtail holes, the SW landing pins AFE_OUT1 / J5 / J7 / INU_OUT2): 0 mm, the wire is not checked
 HEIGHT.update({"WirePigtail_D6.0mm_Drill3.0mm": 0.0, "Terminal_D4.0mm_Drill2.55mm": 0.0, "Wuerth_REDCUBE-PressFit_7462810_M3": 7.0, "Samtec_SHF-105-01-L-D-TH": 5.33,
                "Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4": 10.2, "R_0603_1608Metric": 0.55, "C_0603_1608Metric": 0.9,
-               "D_SOD-323": 1.1, "D_SOD-123": 1.35})
+               "D_SOD-323": 1.1, "D_SOD-123": 1.35,
+               "Fiducial_1mm_Mask2mm": 0.0})   # step 15: bare copper dot, nothing stands on it
 # 5. inductor profiles (V6_PLAN sections 14 / 15, planning session 2026-11-26): upright toroids, R 26.6 mm, 27.9 mm
 #    thick across the wall, centred between their leads, standing on a 5 mm spacer; under the rim at distance d along
 #    the wall the free height is s + R - sqrt(R^2 - d^2). Top-side parts in the body's strip must fit under it; a part

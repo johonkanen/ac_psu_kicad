@@ -146,7 +146,11 @@ def check_ties(board, errors):
 
 def check_holes(board, recs, errors):
     holes = [p for p in recs if p["kind"] == "hole"]
-    fps = [fp for fp in board.GetFootprints() if fp.IsBoardOnly() and not fp.GetReference().startswith("TIE_")]
+    fps = [fp for fp in board.GetFootprints() if fp.IsBoardOnly() and not fp.GetReference().startswith(("TIE_", "FID"))]
+    for fp in board.GetFootprints():   # v6 step 15: fiducials, board-only, one SMD pad without net
+        if fp.GetReference().startswith("FID") and (not fp.IsBoardOnly() or len(fp.Pads()) != 1 or any(
+                p.GetNetname() or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD for p in fp.Pads())):
+            errors.append(f"{fp.GetReference()}: a fiducial must be board-only with one SMD pad without net")
     for h in holes:
         hit = []
         for fp in fps:

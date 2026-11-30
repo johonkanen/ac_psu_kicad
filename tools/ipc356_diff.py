@@ -127,6 +127,8 @@ def main():
             p = Path(tmp) / "ac_psu.d356"
             export(p)
             kic = parse_kicad(p)
+    # v6 step 15: fiducials FIDn (board-only copper dots, no net) have no Proteus counterpart
+    kic = [r for r in kic if not re.fullmatch(r"FID\d+", r["refdes"])]
 
     errors = []
     # candidates per key
