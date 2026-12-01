@@ -1,0 +1,94 @@
+{
+ "geometry": "build/review/card_copper.json",
+ "out": "reports/review/copper_loss/card",
+ "current": 20.0,
+ "pitch_mm": 0.05,
+ "thermal_pitch_mm": 0.25,
+ "rho_ohm_m": 1.99e-08,
+ "via_plating_mm": 0.018,
+ "k_laminate": 0.5,
+ "film_w_m2k": 10.0,
+ "copper_mm": {
+  "F.Cu": 0.07,
+  "In1.Cu": 0.035,
+  "In2.Cu": 0.035,
+  "B.Cu": 0.07
+ },
+ "dielectric_mm": [
+  0.2,
+  1.07,
+  0.2
+ ],
+ "cases": [
+  {
+   "name": "dc+_J1_Q1",
+   "net": "DC+",
+   "src": [
+    "J1"
+   ],
+   "snk": [
+    "Q1.D"
+   ],
+   "sum": true
+  },
+  {
+   "name": "sw_Q1_J3",
+   "net": "SW",
+   "src": [
+    "Q1.S"
+   ],
+   "snk": [
+    "J3"
+   ],
+   "sum": true
+  },
+  {
+   "name": "sw_J3_Q2",
+   "net": "SW",
+   "src": [
+    "J3"
+   ],
+   "snk": [
+    "Q2.D"
+   ],
+   "sum": false
+  },
+  {
+   "name": "dc-_Q2_J2",
+   "net": "DC-",
+   "src": [
+    "Q2.S"
+   ],
+   "snk": [
+    "J2"
+   ],
+   "sum": true
+  },
+  {
+   "name": "mid_J4_caps_hi",
+   "net": "MID",
+   "src": [
+    "J4"
+   ],
+   "snk": [
+    "C7",
+    "C8",
+    "C9"
+   ],
+   "sum": false
+  },
+  {
+   "name": "mid_J4_caps_lo",
+   "net": "MID",
+   "src": [
+    "J4"
+   ],
+   "snk": [
+    "C11",
+    "C12",
+    "C13"
+   ],
+   "sum": false
+  }
+ ]
+}

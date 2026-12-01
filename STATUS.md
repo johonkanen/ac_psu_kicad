@@ -38,6 +38,17 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
   ISO lane; U18 temperature at 450 V; double-pulse test of the card (decides R_off); control card out when an ISO
   card east of J11 is pulled.
 
+## v6 step 16 – two narrow power joints widened after the 20 A copper-loss check (2026-12-01, branch `step-16`)
+
+- `REVIEW_CHECKLIST.md` (new): review checklist for the baseboard and the half-bridge card before ordering. Section 1
+  is done: DC loss of every power path at 20 A (`tools/review/`, results in `reports/review/copper_loss/`).
+- `tools/v6/v6_16_necks.py`: a 3.0 mm B.Cu track joins J9 and R91 pad 4 (`INU_CHOKE` 4.7 -> 0.8 mOhm); an F.Cu pour
+  runs from the ISOPGND bus end at J40 to R64 pad 3 (13.1 -> 2.6 mOhm from J40). Two area rows in `lib/v6_copper.csv`.
+  DRC unchanged (0 unconnected, 0 parity), check_all passes, fab outputs regenerated (`fab/make_fab.sh`).
+- Open from the check: `LEMOUT` (11.9 mOhm, 4.7 W at 20 A), `JEE`, `AC_IN2` are long single-layer runs; 2 oz outer
+  copper halves them but JLC's 2 oz annular-ring figure (0.254 mm) has to be asked about first (checklist 1.1).
+- The card's DC+ plane was fixed in `~/dev/hb_power_card-rev1` the same day (checklist 1.2).
+
 ## v6 step 15 – manufacturing clean-up (2026-11-30, `v6-baseboard`)
 
 User 2026-11-30, "go ahead with the cleanup". `tools/v6/v6_15_fab_cleanup.sh` (driver, heavy: DRC with zone refill per

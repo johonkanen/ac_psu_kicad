@@ -1,0 +1,347 @@
+{
+ "geometry": "build/review/baseboard_copper.json",
+ "out": "reports/review/copper_loss/baseboard_2oz",
+ "current": 20.0,
+ "pitch_mm": 0.1,
+ "thermal_pitch_mm": 0.5,
+ "rho_ohm_m": 1.99e-08,
+ "via_plating_mm": 0.018,
+ "k_laminate": 0.5,
+ "film_w_m2k": 10.0,
+ "copper_mm": {
+  "F.Cu": 0.07,
+  "In1.Cu": 0.0152,
+  "In2.Cu": 0.0152,
+  "In3.Cu": 0.0152,
+  "In4.Cu": 0.0152,
+  "B.Cu": 0.07
+ },
+ "dielectric_mm": [
+  0.0994,
+  0.55,
+  0.1088,
+  0.55,
+  0.0994
+ ],
+ "cases": [
+  {
+   "name": "afe_L1_1_acin1",
+   "net": "AC_IN_1",
+   "src": [
+    "ACIN1"
+   ],
+   "snk": [
+    "R20.3"
+   ],
+   "sum": true
+  },
+  {
+   "name": "afe_L1_2_jee",
+   "net": "/01 afe/JEE",
+   "src": [
+    "R20.1"
+   ],
+   "snk": [
+    "CM2.3"
+   ],
+   "sum": true
+  },
+  {
+   "name": "afe_L1_3_cmfilt1",
+   "net": "/01 afe/CMFILT1",
+   "src": [
+    "CM2.2"
+   ],
+   "snk": [
+    "CM1.3"
+   ],
+   "sum": true
+  },
+  {
+   "name": "afe_L1_4_filter_input",
+   "net": "/01 afe/FILTER_INPUT",
+   "src": [
+    "CM1.1"
+   ],
+   "snk": [
+    "FILTER_IN1"
+   ],
+   "sum": true
+  },
+  {
+   "name": "afe_L2_1_acin2",
+   "net": "AC_IN2",
+   "src": [
+    "ACIN2"
+   ],
+   "snk": [
+    "CM2.4"
+   ],
+   "sum": true
+  },
+  {
+   "name": "afe_L2_2_cmfilt2",
+   "net": "/01 afe/CMFILT2",
+   "src": [
+    "CM2.1"
+   ],
+   "snk": [
+    "CM1.4"
+   ],
+   "sum": true
+  },
+  {
+   "name": "afe_L2_3_lemout",
+   "net": "/01 afe/LEMOUT",
+   "src": [
+    "CM1.2"
+   ],
+   "snk": [
+    "R48.3"
+   ],
+   "sum": true
+  },
+  {
+   "name": "afe_L2_4_afe_choke1",
+   "net": "AFE_CHOKE1",
+   "src": [
+    "R48.4"
+   ],
+   "snk": [
+    "FILTER_OUT1"
+   ],
+   "sum": true
+  },
+  {
+   "name": "afe_L2_5_sw_afe_1",
+   "net": "SW_AFE_1",
+   "src": [
+    "J5"
+   ],
+   "snk": [
+    "J5S"
+   ],
+   "sum": true
+  },
+  {
+   "name": "dc+_J31_J35",
+   "net": "DC+",
+   "src": [
+    "J31"
+   ],
+   "snk": [
+    "J35"
+   ],
+   "sum": true
+  },
+  {
+   "name": "dc+_J33_J35",
+   "net": "DC+",
+   "src": [
+    "J33"
+   ],
+   "snk": [
+    "J35"
+   ],
+   "sum": false
+  },
+  {
+   "name": "dc+_J31_J33",
+   "net": "DC+",
+   "src": [
+    "J31"
+   ],
+   "snk": [
+    "J33"
+   ],
+   "sum": false
+  },
+  {
+   "name": "pgnd_J36_J32",
+   "net": "PGND",
+   "src": [
+    "J36"
+   ],
+   "snk": [
+    "J32"
+   ],
+   "sum": true
+  },
+  {
+   "name": "pgnd_J36_J34",
+   "net": "PGND",
+   "src": [
+    "J36"
+   ],
+   "snk": [
+    "J34"
+   ],
+   "sum": false
+  },
+  {
+   "name": "pgnd_J34_J32",
+   "net": "PGND",
+   "src": [
+    "J34"
+   ],
+   "snk": [
+    "J32"
+   ],
+   "sum": false
+  },
+  {
+   "name": "isodc+_J41_J37",
+   "net": "ISODC+",
+   "src": [
+    "J41"
+   ],
+   "snk": [
+    "J37"
+   ],
+   "sum": true
+  },
+  {
+   "name": "isodc+_J41_J39",
+   "net": "ISODC+",
+   "src": [
+    "J41"
+   ],
+   "snk": [
+    "J39"
+   ],
+   "sum": false
+  },
+  {
+   "name": "isodc+_J39_J37",
+   "net": "ISODC+",
+   "src": [
+    "J39"
+   ],
+   "snk": [
+    "J37"
+   ],
+   "sum": false
+  },
+  {
+   "name": "isopgnd_J38_R64",
+   "net": "ISOPGND",
+   "src": [
+    "J38"
+   ],
+   "snk": [
+    "R64.3"
+   ],
+   "sum": true
+  },
+  {
+   "name": "isopgnd_J40_R64",
+   "net": "ISOPGND",
+   "src": [
+    "J40"
+   ],
+   "snk": [
+    "R64.3"
+   ],
+   "sum": false
+  },
+  {
+   "name": "isopgnd_J38_J40",
+   "net": "ISOPGND",
+   "src": [
+    "J38"
+   ],
+   "snk": [
+    "J40"
+   ],
+   "sum": false
+  },
+  {
+   "name": "dab_ground_R64_J42",
+   "net": "DAB_GROUND",
+   "src": [
+    "R64.4"
+   ],
+   "snk": [
+    "J42"
+   ],
+   "sum": true
+  },
+  {
+   "name": "inv_B_1_sw_inv_b",
+   "net": "SW_INV_B",
+   "src": [
+    "J7S.1"
+   ],
+   "snk": [
+    "J7"
+   ],
+   "sum": true
+  },
+  {
+   "name": "inv_B_2_inu_choke",
+   "net": "INU_CHOKE",
+   "src": [
+    "J9"
+   ],
+   "snk": [
+    "R91.4"
+   ],
+   "sum": true
+  },
+  {
+   "name": "inv_B_3_inductor_output",
+   "net": "/05 VSI/INDUCTOR_OUTPUT",
+   "src": [
+    "R91.3"
+   ],
+   "snk": [
+    "CM3.1"
+   ],
+   "sum": true
+  },
+  {
+   "name": "inv_B_4_afe_relay",
+   "net": "/05 VSI/AFE_RELAY",
+   "src": [
+    "CM3.3"
+   ],
+   "snk": [
+    "R79.1"
+   ],
+   "sum": true
+  },
+  {
+   "name": "inv_B_5_ac_out_1",
+   "net": "AC_OUT_1",
+   "src": [
+    "R79.3"
+   ],
+   "snk": [
+    "ACOUT1"
+   ],
+   "sum": true
+  },
+  {
+   "name": "inv_A_1_inu_filter_input",
+   "net": "/05 VSI/INU_FILTER_INPUT",
+   "src": [
+    "J10"
+   ],
+   "snk": [
+    "CM3.2"
+   ],
+   "sum": true
+  },
+  {
+   "name": "inv_A_2_ac_out_2",
+   "net": "AC_OUT_2",
+   "src": [
+    "CM3.4"
+   ],
+   "snk": [
+    "ACOUT2"
+   ],
+   "sum": true
+  }
+ ]
+}
