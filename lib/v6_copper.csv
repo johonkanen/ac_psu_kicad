@@ -1170,3 +1170,5 @@ area,F.Cu,113.75,-81.25,116.75,-78.25,,"v6 step 15: fiducial FID3 (1 mm copper d
 area,B.Cu,-123.75,66.75,-120.75,69.75,,"v6 step 15: fiducial FID4 (1 mm copper dot, board-only)"
 area,B.Cu,-126.25,-81.25,-123.25,-78.25,,"v6 step 15: fiducial FID5 (1 mm copper dot, board-only)"
 area,B.Cu,113.75,-81.25,116.75,-78.25,,"v6 step 15: fiducial FID6 (1 mm copper dot, board-only)"
+area,B.Cu,-82.6,45.8,-69.3,49.1,,"v6 step 16: INU_CHOKE link R91 pad 4 - J9, 3.0 mm B.Cu track (20 A copper-loss check)"
+area,F.Cu,82.9,46.9,108.75,69.3,,"v6 step 16: ISOPGND pour from the bus end at J40 to R64 pad 3 (20 A copper-loss check)"
