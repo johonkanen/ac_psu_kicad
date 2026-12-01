@@ -1,0 +1,17 @@
+== v6 step 9: block A part tweaks (C64 180, R90 0.2 mm, PGND pour 7 2.5 mm, R48 turned)
+  3. zone 'Proteus F.Cu pour 7' [PGND] clearance 2.0 -> 2.5 mm
+  deleted: 22 tracks + 25 pieces of the LEMOUT tail, 13 vias (12 AFE_CHOKE1 field, 1 VCC), 4 zones (v6 AFE_CHOKE1 link F.Cu, v6 AFE_CHOKE1 link In1.Cu, v6 AFE_CHOKE1 link In2.Cu, v6 AFE_CHOKE1 link B.Cu)
+  R48: (-36.00, -62.40) 0 deg -> (-36.00, -60.60) -90 deg
+  C64: (-28.00, -78.50) 0 deg -> (-28.00, -78.50) 180 deg
+  R90: (-105.30, -64.60) -90 deg -> (-105.30, -64.80) -90 deg
+  track LEMOUT B.Cu w 2.0: (-28.150,-57.500) (-28.150,-61.600) (-29.100,-62.550) (-32.000,-62.550)
+  track SHUNT1 B.Cu w 0.2: (-37.950,-63.050) (-37.950,-65.000) (-36.656,-66.294) (-36.656,-67.999)
+  track SHUNT2 B.Cu w 0.152: (-38.050,-58.150) (-38.900,-59.000) (-38.900,-64.900) (-38.300,-65.500) (-38.300,-67.300) (-37.913,-67.687) (-37.913,-67.999)
+  track GND B.Cu w 0.3: (-27.520,-82.300) (-27.520,-78.500)
+  track VCC B.Cu w 0.3: (-28.480,-78.500) (-29.000,-79.400)
+  via VCC at (-29.000, -79.400)
+  zone 'v6 AFE_CHOKE1 link B.Cu' [AFE_CHOKE1] B.Cu priority 16 clearance 1.0
+  fill keep-out 'v6 step 9 HV keep-out F.Cu 1': x -31.81 .. -26.19, y -82.21 .. -76.59
+  15 new tracks / vias, 1 zone, 1 fill keep-outs; via balance: -13 +1
+  82 rows for lib/v6_copper.csv -> reports/v6/v6_9_copper_rows.csv
+  saved /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-ab0d18a3d80d1b3a9/kicad/ac_psu.kicad_pcb

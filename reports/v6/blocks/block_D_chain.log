@@ -1,0 +1,154 @@
+== 00 base board cd77700, refilled (reference numbers)
+   drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 64; unconnected 44; parity 0
+   D: open inside 12, open with one end in D 15, DRC errors 0 (-), dangling 13
+     open inside by net: ISOGND 4, ISOPGND 3, 5V_ISOL 2, 15V_ISO 1, Net-(U7A--) 1, Net-(U7A-+) 1
+        Pad 2 [ISOGND] of C154 on F.Cu @(8.50,42.27) | Pad 2 [ISOGND] of C155 on F.Cu @(8.50,45.27)
+        PTH pad 9 [ISOGND] of J24 @(13.27,42.26) | Pad 2 [ISOGND] of C154 on F.Cu @(8.50,42.27)
+        PTH pad 2 [ISOGND] of J24 @(14.54,47.34) | PTH pad 4 [ISOGND] of J24 @(14.54,46.07)
+        PTH pad 4 [ISOGND] of J24 @(14.54,46.07) | PTH pad 9 [ISOGND] of J24 @(13.27,42.26)
+        Track [15V_ISO] on In3.Cu, length 0.0650 mm @(14.54,44.80) | Track [15V_ISO] on F.Cu, length 0.2500 mm @(8.75,40.70)
+        PTH pad 1 [ISOPGND] of J38 @(22.23,46.73) | PTH pad 1 [ISOPGND] of J38 @(24.77,46.73)
+        PTH pad 1 [ISOPGND] of J38 @(24.77,46.73) | Zone 'v6 bus ISOPGND In4' [ISOPGND] on In4.Cu, priority 6 @(86.50,61.40)
+        Zone 'Proteus F.Cu pour 8 (fix 14) (part 2) (part 2)' [ISOPGND] on F.C @(75.25,49.38) | Zone 'v6 bus ISOPGND F' [ISOPGND] on F.Cu, priority 6 @(86.50,61.40)
+        PTH pad 7 [5V_ISOL] of J24 @(13.27,43.53) | Pad 1 [5V_ISOL] of C155 on F.Cu @(8.50,43.73)
+        PTH pad 7 [5V_ISOL] of J24 @(13.27,43.53) | Track [5V_ISOL] on F.Cu, length 0.0250 mm @(63.75,49.65)
+        Track [Net-(U7A--)] on In1.Cu, length 0.0120 mm @(27.40,56.66) | Track [Net-(U7A--)] on B.Cu, length 3.2676 mm @(-4.57,48.00)
+        Track [Net-(U7A-+)] on In1.Cu, length 0.0240 mm @(27.40,57.27) | Track [Net-(U7A-+)] on B.Cu, length 5.7000 mm @(-6.25,44.15)
+     open one end in D: ISOGND 2, 15V_ISO 2, Net-(U2-+) 1, Net-(U2--) 1, /05 VSI/INDUCTOR_OUTPUT 1, 5V_ISOL 1, PWM_Q7 1, PWM_Q8 1, Net-(U7B--) 1, DAB_PWM_HI_SEC 1, DAB_PWM_LO_SEC 1, PWM_TRANS4 1, GPIO_BYPASS_RLY_ISO 1
+        PTH pad 9 [ISOGND] of J24 @(13.27,42.26) | Track [ISOGND] on In1.Cu, length 0.9475 mm @(12.60,37.33)
+        PTH pad 4 [ISOGND] of J24 @(14.54,46.07) | Track [ISOGND] on B.Cu, length 1.4886 mm @(59.20,40.15)
+        Track [Net-(U2-+)] on In1.Cu, length 8.0190 mm @(26.60,29.98) | Track [Net-(U2-+)] on In1.Cu, length 1.3500 mm @(28.75,58.50)
+        Track [Net-(U2--)] on In1.Cu, length 10.1280 mm @(27.20,27.87) | Track [Net-(U2--)] on In1.Cu, length 1.3500 mm @(28.75,57.89)
+        Track [15V_ISO] on In3.Cu, length 21.0500 mm @(37.45,43.00) | Track [15V_ISO] on In3.Cu, length 15.9310 mm @(16.40,22.07)
+        Track [15V_ISO] on B.Cu, length 1.2021 mm @(90.95,44.65) | Track [15V_ISO] on B.Cu, length 0.2828 mm @(92.20,46.00)
+        Pad 2 [/05 VSI/INDUCTOR_OUTPUT] of R62 on B.Cu @(-20.07,48.00) | Track [/05 VSI/INDUCTOR_OUTPUT] on B.Cu, length 3.0000 mm @(-41.00,57.60)
+        Pad 1 [5V_ISOL] of C155 on F.Cu @(8.50,43.73) | Track [5V_ISOL] on In4.Cu, length 3.0000 mm @(-41.00,40.60)
+        Track [PWM_Q7] on B.Cu, length 0.5000 mm @(83.64,45.50) | Track [PWM_Q7] on In1.Cu, length 0.0180 mm @(13.25,47.35)
+        Track [PWM_Q8] on B.Cu, length 0.5000 mm @(61.30,45.50) | PTH pad 3 [PWM_Q8] of J24 @(13.27,46.07)
+        Track [Net-(U7B--)] on In1.Cu, length 1.9860 mm @(26.00,36.01) | Track [Net-(U7B--)] on In3.Cu, length 0.0120 mm @(60.00,55.45)
+        Track [DAB_PWM_HI_SEC] on B.Cu, length 0.5000 mm @(88.72,45.50) | Track [DAB_PWM_HI_SEC] on B.Cu, length 1.4500 mm @(91.65,49.15)
+        PTH pad 3 [DAB_PWM_LO_SEC] of J26 @(93.43,49.66) | Track [DAB_PWM_LO_SEC] on B.Cu, length 0.5000 mm @(87.45,45.50)
+        Track [PWM_TRANS4] on B.Cu, length 0.5000 mm @(86.19,45.50) | Track [PWM_TRANS4] on B.Cu, length 2.6500 mm @(93.70,48.65)
+        Pad 15 [GPIO_BYPASS_RLY_ISO] of U19 on B.Cu @(66.83,40.15) | Track [GPIO_BYPASS_RLY_ISO] on B.Cu, length 3.9598 mm @(62.20,46.00)
+      track_dangling Track [Net-(U2-+)] on In1.Cu, length 0.0020 mm @(27.40,58.50)
+      track_dangling Track [Net-(U2--)] on In1.Cu, length 0.0140 mm @(27.40,57.89)
+      track_dangling Track [15V_ISO] on B.Cu, length 0.2828 mm @(92.20,46.00)
+      track_dangling Track [15V_ISO] on In3.Cu, length 1.2021 mm @(14.60,44.80)
+      track_dangling Track [Net-(U7A--)] on B.Cu, length 3.2676 mm @(-4.57,48.00)
+      track_dangling Track [Net-(U7A--)] on In1.Cu, length 0.0120 mm @(27.40,56.66)
+      track_dangling Track [Net-(U7B--)] on In3.Cu, length 0.0120 mm @(60.00,55.45)
+      track_dangling Track [Net-(U7A-+)] on B.Cu, length 5.7000 mm @(-6.25,44.15)
+      track_dangling Track [Net-(U7A-+)] on In1.Cu, length 0.0240 mm @(27.40,57.27)
+      track_dangling Track [DAB_PWM_HI_SEC] on B.Cu, length 0.5000 mm @(92.85,46.50)
+      track_dangling Track [PWM_TRANS4] on B.Cu, length 2.6500 mm @(93.70,48.65)
+      track_dangling Track [GPIO_BYPASS_RLY_ISO] on B.Cu, length 3.9598 mm @(62.20,46.00)
+      track_dangling Track [GPIO_BYPASS_RLY_ISO] on In2.Cu, length 0.5536 mm @(25.65,41.05)
+   islands: 74 pour layers, 78 islands
+   domain_gaps: OK
+   check_layout: OK
+   check_layout_v6: OK
+   assign_nets: after zone fill: 314 groups, 0 shorts, 0 orphans, 0 opens, 0 items with a foreign net; 28 v5 opens pending GUI layout
+   assign_nets: OK (report reports/assign_nets.txt)
+   block_D_hv: 21 pairs closer than the HV rule in D
+   block_D_hv: 143 pairs closer than the HV rule in the board
+== 10 design -> CSV (drawn on the refilled base: geo.Ctx reads the pour fills)
+   dead copper: 77 tracks, 1 vias; 5 sdm reserve rule areas removed
+   == west
+   INDUCTOR_OUTPUT B port -> R62-2: 21.4 mm, 0 vias, B.Cu (-38.00,57.60) (-28.40,48.00) (-20.55,48.00) [1 s]
+   15V_ISO F port -> J24's In3 run: 5.0 mm on In3.Cu
+   ISOGND F port -> its via: 0.8 mm on In1.Cu
+   ISOGND via -> J24-9, round the even column to J24-4 / J24-2: 13.6 mm on B.Cu
+   ISOGND C154-2 -> J24-9: 4.8 mm on F.Cu
+   ISOGND C155-2 west round -> C154-2: 5.2 mm on F.Cu
+   15V_ISO C154-1 -> F port run: 8.1 mm, 1 vias, F.Cu (8.50,40.73) (15.90,40.70) | In3.Cu (15.90,40.70) (16.40,40.20) [0 s]
+   5V_ISOL B port -> C155-1: 49.2 mm, 1 vias, In4.Cu (-38.00,40.60) (6.80,40.60) (9.20,43.00) | F.Cu (9.20,43.00) (8.60,43.60) (8.50,43.73) [3 s]
+   5V_ISOL C155-1 -> J24-7: 4.9 mm, 0 vias, F.Cu (8.50,43.73) (8.60,43.60) (8.70,43.50) (13.27,43.53) [0 s]
+   == sdm
+   3V3_ISO B port -> its via: 33.0 mm on In4.Cu
+   MDATA_INU B port -> west via: 51.0 mm on In4.Cu
+   INU_ADCLK B port -> west via: 51.8 mm on In4.Cu
+   MDATA_INU In3 north of J38 to the column: 16.4 mm on In3.Cu
+   INU_ADCLK In3 north of J38 to the column: 15.6 mm on In3.Cu
+   3V3_ISO In3 over the pair (In4) and north of J38 to the column: 35.1 mm on In3.Cu
+   ISOGND J24-2 north and east beside the pair to the column: 19.9 mm on In3.Cu
+   ISOGND guard south of the pair, In2 past J37: 11.3 mm on In2.Cu
+   3V3_ISO In2 past J37, down west of J25 into the 3V3 plane: 34.3 mm on In2.Cu
+   MDATA_INU In2 east to its via: 31.2 mm on In2.Cu
+   INU_ADCLK In2 east to its via: 31.9 mm on In2.Cu
+   MDATA_INU B.Cu east and down to E's port 73.5: 16.9 mm on B.Cu
+   INU_ADCLK B.Cu east and down to E's port 74.0: 17.1 mm on B.Cu
+   == taps
+   Net-(U7B--) column -> corridor via: 12.9 mm on F.Cu
+   Net-(U7B--) corridor via -> pass-1 end: 18.4 mm on In3.Cu
+   Net-(U7B--) F port -> its via: 9.6 mm on In1.Cu
+   Net-(U7B--) B.Cu riser west of J38 -> column: 23.9 mm on B.Cu
+   Net-(U2-+) F port -> its via: 11.8 mm on In1.Cu
+   Net-(U2-+) B.Cu riser west of J38 -> column: 25.8 mm on B.Cu
+   Net-(U2--) F port -> its via: 12.4 mm on In1.Cu
+   Net-(U2--) B.Cu riser west of J38 -> column: 24.4 mm on B.Cu
+   Net-(U7A--) R256 stub -> column stub: 32.3 mm, 1 vias, B.Cu (-1.30,48.00) (-1.00,48.30) | In1.Cu (-1.00,48.30) (12.00,48.30) (20.40,56.70) (27.40,56.66) [1 s]
+   Net-(U7A-+) R71 stub -> column stub: 34.3 mm, 1 vias, B.Cu (-0.55,44.15) (2.60,47.30) (2.60,48.80) | In1.Cu (2.60,48.80) (11.10,57.30) (27.40,57.27) [1 s]
+   == isopgnd
+   ISOPGND J38 south pin -> north pin x 22.23: 2.5 mm on In2.Cu
+   ISOPGND J38 south pin -> north pin x 22.23: 2.5 mm on In4.Cu
+   ISOPGND J38 south pin -> north pin x 24.77: 2.5 mm on In2.Cu
+   ISOPGND J38 south pin -> north pin x 24.77: 2.5 mm on In4.Cu
+   ISOPGND J38 south pin -> pour 8: 4.1 mm on F.Cu
+   ISOPGND ... east under 5V's via: 5.5 mm on F.Cu
+   ISOPGND pour 8 part 2 via -> J40 pad (B.Cu): 6.7 mm on B.Cu
+   == east
+   GPIO_BYPASS_RLY_ISO pass-1 lane redrawn at y 53.12: 14.5 mm on B.Cu
+   PWM_Q8 E port -> B.Cu -> its via: 21.0 mm on B.Cu
+   PWM_Q8 via -> corridor -> J24-3: 43.1 mm, 0 vias, In1.Cu (43.15,52.61) (43.10,52.60) (42.30,52.60) (39.25,49.55) (39.25,44.25) (36.45,41.45) (12.90,41.45) (12.45,41.90) (12.45,45.25) (13.27,46.07) [9 s]
+   5V_ISOL J24-7 -> corridor (F.Cu lane): 42.9 mm, 2 vias, In2.Cu (13.27,43.53) (13.20,43.50) (12.45,42.75) (12.45,41.90) (12.90,41.45) (26.20,41.45) (27.15,42.40) | F.Cu (27.15,42.40) (36.70,42.40) (39.25,44.95) (39.25,50.50) (41.35,52.60) | In1.Cu (41.35,52.60) (42.00,53.25) (45.00,53.25) [16 s]
+   5V_ISOL corridor top -> 5V F.Cu link: 24.5 mm, 1 vias, In1.Cu (45.00,53.25) (64.00,53.20) (66.50,50.70) (66.50,49.30) | F.Cu (66.50,49.30) (66.50,48.70) [2 s]
+   PWM_Q7 E port -> above J37 -> column via: 58.5 mm, 1 vias, B.Cu (83.64,46.00) (83.60,46.10) (74.80,46.10) (67.40,53.50) | F.Cu (67.40,53.50) (30.10,53.50) (29.00,52.40) (28.90,52.40) (28.75,52.38) [3 s]
+   PWM_Q7 column via -> In1 north of J38 -> J24-1: 18.0 mm, 0 vias, In1.Cu (28.75,52.38) (28.70,52.40) (28.50,52.40) (28.00,52.90) (18.80,52.90) (13.27,47.34) [0 s]
+   15V_ISO J25-6 -> J26-6: 34.8 mm, 0 vias, In2.Cu (62.50,50.94) (62.50,51.10) (63.30,51.90) (68.90,51.90) (70.80,50.00) (89.80,50.00) (91.70,51.90) (93.90,51.90) (94.70,51.10) (94.70,50.94) [2 s]
+   15V_ISO E port -> J26-6: 11.7 mm, 0 vias, B.Cu (95.00,46.00) (94.10,46.00) (91.20,48.90) (91.20,51.40) (91.70,51.90) (93.90,51.90) (94.70,51.10) (94.70,50.94) [0 s]
+   DAB_PWM_HI_SEC E port -> J26-1: 8.0 mm, 1 vias, B.Cu (88.72,46.00) (88.80,46.10) (89.50,46.80) (89.50,50.60) | F.Cu (89.50,50.60) (91.20,50.60) (92.10,49.70) (92.16,49.66) [0 s]
+   DAB_PWM_LO_SEC E port -> J26-3: 22.4 mm, 1 vias, B.Cu (87.45,46.00) (87.50,46.10) (87.50,49.40) (89.90,51.80) | In3.Cu (89.90,51.80) (97.60,51.80) (98.10,51.30) (98.10,49.30) (97.60,48.80) (94.30,48.80) (93.43,49.66) [1 s]
+   PWM_TRANS4 E port -> J26-5: 24.8 mm, 4 vias, B.Cu (86.19,46.00) (86.30,46.10) | In3.Cu (86.30,46.10) (89.60,46.10) | B.Cu (89.60,46.10) (90.00,46.50) (90.00,51.00) (91.40,52.40) (97.00,52.40) (98.10,51.30) (98.10,49.30) (96.90,48.10) | In3.Cu (96.90,48.10) (95.30,48.10) | B.Cu (95.30,48.10) (94.70,48.70) (94.70,49.66) [1 s]
+   fill keep-outs: 1 (F.Cu, ISODC+ pour 11) + 1 (pour 8 at J37)
+   block_D_make: {'pad': 18, 'needtrack': 30, 'needvia': 3, 'needzone': 13, 'deadtrack': 77, 'deadvia': 1, 'deadrule': 5, 'track': 171, 'via': 33, 'keepout': 2} -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/tools/v6/route/block_D_copper.csv
+   block_D_make: 204 new items; failures: 0
+   block_D_make: dev board /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/build/blockD/make.kicad_pcb
+== 20 replay on a fresh cd77700 board
+   block_D: 18 pads checked: all at their positions with their nets
+   block_D: 46 kept items (tracks, vias, zones) the new copper joins or keeps: all present
+   block_D: dead kept copper deleted: 77 tracks, 1 vias; 0 tracks shortened; 5 sdm reserve rule areas deleted
+   block_D: added 171 tracks, 33 vias (locked), 0 copper zones, 2 fill keep-outs; no part moves
+   block_D: saved /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/build/blockD/replay.kicad_pcb
+   same: 5730 / 5730 tracks + vias; only in A 0, only in B 0; zones 131 / 131, only in A 0, only in B 0; footprints differing 0 []
+   (second run refuses: block_D: 85 listed item(s) not found (not the cd77700 board, or D applied already); nothing saved)
+== 30 checks on the replayed board (refilled)
+   drc: 35 errors (courtyards_overlap 35); copper errors 0; dangling 34; unconnected 15; parity 0
+   D: open inside 0, open with one end in D 1, DRC errors 0 (-), dangling 1
+     open inside by net: 
+     open one end in D: GPIO_BYPASS_RLY_ISO 1
+        Pad 15 [GPIO_BYPASS_RLY_ISO] of U19 on B.Cu @(66.83,40.15) | Track [GPIO_BYPASS_RLY_ISO] on B.Cu, length 3.9598 mm @(62.20,46.00)
+      track_dangling Track [GPIO_BYPASS_RLY_ISO] on B.Cu, length 3.9598 mm @(62.20,46.00)
+   islands: 74 pour layers, 78 islands; none worse than the base
+   domain_gaps: OK
+   check_layout: OK
+   check_layout_v6: OK
+   assign_nets: after zone fill: 285 groups, 0 shorts, 0 orphans, 0 opens, 0 items with a foreign net; 11 v5 opens pending GUI layout
+   assign_nets: OK (report reports/assign_nets.txt)
+   block_D_hv: 5 pairs closer than the HV rule in D, 0 with block D copper, 5 on the base board
+   block_D_hv: 127 pairs closer than the HV rule in the board
+   (block_A_hv) block_A_hv: 127 pairs closer than the HV rule in the board
+== 40 renders of D / D2
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_east_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_east_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_east_In1.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_east_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_east_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_east_In4.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_west_B.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_west_F.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_west_In1.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_west_In2.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_west_In3.Cu.png
+   /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D/D_west_In4.Cu.png
+== 50 rows for lib/v6_copper.csv
+   block_D_rows: 201 unrouted rows, 80 area rows -> /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a5573866200116c7b/reports/v6/blocks/block_D_copper_rows.csv

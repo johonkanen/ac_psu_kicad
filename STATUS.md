@@ -1,48 +1,59 @@
 # Status
 
-**v6 (power-card baseboard), routing pass 1 legal with 102 connections pending: see the first entry below.**
+**v6 (power-card baseboard): fully routed and cleaned up for manufacturing (0 open, step 15); see the first entry below.**
 
 Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see there; v5 step 13: PE6 / PE7 accepted as they are; v5 step 12: PE screw holes 3.0 mm; v5 step 11: cable ties removed, blade tabs for the DAB wires; v5 step 10: spare isolator U17 removed); 2026-11-18 (v5 step 9: aux flyback area placed; v5 step 8: aux flyback on the EEL19 with the SMD controller ICE5AR0680AG; v5 step 7: aux flyback controller ICE5AR0680BZS; v5 step 6: DC bus wire link past J11); 2026-11-17 (v5 step 5: card-area placement revision 2, routing open); 2026-11-15 (v5 steps 3–4: six layers, card area placed in three isolated domains, routing open); 2026-11-15 (BOM complete, REF3125 for REF3025); 2026-11-12 (v5 passives: JLC codes in fab/jlc_bom.csv); 2026-11-09 (v5 step 2: refdes AFE_OUT1, FILTER_IN1, FILTER_OUT1 so the GUI "Update PCB from Schematic" works); 2026-11-05 (v5 step 1: aux flyback + CTRL isolation in the schematic, board staged for the GUI layout); 2026-11-05 (v4 fix 16: pours without holes, KiCad clearances, domain DRC rules); 2026-11-01 (v4 fix 15: cable-tie anchors at 8 soldered lead pins; user confirmed IEC 61010-1 and the 5.0 / 2.5 mm spacing); 2026-10-31 (v4 fix 13/14 on branch `v4-terminals`: M4 terminals on 7 lead connections, insulation spacing P-I 5.0 mm / P,I-PE 2.5 mm; tools/v4/domain_gaps.py in check_all); 2026-10-30 (v4 fix 11/12: measurement filters from reports/noise, AMC1306M05 in the BOM); 2026-10-29: U8 → K7805-2000R3 with C93/C94, fix 10; user answers to the JLC questions recorded; v5 aux flyback planned, decisions taken except D4; board frozen, edited by tools/v4/fix_*.py)
 
-## Where the work stopped (end of session 2026-11-26)
+## Where the work stopped (2026-11-30): routed and cleaned up for manufacturing
 
-- **State:** `v6-baseboard` = step 5 (inductor landings, entry below) on top of 6226a75 (block outlines and port
-  windows). Main = 4134e5b + the planning session's §14 / §15 commits. Card: `card-rev1` with the Infineon model,
-  its ngspice conversion (`sim/pspice2ngspice.py`) and the loop study rerun with it (b8340c5).
-- **Step 5 changed:** J5 / J7 / J9 / FILTER_OUT1 to 2.3 mm lead holes (`WireHole_D5.0mm_Drill2.3mm`); new J7S (M4,
-  SW_INV_B) at (−47, 64.6) with a 5.15 mm band to J7 on F.Cu / In1 / In2; J10 to (−49.5, 48.5) and FILTER_IN1 to
-  (−58.5, −68.5) as a soldered pigtail hole, each with an 8 mm L on In1 / In2 to its choke pin; U30 3 mm south; both
-  inductors on 5 mm spacers; the round-profile check is rule 5 of `tools/v6/check_layout_v6.py`. Net rename
-  INDUCTOR_INPUT → SW_INV_B in `lib/v6_deviations.csv`; the IPC diff and round trip accept the deliberate hole sizes
-  and the moved terminals (`deviations.terminal_areas`, `hole_swap`).
-- **Check result:** check_all passes (full run 2026-11-26; its one failure, the v6 footprint rows listing the v4
-  terminal instead of the rule footprint as "from", fixed, and the footprint / board / IPC checks rerun: OK).
-- **Open in step 5: J5S**, the SW_AFE_1 landing of the AFE leg 1 SW wire (planning item 6: north of the bus band
-  beside J21). No legal place found yet; J5 is unconnected on sheet 1 until it is placed. Next: search beside J21
-  with the step's `legal()` (profile, 2.5 mm, lug rule against J21's shroud); if nothing fits, send the planning
-  session the two best options with a pick. Then sheet 1 (J5 + J5S on SW_AFE_1) and a `v6_5c` script.
-- **Block routing (V6_PLAN §16):** blocks A–G with port windows in `tools/v6/route/blocks.py`
-  (`reports/v6/blocks/blocks_F.png`). Order G → A … ; **block E (control-card area) is next / in progress**: an
-  Opus helper worked on branch `block-E` (from 6226a75, worktree
-  `~/dev/ac_psu_kicad/.claude/worktrees/agent-a1472ef4603fca580`), stopped 2026-11-26 evening as WIP at 1b3c1c9
-  (scripts a5aa781, not pushed). Inside E: 262 → 181 open, 0 DRC errors (J11 both fans complete, C analog chain
-  18 / 21, buck 6 / 6); `block_E.py` replays only the clean-up so far. Next for E: rerun `block_E_chain.sh` from
-  step 14 (P logic, ports, plane vias, supplies, leftovers), write the copper into `block_E_copper.csv`, replay on a
-  fresh 6226a75 board, checks, finish `reports/v6/blocks/block_E.md` (has the brief corrections: the E-B / E-F
-  windows lie in the C|I barrier so all ISO nets leave north; 34 crossing nets; `BASE_REV=870c026` for the step-03
-  board; J11 needs the `08_j11.py` stubs first). Then merge into `v6-baseboard`.
-  Then F, then A / B (sense groups last), C / D, then trunks between the ports and the integration chain. Blocks A
-  and B start clean (step 5 deleted one more pass-1 track at J7).
-- Rules that stay: one heavy job at a time, `free -g` >= 6 GB, `flock ~/.cache/ac_psu_heavy.lock`; helpers on Opus;
-  zone fills with `kicad-cli pcb drc --refill-zones --save-board`; the worker does not push, the user or the
-  planning session pushes; pushed branches take changes by merge.
-- Inductor core (user 2026-11-26): likely Kool Mu / sendust, worker's estimate about 77 turns of 125 u, roughly
-  0.3 / 0.15 / 0.06 mH at 10 / 25 / 50 A (13 A pp ripple at 0.15 mH, 33 A pp at 0.06 mH, 400 V, 50 kHz). To pin
-  down: count the turns, measure L with DC bias or a pulse test.
-- **Open questions for the user:** inductance at current (above); disc cap height (16 mm assumed under the AFE
-  choke); the 5 mm inductor spacers as an assembly item; pigtail wire gauge and M3 ring lug (FILTER_IN1 is a pigtail
-  now too); B0512S minimum load; IPC-2152 check or measurement of the ISO lane; U18 temperature at 450 V full load;
-  double-pulse test of the card (decides R_off); control card out when an ISO card east of J11 is pulled.
+- **State:** `v6-baseboard`: **0 open connections**, DRC 0 copper errors, 0 dangling track / via, schematic parity 0,
+  check_all passes. Routed by block routing (V6_PLAN §16, entry of 2026-11-29 below), then the manufacturing clean-up
+  of v6 step 15 (entry below).
+- **DRC left (accepted or warnings):** 35 accepted courtyard overlaps; silkscreen: the polarity hatch of the 35 mm
+  snap-in caps (C8, C11, C12, C61, C72, C79: KiCad library graphics over the larger Proteus pads; KiCad stops listing at
+  199) and 75 overlaps (54 with a reference label: the 15 labels with no free spot, see step 15, and labels touching
+  other footprints' outlines; 21 between footprint outlines placed by Proteus).
+- **Fab outputs (2026-12-01):** `fab/make_fab.sh` (Gerbers with zones refilled and the mask subtracted from the
+  silkscreen, Excellon PTH / NPTH, job file -> `fab/out/ac_psu_gerber.zip`; CPL `fab/jlc_cpl.csv`, 292 parts, 132 top /
+  160 bottom; `fab/out/via_in_pad.txt`: 59 vias in SMD pads -> order filled and capped). `fab/check_fab.py`: every
+  board part in exactly one of the JLC BOM / hand-fit list. BOM and hand-fit list brought to v6 (`fab/README.md`, v6
+  section). Gerbers looked over (renders of all copper layers; inner copper matches the zone fills). Stock for 5
+  boards: short AMC1306M05 (known) and ICE5AR0680AG (U18, 3 for 5, new).
+- **Next, before ordering:**
+  1. The user's order: upload, the via-in-pad option, **check every part rotation in JLC's preview** (bottom-side
+     correction sign unverified), U18 / U4-U6 from a distributor; the open questions below.
+  2. Open points from the blocks worth a look before ordering: the DC+ link (F.Cu + In1 15.3 mm together, but only 7
+     stitching vias for In1's share, about 7-10 A; more need MDATA or the 15V run moved), PE8 / C7 / C10 forcing long
+     primary PWM lanes (accepted), 126 old 2.5 mm pairs on the whole board (old v4 copper; none in new copper).
+- Rules that stay: one heavy job at a time, `free -g` >= 6 GB, `flock ~/.cache/ac_psu_heavy.lock`; helpers on Opus.
+- **Open questions for the user:** inductance at current; disc cap height (16 mm assumed under the AFE choke); the
+  5 mm inductor spacers as an assembly item; pigtail wire gauge and lug; B0512S minimum load; IPC-2152 rating of the
+  ISO lane; U18 temperature at 450 V; double-pulse test of the card (decides R_off); control card out when an ISO
+  card east of J11 is pulled.
+
+## v6 step 15 – manufacturing clean-up (2026-11-30, `v6-baseboard`)
+
+User 2026-11-30, "go ahead with the cleanup". `tools/v6/v6_15_fab_cleanup.sh` (driver, heavy: DRC with zone refill per
+round, run under the shared lock) + `tools/v6/v6_15_fab_cleanup.py`; log `reports/v6/v6_15_fab_cleanup.log`.
+
+- **Dangling copper:** 22 pieces flagged at the start, 126 tracks / vias deleted in 36 DRC rounds (deleting a stub
+  leaves its via dangling, then the dead branch behind it): dead ends of 5V_ISOL (In3), INU_FILTER_INPUT (B.Cu arc),
+  PWM_G1 (In3), REF_1V65_ISO, U7B--, U11-X, 15V_ISO, VCC, GND, 3V3_ISO, ISOGND, 5V, ISO_DAB_SDM_RAW_VOLTAGE. A piece
+  is deleted only if pcbnew's ratsnest on the filled board stays at 0 opens: two tracks carry their link through a
+  via in their middle (PWM_G1 In3 at (62.25, -22.45), U7B-- F.Cu at (104.52, 10.32)); they are cut back to that via
+  instead (a first run without this check deleted the U7B-- link and was thrown away).
+- **U16:** library mismatch warning gone (1 nm rounding of its graphics from the v5 turn, snapped to 1 um).
+- **Reference labels:** 138 labels that lay on a pad, another footprint's silkscreen, another label or the board edge
+  moved to the nearest free spot around their part (DRC's own test to find them, 0.15 / 0.1 / 0.3 mm margins at the
+  new spot). 15 have no free spot within 4 mm and stay (C150, C16, C40, R19, R30, R32, R46, R77, R96, R116, R122,
+  R123, R126, R127, R133: the packed resistor rows).
+- **Fiducials:** 6 (Fiducial_1mm_Mask2mm, board-only, out of BOM / CPL): top FID1 (115.25, 68.25), FID2 (-124.75,
+  -56.75), FID3 (115.25, -79.75); bottom FID4 (-122.25, 68.25), FID5 (-124.75, -79.75), FID6 (115.25, -79.75).
+- **Vias:** no change: all 0.457 / 0.3 mm or larger, inside JLC's 6-layer limits.
+- **Checks:** check_board skips FIDn in the mounting-hole count (and checks they are board-only, one SMD pad, no net);
+  ipc356_diff skips FIDn; check_layout_v6 knows the fiducial height (0 mm; three sit in a card envelope);
+  lib/v6_copper.csv area rows for the 6 fiducials and for the deleted 4.8 mm GND stub on In1 at x 64.3 (the last
+  piece of the In1 run already covered by the row "v6 routing pass 1 chain steps 01-03").
 
 ## v6 step 5 – inductor leads in plain holes, SW landings outside the round profiles (2026-11-26, `v6-baseboard`)
 
@@ -58,8 +69,7 @@ V6_PLAN §15 with the planning session's decisions of 2026-11-26 (round profile,
 - J10 to (−49.5, 48.5), FILTER_IN1 to (−58.5, −68.5) as a soldered pigtail hole (no legal M4 place in the filter
   area), each with an 8 mm L on In1 / In2 to its choke pin. One pass-1 track (ISO_AFE_SDM_RAW_VOLTAGE at J7) deleted.
 - `check_layout_v6` rule 5: the round profile with part heights. DRC clean, check_all passes.
-- **Open:** J5S (SW_AFE_1 landing for the AFE leg 1 SW wire): no legal place found beside J21 yet, question to the
-  planning session; J5 is unconnected until then.
+- J5S: step 5c (2026-11-27), pigtail hole at (−1, −77.5), see V6_PLAN §15.
 
 ## Routing pass 1 merged: legal board, 102 connections pending (2026-11-24, `v6-baseboard`)
 

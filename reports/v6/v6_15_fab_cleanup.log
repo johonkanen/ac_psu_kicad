@@ -1,0 +1,369 @@
+== v6 step 15: manufacturing clean-up
+-- dangling tracks / vias (DRC decides)
+round 1: 22 flagged
+  removed Track [ISOGND] on F.Cu, length 0.0107 mm at (96.85, 38.17) - (96.84, 38.16)
+  removed Track [3V3_ISO] on B.Cu, length 3.0011 mm at (102.94, 13.77) - (105.94, 13.77)
+  removed Track [3V3_ISO] on B.Cu, length 0.4789 mm at (96.00, 2.62) - (95.66, 2.96)
+  removed Track [GND] on F.Cu, length 0.0399 mm at (81.94, -51.50) - (81.96, -51.53)
+  removed Track [GND] on B.Cu, length 0.1842 mm at (61.19, -5.00) - (61.19, -5.18)
+  removed Track [GND] on In1.Cu, length 4.7625 mm at (64.30, -24.51) - (64.30, -19.75)
+  removed Track [5V] on B.Cu, length 2.7942 mm at (113.72, -43.18) - (111.74, -41.20)
+  removed Track [15V_ISO] on F.Cu, length 7.1000 mm at (90.90, -4.00) - (90.90, -11.10)
+  removed Via [15V_ISO] on F.Cu - B.Cu at (90.35, 43.90)
+  removed Track [VCC] on F.Cu, length 1.0382 mm at (74.29, -2.51) - (75.03, -1.77)
+  removed Via [VCC] on F.Cu - B.Cu at (43.69, -20.29)
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 2.3556 mm at (-56.70, 40.40) - (-55.03, 42.07)
+  removed Track [5V_ISOL] on F.Cu, length 0.0707 mm at (97.50, -5.90) - (97.45, -5.95)
+  removed Via [5V_ISOL] on F.Cu - B.Cu at (99.05, 42.65)
+  removed Via [5V_ISOL] on F.Cu - B.Cu at (81.88, 42.30)
+  removed Via [5V_ISOL] on F.Cu - B.Cu at (93.12, 41.30)
+  removed Track [PWM_G1] on F.Cu, length 2.8835 mm at (65.87, -22.16) - (65.87, -19.28)
+  removed Track [PWM_G1] on In2.Cu, length 2.4053 mm at (65.87, -24.57) - (65.87, -22.16)
+  removed Track [REF_1V65_ISO] on B.Cu, length 0.4840 mm at (105.10, 9.46) - (104.76, 9.80)
+  removed Track [Net-(U7B--)] on B.Cu, length 0.9233 mm at (103.18, 9.21) - (102.52, 8.56)
+  removed Track [Net-(U11-X)] on B.Cu, length 0.5388 mm at (59.89, -5.46) - (59.51, -5.08)
+  removed Track [ISO_DAB_SDM_RAW_VOLTAGE] on F.Cu, length 1.5481 mm at (100.24, 33.06) - (101.34, 31.96)
+  22 dangling tracks / vias removed, 0 kept
+round 2: 12 flagged
+  removed Track [ISOGND] on F.Cu, length 1.1537 mm at (96.85, 39.33) - (96.85, 38.17)
+  removed Track [3V3_ISO] on B.Cu, length 1.7494 mm at (97.74, 2.62) - (96.00, 2.62)
+  removed Track [GND] on F.Cu, length 1.6360 mm at (80.30, -51.50) - (81.94, -51.50)
+  removed Track [15V_ISO] on F.Cu, length 2.2627 mm at (91.95, 42.30) - (90.35, 43.90)
+  removed Track [VCC] on F.Cu, length 1.2353 mm at (75.03, -1.77) - (75.03, -0.54)
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-55.03, 42.07) - (-54.97, 42.16)
+  removed Track [5V_ISOL] on F.Cu, length 0.1500 mm at (97.45, -5.95) - (97.30, -5.95)
+  removed Track [5V_ISOL] on In3.Cu, length 0.3536 mm at (93.12, 41.30) - (92.88, 41.55)
+  removed Via [PWM_G1] on F.Cu - B.Cu at (65.87, -22.16)
+  removed Track [REF_1V65_ISO] on B.Cu, length 2.7536 mm at (104.76, 9.80) - (102.00, 9.80)
+  removed Track [Net-(U7B--)] on B.Cu, length 1.3384 mm at (104.52, 9.21) - (103.18, 9.21)
+  removed Track [Net-(U11-X)] on B.Cu, length 0.7782 mm at (59.51, -5.08) - (58.73, -5.08)
+  12 dangling tracks / vias removed, 0 kept
+round 3: 9 flagged
+  removed Track [15V_ISO] on F.Cu, length 0.6000 mm at (91.95, 41.70) - (91.95, 42.30)
+  removed Track [VCC] on F.Cu, length 0.7719 mm at (75.03, -0.54) - (74.48, 0.01)
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-54.97, 42.16) - (-54.95, 42.28)
+  removed Track [5V_ISOL] on F.Cu, length 0.0707 mm at (97.30, -5.95) - (97.25, -6.00)
+  removed Track [5V_ISOL] on In3.Cu, length 2.6500 mm at (92.88, 41.55) - (90.22, 41.55)
+  removed Track [PWM_G1] on In3.Cu, length 0.7071 mm at (65.35, -21.65) - (65.85, -22.15)
+  removed Track [REF_1V65_ISO] on B.Cu, length 0.7690 mm at (102.00, 9.80) - (101.46, 9.25)
+  removed Via [Net-(U7B--)] on F.Cu - B.Cu at (104.52, 9.21)
+  removed Track [Net-(U11-X)] on B.Cu, length 0.3405 mm at (58.73, -5.08) - (58.49, -4.84)
+  9 dangling tracks / vias removed, 0 kept
+round 4: 7 flagged
+  kept Track [Net-(U7B--)] on F.Cu, length 2.2947 mm: removing it opens a connection
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-54.95, 42.28) - (-54.97, 42.40)
+  removed Track [5V_ISOL] on F.Cu, length 0.4500 mm at (97.25, -6.00) - (96.80, -6.00)
+  removed Track [5V_ISOL] on In3.Cu, length 1.6971 mm at (90.22, 41.55) - (89.03, 40.35)
+  removed Track [PWM_G1] on In3.Cu, length 0.0500 mm at (65.35, -21.60) - (65.35, -21.65)
+  removed Track [REF_1V65_ISO] on B.Cu, length 2.1600 mm at (101.46, 9.25) - (99.30, 9.25)
+  removed Track [Net-(U11-X)] on B.Cu, length 0.6212 mm at (58.49, -4.84) - (58.49, -4.22)
+  6 dangling tracks / vias removed, 1 kept
+round 5: 4 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-54.97, 42.40) - (-55.03, 42.50)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0500 mm at (89.03, 40.35) - (88.97, 40.35)
+  removed Track [PWM_G1] on In3.Cu, length 0.2121 mm at (65.20, -21.45) - (65.35, -21.60)
+  removed Via [REF_1V65_ISO] on F.Cu - B.Cu at (99.30, 9.25)
+  4 dangling tracks / vias removed, 1 kept
+round 6: 4 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.5334 mm at (-55.03, 42.50) - (-55.41, 42.87)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0354 mm at (88.97, 40.35) - (88.95, 40.33)
+  removed Track [PWM_G1] on In3.Cu, length 0.0500 mm at (65.20, -21.40) - (65.20, -21.45)
+  removed Track [REF_1V65_ISO] on F.Cu, length 0.0035 mm at (99.30, 9.25) - (99.30, 9.25)
+  4 dangling tracks / vias removed, 1 kept
+round 7: 4 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-55.41, 42.87) - (-55.48, 42.97)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0500 mm at (88.95, 40.33) - (88.90, 40.33)
+  removed Track [PWM_G1] on In3.Cu, length 0.1414 mm at (65.10, -21.30) - (65.20, -21.40)
+  removed Track [REF_1V65_ISO] on F.Cu, length 1.1074 mm at (99.30, 9.25) - (100.09, 10.04)
+  4 dangling tracks / vias removed, 1 kept
+round 8: 3 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-55.48, 42.97) - (-55.50, 43.09)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0354 mm at (88.90, 40.33) - (88.88, 40.30)
+  removed Track [PWM_G1] on In3.Cu, length 0.0500 mm at (65.10, -21.25) - (65.10, -21.30)
+  3 dangling tracks / vias removed, 1 kept
+round 9: 3 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-55.50, 43.09) - (-55.48, 43.21)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0750 mm at (88.88, 40.30) - (88.80, 40.30)
+  removed Track [PWM_G1] on In3.Cu, length 0.2121 mm at (64.95, -21.10) - (65.10, -21.25)
+  3 dangling tracks / vias removed, 1 kept
+round 10: 3 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-55.48, 43.21) - (-55.41, 43.30)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0354 mm at (88.80, 40.30) - (88.78, 40.27)
+  removed Track [PWM_G1] on In3.Cu, length 0.0500 mm at (64.95, -21.05) - (64.95, -21.10)
+  3 dangling tracks / vias removed, 1 kept
+round 11: 3 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-55.41, 43.30) - (-55.31, 43.37)
+  removed Track [5V_ISOL] on In3.Cu, length 3.2750 mm at (88.78, 40.27) - (85.50, 40.27)
+  removed Track [PWM_G1] on In3.Cu, length 0.2121 mm at (64.80, -20.90) - (64.95, -21.05)
+  3 dangling tracks / vias removed, 1 kept
+round 12: 3 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-55.31, 43.37) - (-55.20, 43.39)
+  removed Track [5V_ISOL] on In3.Cu, length 1.1667 mm at (85.50, 40.27) - (84.67, 39.45)
+  removed Track [PWM_G1] on In3.Cu, length 0.0500 mm at (64.80, -20.85) - (64.80, -20.90)
+  3 dangling tracks / vias removed, 1 kept
+round 13: 3 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-55.20, 43.39) - (-55.08, 43.37)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0500 mm at (84.67, 39.45) - (84.62, 39.45)
+  removed Track [PWM_G1] on In3.Cu, length 0.1414 mm at (64.70, -20.75) - (64.80, -20.85)
+  3 dangling tracks / vias removed, 1 kept
+round 14: 3 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-55.08, 43.37) - (-54.98, 43.30)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0354 mm at (84.62, 39.45) - (84.60, 39.42)
+  removed Track [PWM_G1] on In3.Cu, length 0.0500 mm at (64.70, -20.70) - (64.70, -20.75)
+  3 dangling tracks / vias removed, 1 kept
+round 15: 3 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 1.6764 mm at (-54.98, 43.30) - (-53.80, 42.12)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0500 mm at (84.60, 39.42) - (84.55, 39.42)
+  removed Track [PWM_G1] on In3.Cu, length 0.4243 mm at (64.40, -20.40) - (64.70, -20.70)
+  3 dangling tracks / vias removed, 1 kept
+round 16: 3 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.80, 42.12) - (-53.70, 42.05)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0354 mm at (84.55, 39.42) - (84.53, 39.40)
+  removed Track [PWM_G1] on In3.Cu, length 0.1000 mm at (64.30, -20.40) - (64.40, -20.40)
+  3 dangling tracks / vias removed, 1 kept
+round 17: 3 flagged
+  kept Track [PWM_G1] on In3.Cu, length 20.4354 mm: removing it opens a connection
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.70, 42.05) - (-53.58, 42.03)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0750 mm at (84.53, 39.40) - (84.45, 39.40)
+  2 dangling tracks / vias removed, 2 kept
+round 18: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.58, 42.03) - (-53.46, 42.05)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0354 mm at (84.45, 39.40) - (84.42, 39.38)
+  2 dangling tracks / vias removed, 2 kept
+round 19: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.46, 42.05) - (-53.36, 42.12)
+  removed Track [5V_ISOL] on In3.Cu, length 2.5000 mm at (84.42, 39.38) - (81.92, 39.38)
+  2 dangling tracks / vias removed, 2 kept
+round 20: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.36, 42.12) - (-53.30, 42.22)
+  removed Track [5V_ISOL] on In3.Cu, length 0.0707 mm at (81.92, 39.38) - (81.88, 39.42)
+  2 dangling tracks / vias removed, 2 kept
+round 21: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.30, 42.22) - (-53.27, 42.34)
+  removed Track [5V_ISOL] on In3.Cu, length 2.8750 mm at (81.88, 39.42) - (81.88, 42.30)
+  2 dangling tracks / vias removed, 2 kept
+round 22: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.27, 42.34) - (-53.30, 42.45)
+  removed Track [5V_ISOL] on In3.Cu, length 4.5255 mm at (81.88, 42.30) - (78.67, 45.50)
+  2 dangling tracks / vias removed, 2 kept
+round 23: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.30, 42.45) - (-53.36, 42.55)
+  removed Track [5V_ISOL] on In3.Cu, length 11.0750 mm at (78.67, 45.50) - (67.60, 45.50)
+  2 dangling tracks / vias removed, 2 kept
+round 24: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.5334 mm at (-53.36, 42.55) - (-53.74, 42.93)
+  removed Via [5V_ISOL] on F.Cu - B.Cu at (67.60, 45.50)
+  2 dangling tracks / vias removed, 2 kept
+round 25: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.74, 42.93) - (-53.81, 43.03)
+  removed Track [5V_ISOL] on F.Cu, length 0.4500 mm at (67.60, 45.50) - (67.15, 45.50)
+  2 dangling tracks / vias removed, 2 kept
+round 26: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.81, 43.03) - (-53.83, 43.14)
+  removed Track [5V_ISOL] on F.Cu, length 1.1314 mm at (67.15, 45.50) - (66.35, 44.70)
+  2 dangling tracks / vias removed, 2 kept
+round 27: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.83, 43.14) - (-53.81, 43.26)
+  removed Track [5V_ISOL] on F.Cu, length 0.0250 mm at (66.35, 44.70) - (66.33, 44.70)
+  2 dangling tracks / vias removed, 2 kept
+round 28: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.81, 43.26) - (-53.74, 43.36)
+  removed Track [5V_ISOL] on F.Cu, length 0.0354 mm at (66.33, 44.70) - (66.30, 44.67)
+  2 dangling tracks / vias removed, 2 kept
+round 29: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.4825 mm at (-53.74, 43.36) - (-53.40, 43.70)
+  removed Track [5V_ISOL] on F.Cu, length 0.0250 mm at (66.30, 44.67) - (66.28, 44.67)
+  2 dangling tracks / vias removed, 2 kept
+round 30: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.40, 43.70) - (-53.28, 43.72)
+  removed Track [5V_ISOL] on F.Cu, length 0.0354 mm at (66.28, 44.67) - (66.25, 44.65)
+  2 dangling tracks / vias removed, 2 kept
+round 31: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.28, 43.72) - (-53.18, 43.79)
+  removed Track [5V_ISOL] on F.Cu, length 0.0500 mm at (66.25, 44.65) - (66.20, 44.65)
+  2 dangling tracks / vias removed, 2 kept
+round 32: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.18, 43.79) - (-53.12, 43.89)
+  removed Track [5V_ISOL] on F.Cu, length 0.0354 mm at (66.20, 44.65) - (66.17, 44.62)
+  2 dangling tracks / vias removed, 2 kept
+round 33: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.1189 mm at (-53.12, 43.89) - (-53.10, 44.00)
+  removed Track [5V_ISOL] on F.Cu, length 0.0500 mm at (66.17, 44.62) - (66.12, 44.62)
+  2 dangling tracks / vias removed, 2 kept
+round 34: 2 flagged
+  removed Track [/05 VSI/INU_FILTER_INPUT] on B.Cu, length 0.5334 mm at (-53.10, 44.00) - (-53.10, 44.54)
+  removed Track [5V_ISOL] on F.Cu, length 0.0354 mm at (66.12, 44.62) - (66.10, 44.60)
+  2 dangling tracks / vias removed, 2 kept
+round 35: 1 flagged
+  removed Track [5V_ISOL] on F.Cu, length 0.9750 mm at (66.10, 44.60) - (65.12, 44.60)
+  1 dangling tracks / vias removed, 2 kept
+round 36: 1 flagged
+  removed Track [5V_ISOL] on F.Cu, length 1.2728 mm at (65.12, 44.60) - (64.22, 45.50)
+  1 dangling tracks / vias removed, 2 kept
+-- kept dangling tracks cut back to their link point
+  trimmed PWM_G1 on In3.Cu: free end (64.30, -20.40) -> (62.25, -22.45)
+  trimmed Net-(U7B--) on F.Cu: free end (104.52, 9.21) -> (104.52, 10.32)
+-- U16, reference labels, fiducials
+U16: 20 graphics snapped to 1 um
+reference labels: 138 moved, 15 left
+  C101: label on pad, moved (93.47, 2.32) -> (92.06, 5.67)
+  C103: label on silk, moved (94.53, 10.74) -> (91.92, 16.05)
+  C105: label on pad, moved (100.34, 7.76) -> (103.40, 7.52)
+  C108: label on pad, moved (107.15, 14.04) -> (102.22, 19.35)
+  C109: label on label, moved (81.81, -0.60) -> (82.29, -0.98)
+  C110: label on label, moved (113.96, 13.59) -> (114.34, 13.91)
+  C111: label on pad, moved (79.00, -50.30) -> (74.65, -51.18)
+  C12: label on pad, moved (57.10, -55.35) -> (39.42, -59.13)
+  C129: label on pad, moved (47.44, 25.60) -> (48.39, 29.91)
+  C130: label on pad, moved (49.04, 25.60) -> (50.20, 29.91)
+  C131: label on pad, moved (50.64, 25.60) -> (53.32, 25.60)
+  C140: label on pad, moved (116.30, 1.33) -> (115.69, -2.27)
+  C142: label on silk, moved (109.90, -18.35) -> (107.85, -18.13)
+  C143: label on pad, moved (109.90, -20.85) -> (105.05, -25.27)
+  C144: label on pad, moved (112.72, -8.15) -> (114.15, -11.68)
+  C148: label on silk, moved (2.00, -44.57) -> (-3.78, -42.08)
+  C149: label on silk, moved (6.00, -44.57) -> (13.28, -51.42)
+  C150: label on silk, no free spot within 4 mm; left
+  C151: label on silk, moved (56.50, -53.57) -> (60.03, -55.28)
+  C152: label on silk, moved (93.50, -61.87) -> (93.50, -64.97)
+  C153: label on silk, moved (96.50, -61.87) -> (97.72, -64.97)
+  C154: label on label, moved (7.07, 41.50) -> (6.83, 40.27)
+  C156: label on silk, moved (60.00, 46.93) -> (60.00, 43.83)
+  C157: label on silk, moved (65.00, 46.93) -> (65.00, 43.83)
+  C158: label on silk, moved (92.50, 46.93) -> (92.50, 43.83)
+  C159: label on silk, moved (97.50, 46.93) -> (101.03, 46.07)
+  C16: label on pad, no free spot within 4 mm; left
+  C2: label on label, moved (97.59, 8.89) -> (92.07, 8.01)
+  C24: label on silk, moved (-70.07, -58.92) -> (-70.05, -61.33)
+  C26: label on pad, moved (51.64, -3.39) -> (47.53, -9.73)
+  C3: label on pad, moved (96.95, 1.77) -> (94.84, 1.00)
+  C40: label on pad, no free spot within 4 mm; left
+  C42: label on label, moved (57.92, -11.14) -> (58.23, -9.64)
+  C56: label on label, moved (107.60, 16.14) -> (107.81, 16.36)
+  C6: label on pad, moved (113.51, 8.11) -> (113.93, 7.99)
+  C61: label on silk, moved (-46.70, 27.55) -> (-29.02, 27.58)
+  C74: label on pad, moved (105.71, 36.74) -> (110.98, 29.96)
+  C76: label on pad, moved (103.78, 38.53) -> (103.78, 37.14)
+  C81: label on pad, moved (79.58, 0.24) -> (83.57, 3.89)
+  C82: label on pad, moved (81.40, 10.46) -> (83.20, 15.43)
+  C83: label on pad, moved (71.56, 13.45) -> (73.17, 17.29)
+  C84: label on pad, moved (55.74, 0.85) -> (60.67, -3.99)
+  C97: label on label, moved (54.26, -3.42) -> (50.76, -3.37)
+  CM1: label on silk, moved (-74.00, -58.72) -> (-74.00, -56.17)
+  D16: label on pad, moved (111.00, -23.30) -> (116.13, -24.95)
+  D17: label on pad, moved (102.00, 40.85) -> (98.10, 36.99)
+  FILTER_IN1: label on silk, moved (-58.50, -64.00) -> (-67.33, -65.32)
+  J11: label on label, moved (45.53, 20.86) -> (45.53, 20.14)
+  PE2: label on silk, moved (-124.00, -43.18) -> (-121.82, -41.97)
+  PE6: label on pad, moved (-125.53, 51.43) -> (-119.27, 52.82)
+  PE7: label on pad, moved (-125.05, 15.73) -> (-118.77, 14.18)
+  PEC1: label on label, moved (51.00, 20.92) -> (55.48, 20.88)
+  PEC2: label on silk, moved (105.60, -27.43) -> (104.51, -27.47)
+  R1: label on label, moved (95.44, 7.96) -> (91.75, 10.43)
+  R128: label on silk, moved (47.43, 23.60) -> (43.31, 16.77)
+  R129: label on pad, moved (49.03, 23.60) -> (55.49, 23.99)
+  R130: label on pad, moved (50.63, 23.60) -> (52.02, 30.43)
+  R131: label on pad, moved (114.77, -21.10) -> (116.11, -27.97), turned 90 -> 0 deg
+  R132: label on pad, moved (111.62, -20.50) -> (109.12, -14.72)
+  R133: label on pad, no free spot within 4 mm; left
+  R134: label on label, moved (106.57, 0.85) -> (107.42, -3.93)
+  R135: label on pad, moved (108.17, 0.85) -> (109.31, -3.18)
+  R136: label on pad, moved (69.50, -5.87) -> (69.50, -9.77)
+  R137: label on pad, moved (74.30, -5.87) -> (74.30, -9.77)
+  R138: label on pad, moved (79.10, -5.87) -> (83.43, -5.63)
+  R19: label on pad, no free spot within 4 mm; left
+  R21: label on pad, moved (55.92, -5.48) -> (56.11, -5.00)
+  R22: label on pad, moved (56.77, 1.00) -> (58.39, 1.39)
+  R30: label on pad, no free spot within 4 mm; left
+  R32: label on label, no free spot within 4 mm; left
+  R38: label on label, moved (59.27, -16.43) -> (59.69, -16.68)
+  R40: label on pad, moved (116.63, 11.33) -> (114.99, 16.68)
+  R46: label on pad, no free spot within 4 mm; left
+  R51: label on pad, moved (105.67, 12.02) -> (99.32, 18.12)
+  R7: label on pad, moved (55.44, -1.18) -> (55.63, -1.58)
+  R73: label on label, moved (110.54, 36.45) -> (110.78, 36.66)
+  R76: label on silk, moved (100.03, 1.33) -> (99.99, 0.69)
+  R77: label on pad, no free spot within 4 mm; left
+  R96: label on pad, no free spot within 4 mm; left
+  REF1: label on pad, moved (72.29, 2.89) -> (65.78, -0.10)
+  T1: label on silk, moved (87.40, -25.85) -> (85.59, -26.07)
+  U13: label on silk, moved (70.50, 8.30) -> (67.22, 15.76)
+  U15: label on pad, moved (52.38, 14.96) -> (55.23, 17.25)
+  U16: label on pad, moved (70.40, 14.26) -> (76.51, 15.89)
+  U2: label on pad, moved (97.75, 0.95) -> (102.30, -0.05)
+  U28: label on pad, moved (110.20, 0.85) -> (111.58, -2.80)
+  U8: label on silk, moved (93.54, -27.66) -> (93.37, -28.32)
+  W1: label on silk, moved (112.60, -28.30) -> (112.60, -28.52)
+  C100: label on label, moved (59.33, -14.14) -> (56.27, -13.78)
+  C107: label on pad, moved (99.04, 13.66) -> (99.04, 16.34)
+  C112: label on pad, moved (72.00, -50.00) -> (70.97, -49.28)
+  C113: label on pad, moved (77.95, -25.20) -> (69.03, -25.20)
+  C114: label on pad, moved (71.60, -32.43) -> (68.07, -31.57)
+  C117: label on pad, moved (79.05, 27.79) -> (75.98, 28.74)
+  C119: label on pad, moved (90.00, 27.79) -> (95.60, 22.48), turned 180 -> 90 deg
+  C123: label on pad, moved (95.72, 13.99) -> (95.72, 18.92)
+  C124: label on pad, moved (80.27, 13.99) -> (80.27, 12.43), turned 180 -> 90 deg
+  C125: label on pad, moved (105.10, 30.45) -> (104.34, 34.37)
+  C127: label on pad, moved (105.10, 23.84) -> (110.41, 25.43)
+  C132: label on pad, moved (74.56, 19.90) -> (71.88, 19.90)
+  C133: label on label, moved (76.50, 22.44) -> (83.31, 18.33)
+  C136: label on pad, moved (62.30, 22.67) -> (62.30, 25.77)
+  C137: label on silk, moved (112.65, -6.80) -> (101.04, -5.92)
+  C145: label on pad, moved (79.73, -21.00) -> (79.97, -19.78)
+  C146: label on pad, moved (77.02, -36.40) -> (83.87, -36.40)
+  C147: label on pad, moved (75.20, -29.57) -> (67.92, -36.42)
+  C160: label on silk, moved (-18.50, -67.43) -> (-17.89, -67.67)
+  C161: label on pad, moved (-28.41, -66.92) -> (-24.38, -67.66)
+  C162: label on pad, moved (-59.00, 46.83) -> (-59.00, 43.73)
+  C17: label on label, moved (62.63, 1.91) -> (62.17, 2.38)
+  C18: label on pad, moved (65.24, -4.45) -> (66.24, -4.41)
+  C64: label on silk, moved (-28.00, -77.34) -> (-30.59, -76.98)
+  C71: label on pad, moved (-30.17, -64.68) -> (-26.09, -63.91)
+  C91: label on pad, moved (-42.24, -67.68) -> (-42.35, -66.70)
+  D13: label on pad, moved (79.20, -50.30) -> (84.75, -49.99)
+  D14: label on pad, moved (78.55, -28.80) -> (75.99, -25.23)
+  D15: label on pad, moved (93.00, -31.00) -> (96.30, -31.31)
+  L2: label on pad, moved (110.80, -14.55) -> (109.22, -14.87)
+  Q14: label on pad, moved (-110.60, -67.14) -> (-105.48, -67.84)
+  R101: label on pad, moved (76.87, -30.30) -> (83.73, -30.30)
+  R102: label on pad, moved (79.88, -33.35) -> (83.88, -40.63)
+  R108: label on silk, moved (81.00, -24.65) -> (84.73, -23.80)
+  R110: label on pad, moved (98.00, 11.17) -> (98.00, 7.17)
+  R112: label on pad, moved (107.80, 29.07) -> (111.33, 29.92)
+  R114: label on pad, moved (107.80, 22.47) -> (111.33, 23.32)
+  R116: label on pad, no free spot within 4 mm; left
+  R117: label on pad, moved (74.00, 15.47) -> (70.47, 15.22)
+  R118: label on label, moved (77.20, 13.17) -> (77.20, 10.67)
+  R120: label on pad, moved (88.30, 26.17) -> (88.30, 33.03)
+  R121: label on pad, moved (85.10, 26.17) -> (83.88, 33.03)
+  R122: label on pad, no free spot within 4 mm; left
+  R123: label on pad, no free spot within 4 mm; left
+  R124: label on label, moved (88.30, 21.57) -> (88.30, 19.07)
+  R125: label on label, moved (85.10, 21.57) -> (86.33, 21.32)
+  R126: label on pad, no free spot within 4 mm; left
+  R127: label on pad, no free spot within 4 mm; left
+  R139: label on pad, moved (80.70, -36.53) -> (74.92, -39.03)
+  R140: label on pad, moved (79.73, -24.10) -> (83.44, -19.53), turned 270 -> 0 deg
+  R144: label on pad, moved (79.73, -27.20) -> (84.94, -27.20), turned 270 -> 0 deg
+  R55: label on pad, moved (-26.77, -74.80) -> (-23.00, -80.66)
+  R57: label on pad, moved (-37.95, -66.33) -> (-37.69, -66.17)
+  R69: label on silk, moved (-10.32, 35.53) -> (-10.32, 31.63)
+  R70: label on silk, moved (-17.12, 35.53) -> (-17.12, 31.63)
+  R89: label on silk, moved (-108.30, -64.83) -> (-108.91, -61.72)
+  R98: label on pad, moved (71.00, -51.23) -> (67.42, -51.47)
+  U18: label on pad, moved (73.70, -31.35) -> (68.40, -34.48)
+  U19: label on silk, moved (69.75, 35.50) -> (70.29, 43.03)
+  U21: label on silk, moved (80.70, 35.50) -> (81.24, 43.03)
+  U24: label on silk, moved (97.60, 26.98) -> (100.71, 18.91)
+  U25: label on pad, moved (78.00, 17.45) -> (69.47, 13.17)
+  U26: label on pad, moved (76.50, 23.55) -> (71.72, 25.89)
+  U27: label on pad, moved (62.00, 19.10) -> (58.35, 19.60)
+
+  FID1 top at (115.25, 68.25)
+  FID2 top at (-124.75, -56.75)
+  FID3 top at (115.25, -79.75)
+  FID4 bottom at (-122.25, 68.25)
+  FID5 bottom at (-124.75, -79.75)
+  FID6 bottom at (115.25, -79.75)
+fiducials: 6
+-- DRC after the clean-up: {'courtyards_overlap': 35, 'silk_overlap': 75, 'silk_over_copper': 199} unconnected 0

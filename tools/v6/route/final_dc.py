@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""DC+ link between the primary bus band and the bulk caps' pour 5 at J31's tongue (final_G.md proposal 1 with the
+In1 doubling, chosen by the user 2026-11-29) as one replay step: tools/v6/route/final_dc_copper.csv (kipy, seed 6950).
+
+  tools/p2k/bin/kipy tools/v6/route/final_dc.py [--board IN] [--out OUT] [--dry]
+
+Default IN = OUT = kicad/ac_psu.kicad_pcb (v6-baseboard 84bb98d: final G integrated, 10 open). Zones are not filled
+here: refill afterwards with `kicad-cli pcb drc --refill-zones --save-board`. final_dc_make.py draws the design and
+writes the CSV; reports/v6/blocks/final_dc.md says what and why.
+
+Rows: pad (must exist with net and position), needzone (must exist), zone (DC+ F.Cu / In1 link zones: x1 priority,
+y1 clearance, x2 min thickness, tag "name|x y;..."), via (stitching vias in the DC+ copper of F.Cu and In1), keepout
+(fill keep-outs in the PGND pours the vias cross). Any difference -> exit 1, nothing saved. Everything lies in the
+window x 5 .. 40, y -60 .. -33 (blocks F / C, west of E).
+"""
+import csv
+import math
+import os
+import sys
+
+import pcbnew
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+sys.path.insert(0, HERE)
+from blocks import block_of  # noqa: E402
+
+CSV = os.path.join(HERE, "final_dc_copper.csv")
+F, T = pcbnew.FromMM, pcbnew.ToMM
+SEED = 6950
+VIA, DRILL = 0.4572, 0.3
+WINDOWS = [(5.0, -60.0, 40.0, -33.0)]
+
+
+def P(x, y):
+    return pcbnew.VECTOR2I(F(x), F(-y))
+
+
+def xy(v):
+    return T(v.x), -T(v.y)
+
+
+_ROWS = []
+
+
+def rows(kind=None):
+    if not _ROWS:
+        with open(CSV) as fh:
+            _ROWS.extend(csv.DictReader(fh))
+    return [r for r in _ROWS if kind is None or r["kind"] == kind]
+
+
+def check_pads(b, pads):
+    bad = []
+    for r in pads:
+        ref, num = r["tag"].rsplit("-", 1)
+        fp = b.FindFootprintByReference(ref)
+        if fp is None:
+            bad.append(f"{ref}: footprint missing")
+            continue
+        cand = [p for p in fp.Pads() if p.GetNumber() == num]
+        if not cand:
+            bad.append(f"{ref}-{num}: pad missing")
+            continue
+        want = (float(r["x1"]), float(r["y1"]))
+        if not any(p.GetNetname() == r["net"] and math.dist(xy(p.GetPosition()), want) <= 0.01 for p in cand):
+            x, y = xy(cand[0].GetPosition())
+            bad.append(f"{ref}-{num}: expected [{r['net']}] at ({want[0]:.3f}, {want[1]:.3f}), "
+                       f"found [{cand[0].GetNetname()}] at ({x:.3f}, {y:.3f})")
+    return bad
+
+
+def r3(v):
+    return round(v + 0.0, 3)
+
+
+def tkey(net, layer, a, c):
+    a, c = (r3(a[0]), r3(a[1])), (r3(c[0]), r3(c[1]))
+    return ("t", net, layer) + tuple(sorted([a, c]))
+
+
+def vkey(net, p):
+    return ("v", net, r3(p[0]), r3(p[1]))
+
+
+def item_key(b, t):
+    if t.Type() == pcbnew.PCB_VIA_T:
+        return vkey(t.GetNetname(), xy(t.GetPosition()))
+    return tkey(t.GetNetname(), b.GetLayerName(t.GetLayer()), xy(t.GetStart()), xy(t.GetEnd()))
+
+
+def row_key(r):
+    if r["kind"] in ("needvia", "deadvia", "via"):
+        return vkey(r["net"], (float(r["x1"]), float(r["y1"])))
+    if r["kind"] == "cuttrack":
+        o = [float(v) for v in r["tag"].split()]
+        return tkey(r["net"], r["layer"], (o[0], o[1]), (o[2], o[3]))
+    return tkey(r["net"], r["layer"], (float(r["x1"]), float(r["y1"])), (float(r["x2"]), float(r["y2"])))
+
+
+def fmt(r):
+    return f"{r['kind']} {r['net']} {r['layer']} {r['x1']} {r['y1']} {r['x2']} {r['y2']} {r['tag'][:60]}"
+
+
+def find_items(b):
+    """needed / dead / cut items on the board: all or nothing (returns (todo, missing))"""
+    index = {}
+    for t in b.GetTracks():
+        index.setdefault(item_key(b, t), []).append(t)
+    todo, missing = [], []
+    for r in rows("needtrack") + rows("needvia"):
+        if not index.get(row_key(r)):
+            missing.append(fmt(r))
+    names = {z.GetZoneName() for z in b.Zones()}
+    for r in rows("needzone"):
+        if r["tag"] not in names:
+            missing.append(fmt(r))
+    for r in rows("zone") + rows("keepout"):
+        if r["tag"].split("|")[0] in names:
+            missing.append("already on the board: " + fmt(r))
+    for r in rows("deadrule"):
+        zs = [z for z in b.Zones() if z.GetIsRuleArea() and z.GetZoneName() == r["tag"]]
+        if len(zs) != 1:
+            missing.append(f"rule area {r['tag']!r}: found {len(zs)}")
+            continue
+        bb = zs[0].GetBoundingBox()
+        got = (T(bb.GetLeft()), -T(bb.GetBottom()), T(bb.GetRight()), -T(bb.GetTop()))
+        want = tuple(float(r[k]) for k in ("x1", "y1", "x2", "y2"))
+        if max(abs(u - v) for u, v in zip(got, want)) > 0.01:
+            missing.append(f"rule area {r['tag']!r} is {got}, expected {want}")
+            continue
+        todo.append((r, zs[0]))
+    for r in rows("deadtrack") + rows("deadvia") + rows("cuttrack"):
+        lst = index.get(row_key(r))
+        if not lst:
+            missing.append(fmt(r))
+            continue
+        todo.append((r, lst.pop()))
+    return todo, missing
+
+
+def in_window(p, eps=1e-3):
+    x, y = p
+    return any(x0 - eps <= x <= x1 + eps and y0 - eps <= y <= y1 + eps
+                                        for x0, y0, x1, y1 in WINDOWS)
+
+
+def pts_of(r):
+    return [tuple(float(v) for v in q.split()) for q in r["tag"].split("|")[1].split(";")]
+
+
+def fenced(r):
+    if r["kind"] in ("keepout", "zone"):
+        return all(in_window(p) for p in pts_of(r))
+    pts = [(float(r["x1"]), float(r["y1"]))]
+    if r["kind"] == "track":
+        pts.append((float(r["x2"]), float(r["y2"])))
+    return all(in_window(p) for p in pts)
+
+
+def mktrack(b, r):
+    t = pcbnew.PCB_TRACK(b)
+    t.SetStart(P(float(r["x1"]), float(r["y1"])))
+    t.SetEnd(P(float(r["x2"]), float(r["y2"])))
+    t.SetWidth(F(float(r["w"])))
+    t.SetLayer(b.GetLayerID(r["layer"]))
+    t.SetNetCode(b.GetNetcodeFromNetname(r["net"]))
+    t.SetLocked(True)
+    return t
+
+
+def mkvia(b, r):
+    v = pcbnew.PCB_VIA(b)
+    v.SetViaType(pcbnew.VIATYPE_THROUGH)
+    v.SetPosition(P(float(r["x1"]), float(r["y1"])))
+    v.SetWidth(pcbnew.F_Cu, F(float(r["w"] or VIA)))
+    v.SetDrill(F(float(r["x2"] or DRILL)))
+    v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+    v.SetNetCode(b.GetNetcodeFromNetname(r["net"]))
+    v.SetLocked(True)
+    return v
+
+
+def chain(pts):
+    ch = pcbnew.SHAPE_LINE_CHAIN()
+    for x, y in pts:
+        ch.Append(F(x), F(-y))
+    ch.SetClosed(True)
+    return ch
+
+
+def mkzone(b, r):
+    z = pcbnew.ZONE(b)
+    z.SetLayer(b.GetLayerID(r["layer"]))
+    z.SetNetCode(b.GetNetcodeFromNetname(r["net"]))
+    z.Outline().AddOutline(chain(pts_of(r)))
+    z.SetZoneName(r["tag"].split("|")[0])
+    z.SetAssignedPriority(int(float(r["x1"])))
+    z.SetLocalClearance(F(float(r["y1"])))
+    z.SetMinThickness(F(float(r["x2"])))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+    z.SetFillMode(pcbnew.ZONE_FILL_MODE_POLYGONS)
+    z.SetLocked(True)
+    return z
+
+
+def mkkeepout(b, r):
+    z = pcbnew.ZONE(b)
+    z.SetIsRuleArea(True)
+    z.SetLayer(b.GetLayerID(r["layer"]))
+    z.SetDoNotAllowZoneFills(True)
+    z.SetDoNotAllowTracks(False)
+    z.SetDoNotAllowVias(False)
+    z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowFootprints(False)
+    z.Outline().AddOutline(chain(pts_of(r)))
+    z.SetZoneName(r["tag"].split("|")[0])
+    z.SetLocked(True)
+    return z
+
+
+def replay(b, log):
+    pads = rows("pad")
+    bad = check_pads(b, pads)
+    if bad:
+        for m in bad:
+            print("final_dc: PAD MOVED OR CHANGED:", m, file=sys.stderr)
+        sys.exit(f"final_dc: {len(bad)} pad(s) differ from the table; nothing saved (redraw final dc)")
+    log.append(f"{len(pads)} pads checked: all at their positions with their nets")
+    for r in rows("track") + rows("via") + rows("zone"):
+        if b.FindNet(r["net"]) is None:
+            sys.exit(f"final_dc: net {r['net']} missing on the board; nothing saved")
+    for r in rows("track") + rows("via") + rows("zone") + rows("keepout"):
+        if not fenced(r):
+            sys.exit(f"final_dc: row outside the DC+ link window: {fmt(r)}; nothing saved")
+    todo, missing = find_items(b)
+    if missing:
+        for m in missing[:20]:
+            print("final_dc: NOT ON THE BOARD:", m, file=sys.stderr)
+        sys.exit(f"final_dc: {len(missing)} listed item(s) not found (not the 84bb98d board, or final dc applied already); "
+                 "nothing saved")
+    log.append(f"{len(rows('needtrack')) + len(rows('needvia')) + len(rows('needzone'))} kept items (tracks, vias, "
+               "zones) the new copper joins or keeps: all present")
+    n = {"deadtrack": 0, "deadvia": 0, "cuttrack": 0, "deadrule": 0}
+    for r, t in todo:
+        n[r["kind"]] += 1
+        if r["kind"] == "cuttrack":
+            t.SetStart(P(float(r["x1"]), float(r["y1"])))
+            t.SetEnd(P(float(r["x2"]), float(r["y2"])))
+        else:
+            b.Delete(t)
+    log.append(f"dead kept copper deleted: {n['deadtrack']} tracks, {n['deadvia']} vias; {n['cuttrack']} tracks "
+               f"shortened; {n['deadrule']} rule areas deleted")
+    k = {"track": 0, "via": 0, "zone": 0, "keepout": 0}
+    for r in rows():
+        maker = {"track": mktrack, "via": mkvia, "zone": mkzone, "keepout": mkkeepout}.get(r["kind"])
+        if maker is None:
+            continue
+        o = maker(b, r)
+        b.Add(o)
+        if r["kind"] in ("zone", "keepout"):
+            o.thisown = False
+        k[r["kind"]] += 1
+    log.append(f"added {k['track']} tracks, {k['via']} vias (locked), {k['zone']} copper zones, {k['keepout']} fill "
+               "keep-outs; no part moves")
+    bad = check_pads(b, pads)
+    if bad:
+        sys.exit("final_dc: pads moved during the replay: " + "; ".join(bad) + "; nothing saved")
+
+
+def main():
+    args = sys.argv[1:]
+    board = os.path.join(ROOT, "kicad", "ac_psu.kicad_pcb")
+    out = None
+    if "--board" in args:
+        board = args[args.index("--board") + 1]
+    if "--out" in args:
+        out = args[args.index("--out") + 1]
+    out = out or board
+    pcbnew.KIID.SeedGenerator(SEED)
+    b = pcbnew.LoadBoard(board)
+    log = []
+    replay(b, log)
+    for line in log:
+        print("final_dc:", line)
+    if "--dry" in args:
+        print("final_dc: --dry, not saved")
+        return
+    pcbnew.SaveBoard(out, b)
+    print("final_dc: saved", out)
+
+
+if __name__ == "__main__":
+    main()

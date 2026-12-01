@@ -1,0 +1,13 @@
+== v6 step 12: block B ISOGND to U30 on In3, INDUCTOR_OUTPUT neck (AC_OUT diagonals)
+  deleted: 11 ISOGND tracks and the ISOGND via (-98.370898, 45.49366); 6 AC_OUT tracks
+  track ISOGND In3.Cu w 0.4 (kept C37-1 via piece to U30-2), 47.6 mm: (-98.500,57.800) (-98.500,53.300) (-97.700,52.500) (-91.000,52.500) (-89.200,54.300) (-63.000,54.300) (-58.824,50.124) (-58.250,50.124)
+  ISOGND U4 side 2 to U30-2: about 63 mm and 1 via -> 52.1 mm on In3, no via (C37-1 via to U30-2)
+  track AC_OUT_1 B.Cu w 0.1524 (diagonal 1.5 mm south-east), 25.8 mm: (-53.500,34.600) (-59.226,34.600) (-64.725,29.100) (-77.000,29.100)
+  track AC_OUT_2 B.Cu w 0.1524 (diagonal 1.5 mm south-east), 25.6 mm: (-54.400,36.700) (-60.279,36.700) (-65.679,31.300) (-77.800,31.300)
+  AC_OUT_2 / AC_OUT_1 diagonals 1.5 mm south-east (corners 2.1213 mm east); pair spacing 2.08 mm edge to edge, unchanged; every new piece >= 2.5 mm from all other nets
+  fill keep-out 'v6 block B HV keep-out F.Cu 1' deleted (x -101.18 .. -95.56, y 42.69 .. 48.30)
+  fill keep-out 'v6 block B HV keep-out B.Cu 1' deleted (x -101.18 .. -95.56, y 42.69 .. 48.30)
+  fill keep-out 'v6 block B HV keep-out B.Cu 2': 98 -> 129 points, 88.95 -> 85.48 mm2 (offsets of 23 B.Cu objects); removed 3.47 mm2 round the old U4-8 via
+  13 new tracks, 0 vias; via balance -1 +0; 2 keep-outs deleted, 1 redrawn
+  34 rows for lib/v6_copper.csv -> reports/v6/v6_12_copper_rows.csv
+  saved /home/jari/dev/ac_psu_kicad/.claude/worktrees/agent-a8936e54d65bb74e6/kicad/ac_psu.kicad_pcb

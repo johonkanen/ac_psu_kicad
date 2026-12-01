@@ -395,8 +395,11 @@ before routing pass 2, as a numbered step on `v6-baseboard`:
   soldered pigtail hole (`WirePigtail_D6.0mm_Drill3.0mm`, as the ISO pigtails) at (−58.5, −68.5), joined to CM1
   pin 1 by an 8 mm L on In1.Cu / In2.Cu plus the F.Cu pour.
 - J32 / J21 stay under the AFE choke's rim (11.0 in 11.4 mm, 5.3 in 9.2 mm free).
-- **Open: J5S** (SW_AFE_1 landing beside J21, north of the bus band): no legal place found yet; J5 is unconnected
-  until it is placed.
+- **J5S (step 5c, `tools/v6/v6_5c_j5s.py`, user 2026-11-27):** no legal M4 place north of the bus band beside J21
+  (5 mm between the band and the C79 / C11 cans, the M4 pads span 9 mm). The AFE leg 1 SW wire is soldered into a
+  pigtail hole J5S (6 mm pad) at (−1, −77.5), between J32 and the wall, under the AFE choke's rim (10 mm free, the
+  wire needs about 8). West enough that the PGND band on B / In2 feeds J32 at full width east of it. Linked to J5
+  by 8 mm copper along the wall on F.Cu / In1.Cu (net SW_AFE_1, renamed from SHUNT1_FORCE).
 
 ## 16. Routing by blocks (user 2026-11-26: "do it", the worker's proposal with its picks)
 
@@ -432,3 +435,73 @@ the v4 / v5 power pours and planes stay in every block.
 **Order:** the inductor landings of section 15 first (they change A and B); then E (29 connections open inside, its
 lanes fix the ports to C and D); then F; then A and B (sense groups last, they may still move with the toroids);
 C and D last. One router run at a time (section 10a); a block run is minutes, not hours.
+
+**Block E done (2026-11-27, `tools/v6/route/block_E.py` + `block_E_copper.csv`, report `reports/v6/blocks/block_E.md`):**
+open inside E 262 -> 10 (7 real: GPIO_BYPASS_RLY_ISO at U19-15, CTRLGND_A at U19-3, CLK1 and ADA3 near U13, the
+kept v4 ends of GPIO_BYPASS_RLY / ADCLK, two GND stubs near U13; PWM_TRANS3 stops short of its port). Ports: south
+y -46 x 41.5 ... 45.5 (In2 / In3), west x 40 (kept v4 copper + MDATA on In3), north y 46 (20 ISO nets, mostly B.Cu;
+block D sorts them). Followed by step 6b (`tools/v6/v6_6b_orphans.py`: D's pass-1 stubs that lost their E end).
+User decisions 2026-11-27:
+- **Via-in-pad allowed:** the about 51 vias inside SMD pads (SOIC pins of U13 / U15 / U16 / U19 / U20 / U21 / U28,
+  some 0603) stay; order filled and capped vias (JLC via-in-pad; check the price on the order page).
+- **Reserve shrunk:** the In3 rule area "v6 route reserve sdm U21 to the corridor In3" keeps only its part north of E.
+Brief corrections for later blocks (from the helper): the E-B / E-F windows lie in the C|I barrier strip, so all ISO
+nets leave E north; plane vias before ports in the ISO band; supply nets need the router input cut to the block.
+
+**Block F done (2026-11-27, `tools/v6/route/block_F.py`, report `reports/v6/blocks/block_F.md`):** 0 open inside F
+(kept v4 copper already joined it); the 8 crossing nets drawn by script to fixed ports on x -2 (A), x -38 (B) and
+y 38 (D2), no router run. Block shapes as resolved by `block_of` (first block in ORDER wins): A covers F's
+south-west corner (x < -2, y < -12), D2 F's top 8 mm, so F is L-shaped.
+
+**Block A done (2026-11-27, `tools/v6/route/block_A.py`, report `reports/v6/blocks/block_A.md`):** the 8 connections
+inside A closed by script (AFE sense side 2, AFE_CHOKE1 zones and via field, faulty VIN- copper and the dead 15V In2
+run redrawn); ports to C on x = -2 (15V -48.6 In4, GND -49.86 In1, VCC -52.4 In4, 5V -53.6 In4); no B / G ports.
+User 2026-11-27: the 15 fill keep-outs stay; C64 180°, R90 0.2 mm, PGND pour 7 at 2.5 mm and R48 rotated are
+approved as a follow-up step.
+
+**Step 9 (2026-11-28, `tools/v6/v6_9_block_a_tweaks.py`):** the four block A part changes the user approved (C64 180°,
+R90 0.2 mm south, PGND pour 7 clearance 2.5 mm, R48 turned to -90° and moved 1.8 mm north so pad 4 sits under
+FILTER_OUT1), and SW_INV_B / SW_AFE_1 in `tools/v6/route/hv.py`. 76 open, check_all passes.
+
+**Step 10 (2026-11-28, `tools/v6/v6_10_lemout_feed.py`, user: "go with the recommended widenings"):** LEMOUT zone on
+B.Cu along the 2 mm track from C21-1 east around FILTER_OUT1 to R48 pad 3 (full choke current), one priority above
+LEMOUT pour 10; no new high-voltage pairs. Step 9's fill keep-out at C64's via accepted.
+
+**Block B done (2026-11-28, `tools/v6/route/block_B.py`, report `reports/v6/blocks/block_B.md`):** the 8 connections
+inside B (the inverter sense group: U30's high-voltage side after its step 5 move, U4 side 2, C37 / C162) closed by
+script; 92 tracks, 7 vias, 3 fill keep-outs (user: keep). Ports to D on x = -38 (MDATA_INU 55.9 In4, INU_ADCLK 56.4
+In4, 3V3_ISO 56.9 In4, INDUCTOR_OUTPUT 57.6 B.Cu) and to D2 (5V_ISOL 40.6 In4); no A ports. Whole board 68 open.
+User 2026-11-29: all four follow-ups approved (C162 next to U30, C37 or R94 0.2 mm, the In3 reserve "sdm west run"
+cut to x >= -38, a wider INDUCTOR_OUTPUT tongue in pour 14).
+
+**Step 11 (2026-11-29, `tools/v6/v6_11_block_b_tweaks.py`):** C162 beside U30, C37 0.2 mm west, the In3 reserve
+"sdm west run" cut to x >= -38, an INDUCTOR_OUTPUT link zone on B.Cu; its fill keep-out under U4 accepted by the user.
+Step 12 approved: U4's ISOGND to U30 on In3, a wider INDUCTOR_OUTPUT neck.
+
+**Step 12 (2026-11-29, `tools/v6/v6_12_block_b_isognd.py`):** U4's ISOGND to U30 on In3 (52 mm, no via), the kept
+via at (-98.37, 45.49) and block B's keep-outs F.Cu 1 / B.Cu 1 removed; INDUCTOR_OUTPUT neck 2.79 mm (AC_OUT_1 and
+AC_OUT_2 diagonals south-east of CM3-2 shifted 1.5 mm together).
+
+**Block C done (2026-11-29, `tools/v6/route/block_C.py`, report `reports/v6/blocks/block_C.md`):** the 9 connections
+inside C closed by script; the nine primary PWMs from E's ports (y -46) down the channel east of C7 to J21 / J22 /
+J23 (the way west is closed by the earth clearance of PE8 / C7 / C10); A's four ports and the two GND pairs closed;
+132 tracks, 14 vias, one DC+ fill keep-out round C150 / C151 / J22 (user: keep). Ports to G: 5V In3 (67.0, -54.45)
+and (84.25, -54.6), 15V F.Cu (92.2, -54.6). Whole board 44 open. Still open from C: DC+ band to pour 5 (pour
+stitching), G's GND to J23-2, PWM_TRANS3's E half. User 2026-11-29: strip keep-out at C7-2, shorter PWM lanes
+(PE8 about 5 mm west or a port-order swap in E), a GND port into G at (82.6, -54.6) In2.
+
+**Step 13 (2026-11-29, `tools/v6/v6_13_block_c_tweaks.py`):** In4 strip keep-out at C7-2; G's GND to J23-2 through a
+port at (82.6, -54.6) In2. PWM lanes unchanged: PE8 west opens nothing (C7-1 / C10-2 are on its earth net) and the
+port swap moves the layer change into E; the user chose to leave the lanes (the C7 gap needs 0.127 mm tracks).
+
+**Block D + D2 done (2026-11-29, `tools/v6/route/block_D.py`, report `reports/v6/blocks/block_D.md`):** the 12
+connections inside D / D2 and 14 of 15 crossing ones closed; 171 tracks, 33 vias, a small maze router of its own
+(`block_D_maze.py`). Accepted by the user: the fill keep-out round J24 / C154 / C155 in ISODC+ pour 11, the pour 8
+keep-out plus F.Cu bond at J38, the five sdm reserve rule areas deleted. Whole board 14 open. Approved for the final
+pass: E routes GPIO_BYPASS_RLY_ISO to (62.2, 46) B.Cu, wider ISOPGND tongues at J38, swap E's TRANS4 / LO_SEC /
+HI_SEC ports to J26's order.
+
+**Final passes (2026-11-29):** final G (G's ISOGND / GND / 5V, ISOPGND tongues at J38), the DC+ link at J31's tongue
+(F.Cu + In1 zones, 7 stitching vias, one PGND B.Cu keep-out; the bus band had never reached pour 5), final E (8 opens
+plus, approved by the user, CLK1 with SDATA1 redrawn and the J26 port swap with 15V_ISO redrawn). **0 open, check_all
+passes.** Next: manufacturing clean-up (done, v6 step 15, STATUS.md) and fab outputs.
