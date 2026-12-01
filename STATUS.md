@@ -13,10 +13,15 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
   snap-in caps (C8, C11, C12, C61, C72, C79: KiCad library graphics over the larger Proteus pads; KiCad stops listing at
   199) and 75 overlaps (54 with a reference label: the 15 labels with no free spot, see step 15, and labels touching
   other footprints' outlines; 21 between footprint outlines placed by Proteus).
+- **Fab outputs (2026-12-01):** `fab/make_fab.sh` (Gerbers with zones refilled and the mask subtracted from the
+  silkscreen, Excellon PTH / NPTH, job file -> `fab/out/ac_psu_gerber.zip`; CPL `fab/jlc_cpl.csv`, 292 parts, 132 top /
+  160 bottom; `fab/out/via_in_pad.txt`: 59 vias in SMD pads -> order filled and capped). `fab/check_fab.py`: every
+  board part in exactly one of the JLC BOM / hand-fit list. BOM and hand-fit list brought to v6 (`fab/README.md`, v6
+  section). Gerbers looked over (renders of all copper layers; inner copper matches the zone fills). Stock for 5
+  boards: short AMC1306M05 (known) and ICE5AR0680AG (U18, 3 for 5, new).
 - **Next, before ordering:**
-  1. Fab outputs and checklist: Gerbers plotted with the solder mask subtracted from the silkscreen (clears the cap
-     hatch from the pads), drill, BOM / CPL (fiducials are out of both), via-in-pad filled and capped for the about
-     51 vias in pads, 6-layer stack-up JLC06161H-3313; a review of the whole board's renders.
+  1. The user's order: upload, the via-in-pad option, **check every part rotation in JLC's preview** (bottom-side
+     correction sign unverified), U18 / U4-U6 from a distributor; the open questions below.
   2. Open points from the blocks worth a look before ordering: the DC+ link (F.Cu + In1 15.3 mm together, but only 7
      stitching vias for In1's share, about 7-10 A; more need MDATA or the 15V run moved), PE8 / C7 / C10 forcing long
      primary PWM lanes (accepted), 126 old 2.5 mm pairs on the whole board (old v4 copper; none in new copper).

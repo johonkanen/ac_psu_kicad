@@ -1,14 +1,16 @@
-# fab – JLCPCB manufacturing files (v5 BOM complete, card area placed, routing pending)
+# fab – JLCPCB manufacturing files (v6 baseboard: routed, cleaned up, outputs made 2026-12-01)
 
 | File | |
 |---|---|
-| `jlc_bom.csv` | Assembly BOM in JLC's format (Comment, Designator, Footprint, JLCPCB Part #): 82 lines, 277 SMD parts that JLC places (no THT: the user fits relays, Y caps, modules and connectors). v5 complete (2026-11-15): every schematic part is in this BOM or in `hand_fit.csv`, except TR1 (off-board) and U17 (spare, not fitted) |
+| `jlc_bom.csv` | Assembly BOM in JLC's format (Comment, Designator, Footprint, JLCPCB Part #): v6 (2026-12-01) 84 lines, 292 SMD parts (132 top, 160 bottom) that JLC places; v5 text: 82 lines, 277 SMD parts that JLC places (no THT: the user fits relays, Y caps, modules and connectors). v5 complete (2026-11-15): every schematic part is in this BOM or in `hand_fit.csv`, except TR1 (off-board) and U17 (spare, not fitted) |
 | `jlc_cpl.csv` | Assembly CPL (Designator, Mid X, Mid Y, Layer, Rotation) for exactly those parts, made by `make_fab.sh` |
 | `hand_fit.csv` | Everything JLC does not assemble: source, JLC code where one exists, and why it is hand-fitted |
+| `check_fab.py` | Run by `make_fab.sh` first: every board part is in exactly one of `jlc_bom.csv` / `hand_fit.csv` (U4-U6 in both on purpose), JLC parts are SMD; lists the vias in pads to `out/via_in_pad.txt` |
 | `make_fab.sh` | Gerbers + Excellon drills → `out/ac_psu_gerber.zip`, position file → `jlc_cpl.csv`, BOM copy (`out/` is not committed) |
 | `make_cpl.py` | KiCad position CSV → JLC CPL, with per-package rotation corrections |
 | `jlc_bom_check.py` | Checks every JLC code (BOM and hand-fit list) for stock against the number of boards: `python3 fab/jlc_bom_check.py 5` |
-| `jlc_stock_2026-11-15.json` | Result of the last stock check for 5 boards: every BOM line in stock except AMC1306M05 (2 for 15; the user buys the rest from Mouser/Digikey). Tight: IPD95R450P7 (18). Hand-fit codes incl. the snap-in and X2 capacitors. Older files: the checks before later BOM changes |
+| `jlc_stock_2026-12-01.json` | v6 stock check for 5 boards (see the v6 section) |
+| `jlc_stock_2026-11-15.json` | Result of the v5 stock check for 5 boards: every BOM line in stock except AMC1306M05 (2 for 15; the user buys the rest from Mouser/Digikey). Tight: IPD95R450P7 (18). Hand-fit codes incl. the snap-in and X2 capacitors. Older files: the checks before later BOM changes |
 | `jlc_stock_search.py`, `jlc_stock_2026-10-22.json` | The first search (2026-10-22) that found the codes, kept for reference |
 
 Order flow: `fab/make_fab.sh`, upload `fab/out/ac_psu_gerber.zip` (**6 layers, 1.6 mm, stack-up
@@ -24,7 +26,7 @@ bottom), W1 (transformer leads). The CPL is regenerated after routing.
 Since v5 step 9 the aux flyback south of the card is placed as well: most of its parts are on the bottom side
 (U18, C28, C113, C116, D12, D14, D15 and the small parts); T1 (EEL19, user-wound) is hand-fitted on top.
 
-**DC bus wire link (v5 step 6).** The CTRL domain at J11 cuts the isolated DC bus; two pieces of 2.5 mm round
+**DC bus wire link (v5 step 6; removed in v6).** The CTRL domain at J11 cuts the isolated DC bus; two pieces of 2.5 mm round
 enamelled copper wire on the bottom side join it (about 10 A; four 3.0 mm solder holes, IPC frame mm):
 
 | Wire | Net | From | To | Suggested form (bottom view coordinates as on the board) | Length |
@@ -42,6 +44,29 @@ if it is ever replaced by flexible wire, that wire needs reinforced insulation a
 Values: the series resistors on the sigma-delta inputs are 12.4R (C477607) for a 5 nH shunt
 inductance (2.5 Ω per nH with the 100 nF C0G capacitors C90–C92). Re-pick them if the
 inductance is measured.
+
+## v6 baseboard (2026-12-01)
+
+Order flow: `flock ~/.cache/ac_psu_heavy.lock fab/make_fab.sh` (plots with the zones refilled), upload
+`fab/out/ac_psu_gerber.zip`: **6 layers, 1.6 mm, stack-up JLC06161H-3313**, 1 oz outer / 0.5 oz inner, milled slots
+on Edge.Cuts, **"via in pad: yes, filled and capped"** for the 59 vias in SMD pads listed in `out/via_in_pad.txt`.
+Assembly on **both sides**: `fab/jlc_bom.csv` + `fab/jlc_cpl.csv` (292 parts), **check every rotation in JLC's
+preview** (the bottom-side sign of the corrections in `make_cpl.py` is still unverified). Fiducials FID1-FID6
+(3 per side, board-only) are in the Gerbers and not in the BOM / CPL. The silkscreen is plotted with the solder mask
+subtracted (the 35 mm snap-in caps' polarity hatch runs over their pads in the footprint).
+
+v6 changes to the lists: the 2220 split capacitors C1/C35/C45-C50, the power stage Q1-Q12, the gate-card sockets
+J1-J8, the DAB tabs, the DC bus wire link BUSP/BUSN and INU_OUT2 / AFE_OUT1 are gone with the power stage (the
+half-bridge cards carry it). New JLC lines: C148-C159 100 nF 0603 (C14663, card header decoupling), C160-C163 1 uF
+50 V 0603 (C15849, B0512S in/out), D17 MM3Z5V1T1G (C75074), R257 390R 1206 (C4491, U6 VDD1 dropper), R258 33R 0603
+(C23140, INU_ADCLK). New hand-fit rows: J21-J26 Samtec SHF-105-01-L-D-TH (card control headers), J31-J38 Wuerth
+REDCUBE PressFit 7462810 M3 (card power terminals, pressed in), J5S / J39-J42 soldered wire pigtails, J7S on the
+REDCUBE THR row, U29 / U30 B0512S-1WR3 (THT on the bottom, JLC C3031179), W1 with T1.
+**Stock for 5 boards (2026-12-01, `jlc_stock_2026-12-01.json`):** every JLC BOM line in stock except AMC1306M05
+(U4-U6: 2 for 15, the user buys from Mouser/Digikey as before) and **ICE5AR0680AG (U18: 3 for 5; new shortage: buy
+from a distributor or order fewer boards)**. Hand-fit: FKK5R0020FE 0 at JLC (distributor, as planned). Rerun
+`python3 fab/jlc_bom_check.py 5` on the order day.
+The DC bus wire link section below is v5 history (removed in v6), and so is the DAB_SEC_1 checklist item.
 
 ## Checklist before ordering
 
@@ -66,7 +91,7 @@ Open items that need a decision or a measurement by the user. Tick them off here
       **User's test (2026-11-19):** 15 A through the 6.3 mm receptacles used on the tube amplifier power
       supply did not heat them much. With the same receptacles and wire size this covers the DAB leads
       (10-12 A RMS); a different receptacle or thinner wire needs its own check.
-- [ ] DAB_SEC_1: 2.0 mm between its tab pads and the pads of C47 (ISODC+) and C50; accept, or leave this lead
+- [x] (v5 only, gone in v6) DAB_SEC_1: 2.0 mm between its tab pads and the pads of C47 (ISODC+) and C50; accept, or leave this lead
       soldered, or move a capacitor.
 - [ ] EEL19 transformer T1: bobbin base dimensions with calipers; winding design run (the turns are a hand
       calculation).
