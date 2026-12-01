@@ -4,9 +4,16 @@
 
 Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see there; v5 step 13: PE6 / PE7 accepted as they are; v5 step 12: PE screw holes 3.0 mm; v5 step 11: cable ties removed, blade tabs for the DAB wires; v5 step 10: spare isolator U17 removed); 2026-11-18 (v5 step 9: aux flyback area placed; v5 step 8: aux flyback on the EEL19 with the SMD controller ICE5AR0680AG; v5 step 7: aux flyback controller ICE5AR0680BZS; v5 step 6: DC bus wire link past J11); 2026-11-17 (v5 step 5: card-area placement revision 2, routing open); 2026-11-15 (v5 steps 3–4: six layers, card area placed in three isolated domains, routing open); 2026-11-15 (BOM complete, REF3125 for REF3025); 2026-11-12 (v5 passives: JLC codes in fab/jlc_bom.csv); 2026-11-09 (v5 step 2: refdes AFE_OUT1, FILTER_IN1, FILTER_OUT1 so the GUI "Update PCB from Schematic" works); 2026-11-05 (v5 step 1: aux flyback + CTRL isolation in the schematic, board staged for the GUI layout); 2026-11-05 (v4 fix 16: pours without holes, KiCad clearances, domain DRC rules); 2026-11-01 (v4 fix 15: cable-tie anchors at 8 soldered lead pins; user confirmed IEC 61010-1 and the 5.0 / 2.5 mm spacing); 2026-10-31 (v4 fix 13/14 on branch `v4-terminals`: M4 terminals on 7 lead connections, insulation spacing P-I 5.0 mm / P,I-PE 2.5 mm; tools/v4/domain_gaps.py in check_all); 2026-10-30 (v4 fix 11/12: measurement filters from reports/noise, AMC1306M05 in the BOM); 2026-10-29: U8 → K7805-2000R3 with C93/C94, fix 10; user answers to the JLC questions recorded; v5 aux flyback planned, decisions taken except D4; board frozen, edited by tools/v4/fix_*.py)
 
-## Where the work stopped (2026-11-30): routed and cleaned up for manufacturing
+## Where the work stopped (2026-12-01): ready to order; v6 merged to `main`
 
-- **State:** `v6-baseboard`: **0 open connections**, DRC 0 copper errors, 0 dangling track / via, schematic parity 0,
+- **Git:** `v6-baseboard` merged into `main` (0f6d283, pushed 2026-12-01); work continues on `main` (or a new
+  branch from it). Fab files: `flock ~/.cache/ac_psu_heavy.lock fab/make_fab.sh` -> `fab/out/` (not committed).
+- **Pick up here:** the order is the user's step (checklist in `fab/README.md`, v6 section): upload the zip, 6 layers
+  JLC06161H-3313, via in pad filled and capped (59), assembly both sides with the rotation check in JLC's preview,
+  U18 (ICE5AR0680AG, 3 for 5 at JLC) and U4-U6 (AMC1306M05) from a distributor, rerun the stock check on the day.
+  Before that, if wanted: the open points and open questions below (DC+ link stitching, B0512S minimum load, pigtail
+  gauge, ...). No board work is pending.
+- **State:** **0 open connections**, DRC 0 copper errors, 0 dangling track / via, schematic parity 0,
   check_all passes. Routed by block routing (V6_PLAN §16, entry of 2026-11-29 below), then the manufacturing clean-up
   of v6 step 15 (entry below).
 - **DRC left (accepted or warnings):** 35 accepted courtyard overlaps; silkscreen: the polarity hatch of the 35 mm
