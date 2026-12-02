@@ -166,7 +166,16 @@ Options (user 2026-12-01):
 ## 4. Schematic and function
 
 - [ ] The 10 ERC warnings read one by one.
-- [ ] Card header pinout against the baseboard headers J21-J26, pin by pin, with supply and ground pins.
+- [x] Card header pinout against the baseboard headers J21-J26, pin by pin, with supply and ground pins
+      (2026-12-02): the card's schematic source and board agree with the baseboard on all ten pins; pins 8 and 10
+      are open on both.
+- [x] Header footprint (Samtec SHF-105-01-L-D-TH, the same generated footprint on both boards) against Samtec's
+      print SHF-1XX-01-X-D-XX-XX-XX rev AB, sheet 1 (2026-12-02): pin 1 at one end with the odd row on the side of
+      the polarising slot, even row opposite; body 12.70 x 5.59 mm; pins on 1.27 x 1.27 mm centred in the body;
+      slot 2.54 mm wide in the odd-row wall. The footprint has all of that the right way round.
+- [ ] Header hole size: 0.74 mm for the 0.41 mm square pin (0.58 mm across corners) is taken from the right-angle
+      layout; Samtec's through-hole footprint drawing could not be downloaded (403). The cable must be FFSD
+      without the strain-relief option (Samtec catalogue: SHF does not take -SR).
 - [ ] Control card (efinix_soc_board) pin nets against J11 / J12 after the last pin swaps in block E.
 - [ ] Sigma-delta clock and data: series resistors, routing length, which isolator channel carries which signal.
 - [ ] B0512S (U29 / U30): minimum load, unregulated output against the ADuM7701 supply range.
