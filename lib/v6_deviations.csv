@@ -70,6 +70,7 @@ moved,C78,,,,v6,v6: inverter current sense at the choke-lead terminal J9
 moved,C37,,,,v6,v6: inverter current sense at the choke-lead terminal J9
 moved,R50,,,,v6,v6: inverter current sense at the choke-lead terminal J9
 moved,R90,,,,v6,"v6 step 9: 0.2 mm south, 2.5 mm from the relay contact R20-3 (AC_IN_1), user 2026-11-27"
+moved,PE1,,,,v6,"v6 step 18: 1.2 mm east, head and standoff 2.5 mm from the FILTER_IN1 pigtail pad"
 part,J21,,,ac_psu:Samtec_SHF-105-01-L-D-TH,v6,"CTRL header of the AFE leg 1 card: Samtec SHF-105-01-L-D-TH, ribbon 1:1"
 value,J21,,,CTRL AFE leg 1,v6,
 part,J31,,,ac_psu:Wuerth_REDCUBE-PressFit_7462810_M3,v6,"DC+ terminal of the AFE leg 1 card: Wuerth 7462810, M3 press-fit"

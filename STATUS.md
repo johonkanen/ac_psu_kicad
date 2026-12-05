@@ -38,6 +38,21 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
   ISO lane; U18 temperature at 450 V; double-pulse test of the card (decides R_off); control card out when an ISO
   card east of J11 is pulled.
 
+## v6 step 18 – two screws moved and a 15V track moved out after the creepage check (2026-12-05)
+
+- Checks of 2026-12-05, second round (`REVIEW_CHECKLIST.md`, `ORDER_CHECKLIST.md`): ERC warnings, DRC items, parts
+  under the control card, creepage at terminals and screws (6.0 mm head / 6.4 mm standoff circles).
+- `tools/v6/v6_18_screws.py` (seed 7800): **PE1 1.2 mm east** to (-50.3, -63.0), head and standoff now 2.6 mm from
+  the FILTER_IN1 pigtail pad (was 1.5-1.7 mm), FILTER_INPUT F.Cu and LEMOUT B.Cu pours give way; **the 15V track
+  round PE8 moved out** to y -42.6 (2.6 mm from the standoff, was 1.36 mm; PE8 itself has nowhere to go); **PEC2
+  1.1 mm west** to (104.5, -30.75), the edge of area CB (0.86-1.06 mm from a lug circle to W1.1, was touching).
+  PE1 is a `moved` row in `lib/v6_deviations.csv`; three area rows in `lib/v6_copper.csv`.
+- After it: `tools/check_all.sh` ALL CHECKS PASSED; high-voltage pairs 117. `LEMOUT` 11.87 -> 12.29 mOhm (4.92 W at
+  20 A): the pour lost 11 mm2 at PE1. Fab files regenerated and copied.
+- **The chassis holes for PE1 and PEC2 move with the screws.**
+- Open: PEC1 (head over a signal track, standoff over a via); mounting holes H1-H4 with metal standoffs (live
+  copper 0.8-1.5 mm away under the mask); six drawn body overlaps from the original placement.
+
 ## v6 step 17 – bus pours pulled back from two tap vias and four bulk capacitor pads (2026-12-05)
 
 - Checks of 2026-12-05 are in `REVIEW_CHECKLIST.md` (sections 3-5): card insulation gaps measured, IXDN609SIA pinout,

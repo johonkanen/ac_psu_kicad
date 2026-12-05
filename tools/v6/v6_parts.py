@@ -32,6 +32,7 @@ MOVED = {**{r: "v6: AFE current sense at the choke-lead terminal FILTER_OUT1" fo
          # v6 step 11 (user 2026-11-29): C37 0.2 mm west is listed above; C162 (moved next to U30) is a v6 part
          # (lib/v6_deviations.csv 'part' row), not a Proteus one, so it takes no 'moved' row
 }
+MOVED["PE1"] = "v6 step 18: 1.2 mm east, head and standoff 2.5 mm from the FILTER_IN1 pigtail pad"
 MOVED_NOT_PROTEUS = ("C90", "C91")
 
 # V6_PLAN.md section 9 (user 2026-11-23): the two current-sense circuits R48 / U5 and R91 / U4 STAY on the board

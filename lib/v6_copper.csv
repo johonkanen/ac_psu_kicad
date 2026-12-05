@@ -1177,3 +1177,6 @@ area,B.Cu,21.2,-38.5,31.8,-27.9,,"v6 step 17: PGND pour gives way to C11-1 [DC+]
 area,B.Cu,56.8,-41.9,67.4,-31.3,,"v6 step 17: PGND pour gives way to C12-1 [DC+] (2.5 mm)"
 area,F.Cu,-57.0,3.5,-46.4,14.1,,"v6 step 17: ISOPGND pour gives way to C61-1 [ISODC+] (2.5 mm)"
 area,F.Cu,-21.5,3.6,-10.9,14.2,,"v6 step 17: ISOPGND pour gives way to C72-1 [ISODC+] (2.5 mm)"
+area,*,-56.5,-69.2,-44.1,-56.8,,"v6 step 18: PE1 moved 1.2 mm east (2.5 mm from head and standoff to the FILTER_IN1 pad); FILTER_INPUT F.Cu and LEMOUT B.Cu pours give way"
+area,B.Cu,29.5,-54.5,49.6,-42.0,,"v6 step 18: 15V track moved out round PE8 (2.6 mm from the standoff): y -42.6 and the diagonal to (48.9, -52.9)"
+area,*,101.9,-33.6,108.3,-27.9,,"v6 step 18: PEC2 moved 1.1 mm west (lug clear of the W1.1 pad)"

@@ -167,7 +167,24 @@ Options (user 2026-12-01):
     C61-1 and C72-1 (ISODC+) to the ISOPGND F.Cu pour. C8-1 has 1.73 mm.
   - Next smallest at bus voltage: 1.39-1.5 mm (DC+ F.Cu pour to four PWM vias and C12-2; R41 / R98 and AUX_VIN to
     the PGND B.Cu pour).
-- [ ] Creepage at the card terminals and pigtail holes on the baseboard, lugs and screw heads included.
+- [!] Creepage at the terminals, pigtail holes and screws (2026-12-05; pad to pad on both faces, and a 6.0 mm
+      head circle on top / 6.4 mm standoff circle below every screw against all other copper):
+  - Card terminals J31-J38 (REDCUBE): 5.96 mm between the pads of a pair, 2.8 mm or more to anything else. Fine.
+  - Pigtail pads J39 / J40 and J41 / J42 (ISODC+ to ISOPGND / DAB_GROUND): 2.50 mm pad to pad, on the rule.
+  - PE1 to the FILTER_IN1 pigtail pad (mains side): was 1.72 mm from the head, 1.52 mm from the standoff (the
+    pigtail was added in v6, after the pours were cut back for the heads). **Fixed in v6 step 18: PE1 1.2 mm east,
+    now 2.60 / 2.58 mm.** The LEMOUT pour gave way there: `LEMOUT` 11.87 -> 12.29 mOhm, 4.75 -> 4.92 W at 20 A.
+  - PE8: the standoff circle was 1.36 mm from a 15V track on B.Cu. The screw cannot move (the track on three sides,
+    C7's body 0.5 mm from the head). **Fixed in v6 step 18: the track moved out, now 2.61 mm.**
+  - PEC2 (CTRLGND): its lug or head circle reached the W1.1 pad (CTRL_W, a transformer lead), pad to pad 0.96 mm.
+    **v6 step 18: PEC2 1.1 mm west, to the edge of its copper area: 0.86 mm from a 6.4 mm circle, 1.06 mm from a
+    6.0 mm one.** Use a lug of 6 mm or less.
+  - **Open: PEC1 (CTRLGND_A): the circles cover an ADASEL2_ISO track (top) and an ADCLK_ISO via (bottom)**, both
+    low voltage and under the solder mask; the tracks hug the pad on all sides. An insulating washer under the
+    head, or the tracks re-routed.
+  - **Mounting holes H1-H4 have no net. With metal standoffs to the earthed floor** their circles are 0.78 mm (H2,
+    bottom, ISODC+ pour), 1.18 mm (H3, bottom, ISODC+), 1.40 mm (H4, bottom, 15V track) and 1.51 mm (H1, top,
+    SW_INV_B pour) from live copper under the solder mask. Nylon standoffs and screws avoid it.
 - [ ] PE6 / PE7 screw heads against the Y capacitors (accepted "for now" in v5 step 13): recheck on real parts.
 - [ ] Aux transformer T1: reinforced barriers, fly-lead holes, margin tape, hipot plan.
 - [x] Card: copper gaps between the insulation groups measured from the board copper (pads, tracks, vias, fills),
@@ -184,7 +201,11 @@ Options (user 2026-12-01):
 
 ## 4. Schematic and function
 
-- [ ] The 10 ERC warnings read one by one.
+- [x] The 10 ERC warnings read one by one (2026-12-05), none needs a change: 4 x single-pin label ADA0 / ADA4 /
+      ADA5 / ADA6 (unused inputs of the multiplexer U11, as in the original); 3 x GND1 of U4 / U5 / U6 on their
+      shunt nets (they float there by design); U9 pin 3, named "+VOUT/GND", carries 5V; 2 x a 7.62 mm wire stub
+      with a free end beside R48 (sheet 1) and R91 (sheet 5), left from the v6 shunt change, no electrical effect
+      (netlist comparison and schematic parity pass).
 - [x] Card header pinout against the baseboard headers J21-J26, pin by pin, with supply and ground pins
       (2026-12-02): the card's schematic source and board agree with the baseboard on all ten pins; pins 8 and 10
       are open on both.
@@ -226,7 +247,10 @@ Options (user 2026-12-01):
       the body of T1 (EEL19, F.Fab edge at IPC y -27.30) are 8.5 mm for a 9.0 mm body; east of T1 the reinforced
       barrier strip starts at x 97.5. Open choices: another place for U8, a lower part, the laid-flat
       K7805-2000R3L (9.0 mm high, 19 x 11.5 mm) on the bottom side, or the pins bent at assembly.
-- [ ] Control card 5.3 mm above the baseboard: other tall parts under it; an ISO card east of J11 cannot be pulled with
+- [x] Other parts under the control card (2026-12-05, from the 3D model): 117 baseboard parts, 115 with known
+      heights. Smallest gaps to the card or to a part on its underside: U16 0.85 mm (under the card's C5002), U13
+      1.30 mm, U15 1.85 mm; the screw heads of H4 and PEC1 about 2.3 mm (head height assumed 3 mm). No contact.
+- [ ] Control card: an ISO card east of J11 cannot be pulled with
       the control card in place (STATUS open question).
 - [ ] Toroids on 5 mm spacers: 54 x 28 mm profile, lead holes, the disc capacitor height assumed 16 mm.
 - [ ] Mounting holes and standoffs, PE screws M3 with 6.0 mm heads.
@@ -244,7 +268,15 @@ Options (user 2026-12-01):
 - [ ] Part rotations in JLC's preview on both boards (bottom-side sign unverified per STATUS).
 - [ ] Stock: AMC1306M05, ICE5AR0680AG (3 for 5 boards), IXDN609 / gate driver parts for the card.
 - [ ] Hand-fit lists complete, silkscreen readable where it matters (polarity, terminal names, hazard marks).
-- [ ] Remaining DRC items read once: 35 courtyard overlaps, silkscreen overlaps.
+- [x] Remaining DRC items read once (2026-12-05):
+  - 35 courtyard overlaps: 29 have clear bodies (0.03 mm or more apart) and no pad closer than 0.29 mm to a pad of
+    another net. **6 have overlapping drawn bodies, all from the original placement:** U9 with C67 and C58
+    (3.3 x 1.7 mm: the regulator outline is the RECOM one), film capacitor C21 with the disc capacitors C23 and C19
+    (0.85 / 0.75 mm), C24 with C13 and C23 (0.55 / 0.35 mm). Compare with the built unit.
+  - 199 silk-over-copper: all the polarity hatch of C61 and C72 over their own pad (KiCad stops listing at 199;
+    C8, C11, C12, C79 are the same). The Gerbers are plotted with the mask openings subtracted.
+  - 75 silkscreen overlaps: 52 a reference label on an outline, 21 outline on outline, 2 label on label
+    (R123 with R122 and R127: unreadable there).
 
 ## 7. First power-up plan
 

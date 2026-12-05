@@ -138,7 +138,7 @@ PLACE.update({
     "L2": ("CB", "B", 110.8, -10.6, "4.5 mm high, bottom, between J12 and C137"),
     "D16": ("CB", "F", 111.0, -25.8, "top, south of the card edge, above C138"),
     "W1": ("CB", "THT", 112.6, -31.6, "CTRL winding leads (final position with T1)"),
-    "PEC2": ("CB", "THT", 105.6, -30.75, "PE bond terminal"),
+    "PEC2": ("CB", "THT", 104.5, -30.75, "PE bond terminal; 1.1 mm west in v6 step 18 (lug clear of W1.1)"),
     "J13": ("CB", "THT", 116.8, -9.6, "5 V link: two wires soldered into the holes from the bottom, no header (user 2026-11-15)"),
 })
 PLACE.update(_blk("U28 C140 C141 R134 R135", "CB", "F", 112.6, 0.85, "TPS54202 with its capacitors and FB divider, top, north of the J1 tail row"))
