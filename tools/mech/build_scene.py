@@ -28,6 +28,7 @@ CARDS_P = ["AFE leg 1", "AFE leg 2", "DAB primary"]              # primary wall 
 CARDS_I = ["Inverter leg B", "Inverter leg A", "DAB secondary"]  # ISO wall (y max)
 LS_C, HS_C = 23.2, 40.2          # package centres above the card's bottom edge = press bar heights
 CTRL_GAP = 5.3                   # control card above the baseboard
+U8_TILT = 18.0                   # degrees U8 leans away from the control card (assembly, not measured)
 CTRL_OFF = (-88.932, 98.054)     # control card file frame -> baseboard frame
 INDUCTORS = {"AFE choke": (-17.0, -63.85), "Inverter inductor": (-72.0, 57.0)}
 IND_R, IND_T, IND_SPACER = 26.6, 27.9, 5.0
@@ -89,6 +90,43 @@ def box(group, name, x0, y0, z0, x1, y1, z1, col, est=False, note=""):
     return dict(g=group, n=name, t="box", lo=[round(v, 3) for v in lo], hi=[round(v, 3) for v in hi], col=col, est=est, note=note)
 
 
+def u8_tilted():
+    """U8, Mornsun K7805-2000R3 (datasheet 2025.09.29-A/9: body 11.5 x 9.0 x 17.5 mm, pin row 2.15 mm from the back
+    face), fitted leaning away from the control card (user 2026-12-05: the pins are bent at assembly). Upright, its
+    back face is 0.8 mm under the card's edge. The body is turned by U8_TILT about its front bottom edge, which sits
+    on the board next to T1's base; the pin row then still meets the holes at y -20.1 (the pins go in at the angle)."""
+    th = math.radians(U8_TILT)
+    c, s_ = math.cos(th), math.sin(th)
+    w, t, h = 11.5, 9.0, 17.5
+    xc, y_pin, front = 93.54, -20.1, 6.85              # pin 2, hole row, pin row to the front face
+    zp = 0.3
+    yp = y_pin - (zp + front * s_) * math.tan(th) - front * c      # pivot: the pin leaves the body at v = front and runs down at the tilt
+    def pt(v, u):                                      # v: from the front face towards the card, u: up the body
+        return yp + v * c - u * s_, zp + v * s_ + u * c
+    cy, cz = pt(t / 2, h / 2)
+    corners = [pt(v, u) for v in (0, t) for u in (0, h)]
+    lo = [xc - w / 2, min(q[0] for q in corners), min(q[1] for q in corners)]
+    hi = [xc + w / 2, max(q[0] for q in corners), max(q[1] for q in corners)]
+    return dict(g="Baseboard parts", n="U8", t="box", lo=[round(v, 3) for v in lo], hi=[round(v, 3) for v in hi], col=COL["part"], est=True,
+                c=[xc, round(cy, 3), round(cz, 3)], size=[w, t, h], rx=U8_TILT, quad=[[round(a, 3), round(b, 3)] for a, b in (pt(0, 0), pt(t, 0), pt(t, h), pt(0, h))],
+                note=f"K7805-2000R3 · 11.5 x 9.0 x 17.5 mm · leaning {U8_TILT:g} deg away from the control card (pins bent at assembly); "
+                     f"the angle and T1's shape above its base are not measured")
+
+
+def quad_hits_box(quad, lo, hi, tol):
+    """Separating-axis test in the y-z plane: a turned rectangle (4 corners) against an axis-parallel box shrunk by tol."""
+    box = [(lo[0] + tol, lo[1] + tol), (hi[0] - tol, lo[1] + tol), (hi[0] - tol, hi[1] - tol), (lo[0] + tol, hi[1] - tol)]
+    if box[0][0] >= box[1][0] or box[0][1] >= box[3][1]:
+        return False
+    axes = [(1, 0), (0, 1)] + [(quad[1][1] - quad[0][1], quad[0][0] - quad[1][0]), (quad[3][1] - quad[0][1], quad[0][0] - quad[3][0])]
+    for ax in axes:
+        a = [q[0] * ax[0] + q[1] * ax[1] for q in quad]
+        b = [q[0] * ax[0] + q[1] * ax[1] for q in box]
+        if max(a) <= min(b) or max(b) <= min(a):
+            return False
+    return True
+
+
 def flat_parts(src, group, tf, z_top, z_bot, items, missing, skip_refs=()):
     """Parts of a horizontal board: tf maps the file's (x, y) to the world; z_top / z_bot are its faces."""
     for p in src["parts"]:
@@ -122,7 +160,8 @@ def main(d):
     E = EST
     # ---- baseboard
     items.append(box("Baseboard", "Baseboard PCB", ex0, ey0, -PCB, ex1, ey1, 0, COL["board"], note=f"{ex1 - ex0:.1f} x {ey1 - ey0:.1f} x {PCB} mm, 6 layers"))
-    flat_parts(base, "Baseboard parts", lambda x, y: (x, y), 0.0, -PCB, items, missing)
+    flat_parts(base, "Baseboard parts", lambda x, y: (x, y), 0.0, -PCB, items, missing, skip_refs=("U8",))
+    items.append(u8_tilted())
     # ---- control card
     cx0, cy0, cx1, cy1 = ctrl["edge"]
     tf = lambda x, y: (x + CTRL_OFF[0], y + CTRL_OFF[1])     # noqa: E731
@@ -247,6 +286,9 @@ def main(d):
         if not all(min(a["hi"][k], b["hi"][k]) - max(a["lo"][k], b["lo"][k]) > tol for k in range(3)):
             return False
         for r, o in ((a, b), (b, a)):
+            if "quad" in r and not quad_hits_box(r["quad"], o["lo"][1:], o["hi"][1:], tol):
+                return False                             # a turned box: exact test in the y-z plane
+        for r, o in ((a, b), (b, a)):
             if r["t"] == "ring":                         # disc test in the ring's plane (the hole is ignored)
                 ax = "xyz".index(r["axis"])
                 u, v = [k for k in range(3) if k != ax]
@@ -265,6 +307,16 @@ def main(d):
                     continue
                 ov = [round(min(a["hi"][k], b["hi"][k]) - max(a["lo"][k], b["lo"][k]), 2) for k in range(3)]
                 found.append(dict(a=a["n"], ga=a["g"], b=b["n"], gb=b["g"], overlap=ov, est=bool(a["est"] or b["est"])))
+    u8, t1 = (next(it for it in items if it["n"] == r and it["g"] == "Baseboard parts") for r in ("U8", "T1"))
+    card_pcb = next(it for it in items if it["n"] == "Control card PCB")
+    back = [u8["quad"][1], u8["quad"][2]]              # the face towards the card, bottom and top corner
+    yb = back[0][0] + (card_pcb["lo"][2] - back[0][1]) / (back[1][1] - back[0][1]) * (back[1][0] - back[0][0])
+    print(f"scene: U8 leaning {U8_TILT:g} deg: back face {card_pcb['lo'][1] - yb:.2f} mm from the control card's edge at the card's underside; "
+          f"front face {t1['hi'][1] - u8['quad'][0][0]:+.2f} mm into T1's outline at the board and {t1['hi'][1] - u8['quad'][3][0]:+.2f} mm at {u8['quad'][3][1]:.1f} mm height "
+          f"(T1 is drawn as its courtyard up to its full height)")
+    if quad_hits_box(u8["quad"], t1["lo"][1:], t1["hi"][1:], 0.3):
+        found.append(dict(a="U8", ga="Baseboard parts", b="T1", gb="Baseboard parts", est=True,
+                          overlap=[round(min(u8["hi"][0], t1["hi"][0]) - max(u8["lo"][0], t1["lo"][0]), 2), round(t1["hi"][1] - u8["quad"][3][0], 2), round(u8["quad"][3][1], 2)]))
     print("scene: wires:", "; ".join(f"{c} {k} -> {r} {ln:.0f} mm" for c, k, r, ln in lengths))
     for it in items:
         it["hit"] = any(it["n"] in (f["a"], f["b"]) for f in found)

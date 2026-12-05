@@ -216,8 +216,10 @@ Options (user 2026-12-01):
 
 - [ ] Card envelope on the baseboard: 33 x 58 mm cards, board edge 2 mm from the heatsink face, wire lengths from
       each card's SW terminal to its landing (J5S, FILTER_IN1, J7S, J10) and the DAB leads.
-- [x] **U8 (K7805-2000R3) stands under the control card's edge; user 2026-12-05: the pins are bent at assembly
-      (note in `fab/hand_fit.csv`). A Traco TSR 2-2450N (7.6 mm thick) would fit with 0.4-0.5 mm margins.** (2026-12-05, Mornsun datasheet 2025.09.29-A/9):
+- [!] **U8 (K7805-2000R3) stands under the control card's edge; user 2026-12-05: the pins are bent at assembly
+      (note in `fab/hand_fit.csv`). A Traco TSR 2-2450N (7.6 mm thick) would fit with 0.4-0.5 mm margins.**
+      Open: the lean runs into T1's outline as drawn (5.8 mm at 17 mm height for 18 deg); it works only if the
+      real EEL19 sits back from the end of its base. Measure T1. (2026-12-05, Mornsun datasheet 2025.09.29-A/9):
       body 11.5 x 9.0 x 17.5 mm, pin row 2.15 mm from the back face. With the pins at KiCad y 20.1 the back face is
       at y 17.95; the card's edge is at y 18.77 and 5.3 mm up: 0.8 mm overlap (body tolerance +/- 0.5 mm). The
       footprint is the RECOM R-78E outline. **Not fixed: there is no room to move it.** Between the card's edge and

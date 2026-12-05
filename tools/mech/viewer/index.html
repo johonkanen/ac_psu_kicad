@@ -172,8 +172,13 @@ ul.hits small { display: block; color: var(--muted); }
     var geo, m = new THREE.Vector3();
     if (it.t === 'box') {
       var s = [it.hi[0] - it.lo[0], it.hi[1] - it.lo[1], it.hi[2] - it.lo[2]];
-      geo = new THREE.BoxGeometry(Math.max(s[0], 0.05), Math.max(s[2], 0.05), Math.max(s[1], 0.05));
-      m = V((it.lo[0] + it.hi[0]) / 2, (it.lo[1] + it.hi[1]) / 2, (it.lo[2] + it.hi[2]) / 2);
+      if (it.rx) {                                        // a box turned about the x axis: size and centre are given
+        geo = new THREE.BoxGeometry(it.size[0], it.size[2], it.size[1]); geo.rotateX(it.rx * Math.PI / 180);
+        m = V(it.c[0], it.c[1], it.c[2]);
+      } else {
+        geo = new THREE.BoxGeometry(Math.max(s[0], 0.05), Math.max(s[2], 0.05), Math.max(s[1], 0.05));
+        m = V((it.lo[0] + it.hi[0]) / 2, (it.lo[1] + it.hi[1]) / 2, (it.lo[2] + it.hi[2]) / 2);
+      }
     } else if (it.t === 'cyl') {
       geo = new THREE.CylinderGeometry(it.r, it.r, it.h, 40); m = V(it.c[0], it.c[1], it.c[2]);
     } else if (it.t === 'wire') {
