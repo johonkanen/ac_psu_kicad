@@ -66,7 +66,11 @@ baseboard: v6 step 18).
 - [ ] **PEC1 screw (control ground bond).** Its head sits over a signal track and its standoff over a via, under
       the solder mask. Fit an insulating washer under the head, or have the tracks re-routed (layout change).
 - [ ] **PEC2 lug:** 6 mm outer diameter at most (1.06 mm to the W1.1 pad after the move in step 18).
-- [ ] **Mounting holes H1-H4: nylon or metal standoffs?** With metal ones to the earthed floor, live copper is
+- [ ] **Board ends against the end panels.** The board is 246.9 mm in 249 mm (measured; 250 mm stated): about
+      1 mm at each end. The control end has isolated-side copper 0.55 mm inside the edge, so 1.6-2.1 mm from the
+      earthed panel (rule 2.5 mm). Fit an insulating strip on the panel there, or pull that copper back (layout
+      change).
+- [ ] **Mounting holes H1-H4: nylon or metal standoffs?** (12 mm long, see section 3.) With metal ones to the earthed floor, live copper is
       0.8-1.5 mm away under the solder mask (H2 and H3: ISODC+ pour). Nylon needs no change; metal needs the
       pours cut back (layout change).
 - [ ] **Six body overlaps from the original placement:** U9 with C67 / C58, film capacitor C21 with C23 / C19,
@@ -97,11 +101,40 @@ baseboard: v6 step 18).
 - [x] DRC: 29 of 35 courtyard overlaps have clear bodies; the silkscreen warnings are cosmetic (two labels at
       R122 / R123 / R127 overlap).
 
-## 3. Not blocking the PCB orders (can be done while the boards are made)
+## 3. Chassis (found 2026-12-05)
+
+The chassis is the former "WA135": outside 230 x 90 x 260 mm. Inside, measured: **157 mm between the heatsinks x
+249 mm deep x 84 mm high** (the manufacturer states 158 x 250 x 84). The 3D model (`tools/mech/`) uses the measured
+figures. The AliExpress listing with 161 x 246 x 84 mm inside (211 x 90 x 257 outside) is a different chassis and
+0.9 mm too short for the board.
+
+Decided:
+
+- [x] **The new unit goes into the same chassis model as the built one** (user 2026-12-05: the same chassis
+      found for sale and will be bought). When it arrives, measure its inside once against 157 x 249 x 84 mm.
+- [x] **12 mm standoffs** under the baseboard (not 15 mm): the lid is then 70.4 mm above the board.
+
+Follows from the measurements:
+
+- [ ] **Insulating sheet on the floor** (0.3-0.5 mm, with holes for the standoffs and earth screws): with 12 mm
+      standoffs C116 (isolated side, metal can) is 2.0 mm and U29 / U30 are 1.8 mm from the earthed floor.
+- [ ] **Insulating strip at the control end panel** (section 2).
+- [ ] **Front panel cut-out for the control card's Ethernet jack:** it overhangs the board end by about 4.9 mm
+      and the panel is 1 mm away, so it reaches 3.8 mm into the 5.5 mm panel.
+- [ ] **Heatsink faces are 1.1 mm from the board edges** (1.6 mm by the manufacturer's figure), not the 2 mm
+      assumed before: check the power wire lengths and the card ribbon on the first card.
+- [ ] **Clamp holes in the heatsinks,** with 12 mm standoffs: 40.8 mm and 57.8 mm above the floor, 12.5 mm either
+      side of each card's centre line; card centres 31.7, 65.7 and 99.7 mm in the board's x (IPC frame), three per
+      wall. Mark them from a fitted baseboard, not from these numbers alone.
+- [ ] **Floor holes moved in v6 step 18:** PE1 1.2 mm and PEC2 1.1 mm from their earlier places.
+- [ ] **Room under the lid:** the cards reach 62 mm and the DAB transformer is assumed at 66 mm, against 70.4 mm.
+- [ ] **U8 against T1:** measure the EEL19 (section 2) before the regulator is fitted.
+
+## 4. Not blocking the PCB orders (can be done while the boards are made)
 
 - [ ] Clamp hardware for the cards: press bar, spacers, spring washers (concept only).
 - [ ] Thermal pad: at least 4 kV and 3 W/m·K, covering the whole card face.
-- [ ] Heatsink drilling: four M2.5 threaded holes per card, 24 in total.
+- [ ] Heatsink drilling: four M2.5 threaded holes per card, 24 in total (positions in section 3).
 - [ ] EP7 gate transformer: bobbins and cores from Würth directly (not at DigiKey or Mouser); 12 to wind.
 - [ ] Würth 7462810 terminals (36) and Samtec SHF headers: DigiKey has both.
 - [ ] Ring-lug fit on J4 for the DAB cards.
