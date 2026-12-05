@@ -320,8 +320,8 @@ ul.hits small { display: block; color: var(--muted); }
     if (!data.hits.length) { var li = document.createElement('li'); li.style.borderColor = 'var(--line)'; li.textContent = 'None found.'; ul.appendChild(li); }
     var e = data.est;
     document.getElementById('assume').textContent = 'From the design files: both board outlines, part positions, card positions (34 mm pitch), the two inductors and the ' + data.facts.ctrl_gap +
-      ' mm control card gap, and the ' + e.floor_gap + ' mm standoffs under the board. Measured on the built unit: heatsink faces ' + data.facts.wall_gap + ' mm from the board edges, lid ' + data.lid + ' mm above the baseboard. Assumed: heatsink section (' +
-      e.hs_base + ' mm base, ' + e.hs_fin + ' mm fins) and length, panel positions, press bar section, the wire paths between their real end points, heights of the large through-hole parts, and the size and place of the DAB transformer, which has no place on the baseboard.';
+      ' mm control card gap. Chassis, measured inside: ' + data.facts.chassis_in.join(' x ') + ' mm (between the heatsinks, depth, height), with ' + e.floor_gap + ' mm standoffs under the board. That puts the heatsink faces ' + data.facts.wall_gap + ' mm from the board edges, the end panels ' + e.end_gap.toFixed(2) + ' mm from the board ends and the lid ' + data.lid.toFixed(1) + ' mm above the baseboard. Assumed: heatsink section (' +
+      e.hs_base + ' mm base, ' + e.hs_fin + ' mm fins) and length, the floor insulation sheet, press bar section, the wire paths between their real end points, heights of the large through-hole parts, and the size and place of the DAB transformer, which has no place on the baseboard.';
   }
 
   fetch('scene.json').then(function (r) { if (!r.ok) throw new Error('scene.json: HTTP ' + r.status); return r.json(); }).then(function (d) {

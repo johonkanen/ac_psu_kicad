@@ -19,8 +19,11 @@ import card_layout as L  # noqa: E402
 
 PCB = 1.6
 # ---- measured or decided (V6_PLAN 2a / 14, hb_power_card CONCEPT / BASEBOARD / CARD_REV1_PLAN, efinix MECHANICAL.md)
-WALL_GAP = 2.0                   # board edge to heatsink face (measured on the built unit)
-LID = 70.0                       # baseboard top to the lid (user 2026-11-22)
+# chassis (former "WA135"): inside 157 mm between the heatsinks x 249 mm deep x 84 mm high (user, measured
+# 2026-12-05; the manufacturer states 158 x 250 x 84), outside 230 x 90 x 260 mm (listing); 12 mm standoffs (user
+# 2026-12-05)
+CH_IN, CH_OUT, STANDOFF = (157.0, 249.0, 84.0), (230.0, 260.0, 90.0), 12.0
+LID = CH_IN[2] - STANDOFF - PCB  # baseboard top to the lid: 70.4 mm
 CARD_W, CARD_H, CARD_BOT = 33.0, 58.0, 4.0
 CARD_A = 2.55                    # card side A from the heatsink face (TIM 0.25 + TOLT 2.3)
 CARD_X0, CARD_PITCH = 15.2, 34.0
@@ -34,10 +37,10 @@ INDUCTORS = {"AFE choke": (-17.0, -63.85), "Inverter inductor": (-72.0, 57.0)}
 IND_R, IND_T, IND_SPACER = 26.6, 27.9, 5.0
 # ---- estimates (not in the design files; change here)
 EST = dict(
-    floor_gap=15.0,              # baseboard on 15 mm standoffs (planning session 2026-11-24); bottom parts are up to 10.2 mm
-    sheet=2.0,                   # floor and lid thickness
-    hs_base=8.0, hs_fin=25.0, hs_fin_t=1.5, hs_fin_pitch=6.5,     # heatsink base plate and fins
-    end_gap=6.0, panel=3.0,      # board end to the front / rear panel, panel thickness
+    sheet=(CH_OUT[2] - CH_IN[2]) / 2,                             # floor and lid thickness: the 6 mm split evenly
+    hs_base=8.0, hs_fin_t=1.5, hs_fin_pitch=6.5,                  # heatsink: 36.5 mm deep in all; base plate and fins assumed
+    panel=(CH_OUT[1] - CH_IN[1]) / 2,                             # front / rear panel: the 11 mm split evenly
+    insul=0.5,                   # insulating sheet on the floor (suggested 2026-12-05: C116 and U29 / U30 are 2 mm from it)
     bar=(CARD_W, 3.0, 6.0),      # press bar: along the wall, thickness, height
     # DAB transformer: 2 x MP7109 (57.2 mm OD, 30.6 mm stack) + about 4.5 mm of litz and tape all round; it is not on
     # the baseboard: standing beside the inverter inductor as in the built unit, place assumed, z0 = height of its underside
@@ -155,9 +158,11 @@ def flat_parts(src, group, tf, z_top, z_bot, items, missing, skip_refs=()):
 def main(d):
     base, card, ctrl = (json.load(open(os.path.join(d, f"{n}.json"))) for n in ("base", "card", "ctrl"))
     ex0, ey0, ex1, ey1 = base["edge"]
+    WALL_GAP = (CH_IN[0] - (ey1 - ey0)) / 2                  # board edge to heatsink face, board centred: 1.1 mm
     wall_p, wall_i = ey0 - WALL_GAP, ey1 + WALL_GAP          # heatsink faces
     items, missing, term = [], {}, {}
     E = EST
+    E["floor_gap"], E["end_gap"], E["hs_fin"] = STANDOFF, (CH_IN[1] - (ex1 - ex0)) / 2, (CH_OUT[0] - CH_IN[0]) / 2 - E["hs_base"]
     # ---- baseboard
     items.append(box("Baseboard", "Baseboard PCB", ex0, ey0, -PCB, ex1, ey1, 0, COL["board"], note=f"{ex1 - ex0:.1f} x {ey1 - ey0:.1f} x {PCB} mm, 6 layers"))
     flat_parts(base, "Baseboard parts", lambda x, y: (x, y), 0.0, -PCB, items, missing, skip_refs=("U8",))
@@ -263,18 +268,19 @@ def main(d):
     zf = -PCB - E["floor_gap"]
     xa, xb = ex0 - E["end_gap"], ex1 + E["end_gap"]
     yo_p, yo_i = wall_p - E["hs_base"] - E["hs_fin"], wall_i + E["hs_base"] + E["hs_fin"]
-    items.append(box("Floor", "Chassis floor", xa, wall_p, zf - E["sheet"], xb, wall_i, zf, COL["sheet"], True, f"{E['floor_gap']:g} mm under the baseboard (standoff height assumed)"))
-    items.append(box("Lid", "Lid", xa - E["panel"], yo_p, LID, xb + E["panel"], yo_i, LID + E["sheet"], COL["sheet"], False, f"{LID:g} mm above the baseboard (PE)"))
+    items.append(box("Floor", "Chassis floor", xa, wall_p, zf - E["sheet"], xb, wall_i, zf, COL["sheet"], True, f"{E['floor_gap']:g} mm under the baseboard (12 mm standoffs); inside {CH_IN[0]:g} x {CH_IN[1]:g} x {CH_IN[2]:g} mm (measured)"))
+    items.append(box("Floor", "Floor insulation sheet", xa, wall_p, zf, xb, wall_i, zf + E["insul"], "#c9b458", True, "suggested: the deepest underside parts are 1.8-2.0 mm from the earthed floor"))
+    items.append(box("Lid", "Lid", xa - E["panel"], yo_p, LID, xb + E["panel"], yo_i, LID + E["sheet"], COL["sheet"], False, f"{LID:g} mm above the baseboard (PE): {CH_IN[2]:g} mm inside, 12 mm standoffs"))
     for wall, sgn, nm in ((wall_p, -1, "Primary heatsink"), (wall_i, 1, "ISO heatsink")):
         items.append(box("Heatsinks", nm, xa, wall, zf - E["sheet"], xb, wall + sgn * E["hs_base"], LID, COL["hs"], True,
-                         f"face {WALL_GAP:g} mm from the board edge (measured); base {E['hs_base']:g} mm, fins {E['hs_fin']:g} mm and length assumed"))
+                         f"face {WALL_GAP:.1f} mm from the board edge ({CH_IN[0]:g} mm between the faces, measured); {E['hs_base'] + E['hs_fin']:g} mm deep, base and fins assumed"))
         n = int((xb - xa) // E["hs_fin_pitch"])
         for k in range(n + 1):
             fx = xa + k * (xb - xa - E["hs_fin_t"]) / n
             items.append(box("Heatsinks", f"{nm} fin", fx, wall + sgn * E["hs_base"], zf - E["sheet"], fx + E["hs_fin_t"], wall + sgn * (E["hs_base"] + E["hs_fin"]),
                              LID, COL["hs"], True, "fin count and section assumed"))
-    items.append(box("Panels", "Front panel", xb, yo_p, zf - E["sheet"], xb + E["panel"], yo_i, LID, COL["sheet"], True, "position assumed"))
-    items.append(box("Panels", "Rear panel", xa - E["panel"], yo_p, zf - E["sheet"], xa, yo_i, LID, COL["sheet"], True, "position assumed"))
+    items.append(box("Panels", "Front panel", xb, yo_p, zf - E["sheet"], xb + E["panel"], yo_i, LID, COL["sheet"], False, f"{E['end_gap']:.2f} mm from the board end ({CH_IN[1]:g} mm inside, measured)"))
+    items.append(box("Panels", "Rear panel", xa - E["panel"], yo_p, zf - E["sheet"], xa, yo_i, LID, COL["sheet"], False, f"{E['end_gap']:.2f} mm from the board end ({CH_IN[1]:g} mm inside, measured)"))
 
     # ---- interference between assemblies
     def asm(it):
@@ -323,7 +329,7 @@ def main(d):
     lo = [min(it["lo"][k] for it in items) for k in range(3)]
     hi = [max(it["hi"][k] for it in items) for k in range(3)]
     scene = dict(items=items, hits=found, bounds=[lo, hi], lid=LID, est=E,
-                 facts=dict(wall_gap=WALL_GAP, card=[CARD_W, CARD_H, CARD_BOT, CARD_A], ctrl_gap=CTRL_GAP, board=[ex1 - ex0, ey1 - ey0]))
+                 facts=dict(wall_gap=round(WALL_GAP, 2), chassis_in=CH_IN, standoff=STANDOFF, card=[CARD_W, CARD_H, CARD_BOT, CARD_A], ctrl_gap=CTRL_GAP, board=[ex1 - ex0, ey1 - ey0]))
     json.dump(scene, open(os.path.join(d, "scene.json"), "w"), separators=(",", ":"))
     print(f"scene: {len(items)} items, bounds {[round(v, 1) for v in lo]} ... {[round(v, 1) for v in hi]}")
     for g, s in missing.items():
