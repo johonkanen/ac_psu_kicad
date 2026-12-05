@@ -2,14 +2,14 @@ Gerber round trip: KiCad plot of kicad/ac_psu.kicad_pcb vs the Proteus CADCAM ge
 raster 0.025 mm/px, tolerance 0.05 mm, clusters >= 0.01 mm^2 counted, positions in the IPC frame (mm, Y up)
 board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
 
-== F.Cu: Proteus copper 19439.7 mm^2, KiCad copper 18250.6 mm^2
-   raw XOR 5399.89 mm^2; after 0.05 mm tolerance: only Proteus 3176.70 mm^2, only KiCad 2019.84 mm^2, 1986 clusters (330 below 0.01 mm^2)
+== F.Cu: Proteus copper 19439.7 mm^2, KiCad copper 18093.3 mm^2
+   raw XOR 5503.13 mm^2; after 0.05 mm tolerance: only Proteus 3302.76 mm^2, only KiCad 1995.00 mm^2, 1979 clusters (330 below 0.01 mm^2)
    pad shape   457 clusters, 466.48 mm^2
    clearance    22 clusters, 1.19 mm^2
    zone fill     2 clusters, 0.42 mm^2
-   pour refill   11 clusters, 55.72 mm^2
-   v4 deviation 1164 clusters, 4671.96 mm^2
-   coverage: Proteus 5318 draws / 903 flashes, 0 not on KiCad copper (2549 explained by clearance / pad shape); KiCad 1700 draws / 1155 flashes, 0 not on Proteus copper (1533 explained by pad shape)
+   pour refill    3 clusters, 30.88 mm^2
+   v4 deviation 1165 clusters, 4798.02 mm^2
+   coverage: Proteus 5318 draws / 903 flashes, 0 not on KiCad copper (2613 explained by clearance / pad shape); KiCad 1700 draws / 1155 flashes, 0 not on Proteus copper (1533 explained by pad shape)
    MISSING   Proteus draw Conductor 0.1524 mm at (62.515, -64.800)  26 samples off copper, 76 in clearance/pad shape, of 102; near J2-29 (G1_SOURCE_HI) 0.63 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (21.625, -64.800)  28 samples off copper, 74 in clearance/pad shape, of 102; near J1-17 (PGND) 0.64 mm
    MISSING   Proteus draw Conductor 0.762 mm at (85.262, -57.514)  41 samples off copper, 84 in clearance/pad shape, of 125; near R24-1 (DC+) 0.78 mm
@@ -1329,6 +1329,70 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    MISSING   Proteus draw Conductor 0.254 mm at (77.579, 69.579)  84 samples off copper, 0 in clearance/pad shape, of 89; near Q8-3 (ISOPGND) 2.59 mm
    MISSING   Proteus draw Conductor 0.254 mm at (80.000, 69.971)  325 samples off copper, 0 in clearance/pad shape, of 325; near Q8-3 (ISOPGND) 1.90 mm
    MISSING   Proteus draw Conductor 0.254 mm at (82.514, 69.486)  84 samples off copper, 0 in clearance/pad shape, of 110; near Q8-3 (ISOPGND) 3.14 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-47.573, 9.206)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-47.732, 10.004)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-48.043, 10.755)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-48.494, 11.431)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-49.069, 12.006)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-49.745, 12.457)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-50.496, 12.768)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-51.294, 12.927)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-52.106, 12.927)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-52.904, 12.768)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-53.655, 12.457)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-54.331, 12.006)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-54.906, 11.431)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-55.357, 10.755)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-55.668, 10.004)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-55.827, 9.206)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-55.827, 8.394)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-55.668, 7.596)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-55.357, 6.845)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-54.906, 6.169)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-54.331, 5.594)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-53.655, 5.143)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-52.904, 4.832)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-52.106, 4.673)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-51.294, 4.673)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-50.496, 4.832)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-49.745, 5.143)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-49.069, 5.594)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-48.494, 6.169)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-48.043, 6.845)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-47.732, 7.596)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-47.573, 8.394)  66 samples off copper, 0 in clearance/pad shape, of 66; near C61-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-12.073, 9.306)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-12.232, 10.104)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-12.543, 10.855)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-12.994, 11.531)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-13.569, 12.106)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-14.245, 12.557)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-14.996, 12.868)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-15.794, 13.027)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-16.606, 13.027)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-17.404, 12.868)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-18.155, 12.557)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-18.831, 12.106)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-19.406, 11.531)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-19.857, 10.855)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-20.168, 10.104)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-20.327, 9.306)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-20.327, 8.494)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-20.168, 7.696)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-19.857, 6.945)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-19.406, 6.269)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-18.831, 5.694)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-18.155, 5.243)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-17.404, 4.932)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-16.606, 4.773)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-15.794, 4.773)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-14.996, 4.932)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-14.245, 5.243)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-13.569, 5.694)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-12.994, 6.269)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-12.543, 6.945)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-12.232, 7.696)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
+   MISSING   Proteus draw Conductor 0.254 mm at (-12.073, 8.494)  66 samples off copper, 0 in clearance/pad shape, of 66; near C72-1 (ISODC+) 4.15 mm
    MISSING   Proteus draw Conductor 0.254 mm at (103.250, -65.500)  1252 samples off copper, 0 in clearance/pad shape, of 1561; near C35-2 (DAB_CAP_PRI) 1.69 mm
    MISSING   Proteus draw Conductor 0.254 mm at (93.250, -65.250)  57 samples off copper, 0 in clearance/pad shape, of 57; near C1-2 (DAB_CAP_PRI) 4.08 mm
    MISSING   Proteus draw Conductor 0.254 mm at (93.000, -63.000)  211 samples off copper, 28 in clearance/pad shape, of 321; near C1-2 (DAB_CAP_PRI) 4.20 mm
@@ -4148,7 +4212,7 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    pad shape    14 clusters, only KiCad   0.00 mm^2, only Proteus   0.19 mm^2  Capacitor_SMD:C_0603_1608Metric  (4 parts: C74 C75 C76 C77)
    v4 deviation only Proteus 362.823 mm^2 at (   5.134,  -60.612) 21.60x43.30 mm  near J1-16 (PGND) 14.87 mm, via (GND) 11.09 mm
    v4 deviation only Proteus 290.264 mm^2 at (  14.479,   47.422) 16.12x28.65 mm  near J8-48 (20V_ISO_SEC) 7.48 mm, via (ISOGND) 11.25 mm
-   v4 deviation only Proteus 264.742 mm^2 at (  47.049,   39.803) 34.58x54.08 mm  near J11-29 (DAB_PWM_LO_SEC) 1.06 mm, via (20V_ISO_SEC) 3.18 mm
+   v4 deviation only Proteus 264.743 mm^2 at (  47.049,   39.803) 34.58x54.08 mm  near J11-29 (DAB_PWM_LO_SEC) 1.06 mm, via (20V_ISO_SEC) 3.18 mm
    v4 deviation only Proteus 204.894 mm^2 at (  60.144,   57.441) 37.77x7.60 mm  near J6-39 (N/C) 5.58 mm, via (#00242) 16.33 mm
    v4 deviation only KiCad   191.550 mm^2 at ( -55.609,   65.959) 32.83x9.20 mm  near J7-1 (INDUCTOR_INPUT) 16.19 mm, via (GPIO_BYPASS_RLY_ISO) 53.63 mm
    v4 deviation only KiCad   185.430 mm^2 at ( 100.075,  -70.129) 40.33x24.20 mm  near C1-1 (DC+) 3.15 mm, via (20V) 17.01 mm
@@ -4165,6 +4229,8 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    v4 deviation only Proteus 58.492 mm^2 at (  91.859,  -43.352) 5.70x17.07 mm  near C28-1 (20V) 1.84 mm, via (GND) 5.73 mm
    v4 deviation only KiCad   54.260 mm^2 at (  94.661,   49.918) 25.60x5.18 mm  near J4-36 (DAB_GATE_HI_SEC) 0.45 mm, via (ISO_DAB_SDM_RAW_VOLTAGE) 9.65 mm
    v4 deviation only KiCad   46.806 mm^2 at (  90.937,   60.035) 18.62x12.05 mm  near C47-1 (ISODC+) 1.62 mm, via (PWM_TRANS4) 18.47 mm
+   v4 deviation only Proteus 45.534 mm^2 at ( -51.700,    8.800) 10.15x10.15 mm  near C61-1 (ISODC+) 0.00 mm, via (GPIO_BYPASS_RLY_ISO) 13.11 mm
+   v4 deviation only Proteus 45.526 mm^2 at ( -16.200,    8.900) 10.15x10.15 mm  near C72-1 (ISODC+) 0.00 mm, via (#00244) 20.14 mm
    v4 deviation only Proteus 44.689 mm^2 at ( -33.007,  -53.675) 9.90x9.50 mm  near FILTER_OUT-1 (LEMOUT) 5.18 mm, via (AC_IN_1) 21.40 mm
    v4 deviation only Proteus 42.449 mm^2 at ( -19.499,  -65.554) 10.35x6.70 mm  near FILTER_IN-1 (FILTER_INPUT) 9.70 mm, via (GND) 27.59 mm
    v4 deviation only Proteus 41.918 mm^2 at (-117.509,  -72.655) 8.05x11.12 mm  near R20-6 (20V) 2.42 mm, via (20V) 3.07 mm
@@ -4176,6 +4242,7 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    v4 deviation only Proteus 38.483 mm^2 at ( -50.468,  -61.797) 15.15x20.53 mm  near PE1-1 (PE1) 1.58 mm, via (LEMOUT) 34.75 mm
    v4 deviation only KiCad   38.294 mm^2 at (  71.343,   66.387) 11.38x5.00 mm  near Q8-1 (Q8_G) 3.08 mm, via (ISOGND) 26.62 mm
    v4 deviation only KiCad   36.952 mm^2 at (  84.946,   65.433) 11.53x7.93 mm  near Q11-1 (DAB_GATE_HI_SEC) 3.24 mm, via (PWM_TRANS4) 23.97 mm
+   v4 deviation only Proteus 35.164 mm^2 at (  14.123,   28.426) 5.65x7.65 mm  near C8-1 (ISODC+) 20.50 mm, via (#00276) 12.66 mm
    v4 deviation only KiCad   35.029 mm^2 at (  24.197,   49.504) 7.62x13.38 mm  near J8-44 (PWM_Q5) 1.54 mm, via (ISOGND) 5.86 mm
    v4 deviation only Proteus 34.836 mm^2 at (  84.665,  -38.919) 6.03x11.70 mm  near PWM1-8 (AUX_SWITCH_NODE) 1.67 mm, via (GND) 12.42 mm
    v4 deviation only Proteus 33.694 mm^2 at ( 102.575,   59.298) 6.45x13.03 mm  near C50-1 (DAB_CAP_SEC) 2.98 mm, via (ISO_DAB_SDM_RAW_VOLTAGE) 17.41 mm
@@ -5117,13 +5184,11 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    v4 deviation only KiCad    0.088 mm^2 at (  47.700,   26.100) 0.25x0.35 mm  near J11-7 (ADCLK_ISO) 1.56 mm, via (ISOGND) 4.00 mm
    v4 deviation only Proteus  0.088 mm^2 at (  63.620,   23.854) 0.60x0.75 mm  near U13-8 (ISOGND) 0.89 mm, via (ISOGND) 1.55 mm
    v4 deviation only KiCad    0.086 mm^2 at (  54.590,   29.909) 0.28x0.38 mm  near U15-6 (ADCLK_ISO) 6.95 mm, via (3V3_ISO) 7.86 mm
-   v4 deviation only Proteus  0.086 mm^2 at (  14.072,   27.372) 0.65x0.65 mm  near C8-1 (ISODC+) 19.50 mm, via (#00276) 13.12 mm
    v4 deviation only KiCad    0.084 mm^2 at (  58.168,    5.498) 0.25x0.50 mm  near C17-1 (GND) 2.03 mm, via (VCC) 4.08 mm
    v4 deviation only KiCad    0.084 mm^2 at (  68.885,   30.935) 0.40x0.40 mm  near C56-2 (3V3_ISO) 7.51 mm, via (#00275) 6.82 mm
    v4 deviation only KiCad    0.081 mm^2 at (  58.977,   -5.914) 0.35x0.48 mm  near U11-10 (ADASEL1) 0.83 mm, via (GND) 3.92 mm
    v4 deviation only KiCad    0.081 mm^2 at (  59.627,   -5.914) 0.35x0.48 mm  near U11-11 (ADASEL0) 0.83 mm, via (GND) 3.93 mm
    v4 deviation only KiCad    0.081 mm^2 at (  59.612,   -0.802) 0.12x0.68 mm  near U11-7 (GND) 0.36 mm, via (GND) 1.25 mm
-   v4 deviation only Proteus  0.079 mm^2 at (  14.173,   29.476) 0.65x0.62 mm  near C8-1 (ISODC+) 21.50 mm, via (GPIO_BYPASS_RLY_ISO) 12.24 mm
    v4 deviation only KiCad    0.079 mm^2 at (  49.917,    3.327) 0.20x0.80 mm  near C16-1 (GND) 0.81 mm, via (GND) 0.26 mm
    v4 deviation only KiCad    0.079 mm^2 at (  54.588,   31.175) 0.23x0.35 mm  near U15-6 (ADCLK_ISO) 8.21 mm, via (3V3_ISO) 8.76 mm
    v4 deviation only KiCad    0.079 mm^2 at (  54.588,   30.550) 0.23x0.35 mm  near U15-6 (ADCLK_ISO) 7.59 mm, via (3V3_ISO) 8.31 mm
@@ -5336,14 +5401,6 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    zone fill  only Proteus  0.151 mm^2 at (  49.687,    3.827) 0.15x1.20 mm  near C16-1 (GND) 0.28 mm, via (GND) 0.36 mm
    pour refill only Proteus 23.727 mm^2 at (   6.998,  -32.693) 35.25x11.88 mm  near C11-2 (PGND) 9.52 mm, via (MDATA) 14.69 mm
    pour refill only Proteus  5.450 mm^2 at (-102.101,  -42.786) 4.45x4.62 mm  near R10-1 (AC_IN_1) 0.01 mm, via (GPIO_BYPASS_RLY) 21.04 mm
-   pour refill only KiCad    3.124 mm^2 at ( -16.200,   12.338) 5.15x0.98 mm  near C72-1 (ISODC+) 3.44 mm, via (#00244) 17.04 mm
-   pour refill only KiCad    3.124 mm^2 at ( -51.700,   12.238) 5.15x0.98 mm  near C61-1 (ISODC+) 3.44 mm, via (GPIO_BYPASS_RLY_ISO) 12.44 mm
-   pour refill only KiCad    3.123 mm^2 at ( -16.200,    5.462) 5.12x0.98 mm  near C72-1 (ISODC+) 3.44 mm, via (#00036) 21.79 mm
-   pour refill only KiCad    3.123 mm^2 at ( -51.700,    5.362) 5.12x0.98 mm  near C61-1 (ISODC+) 3.44 mm, via (GPIO_BYPASS_RLY_ISO) 14.58 mm
-   pour refill only KiCad    3.089 mm^2 at ( -48.267,    8.800) 0.98x5.15 mm  near C61-1 (ISODC+) 3.43 mm, via (GPIO_BYPASS_RLY_ISO) 16.40 mm
-   pour refill only KiCad    3.089 mm^2 at ( -19.633,    8.900) 0.98x5.15 mm  near C72-1 (ISODC+) 3.43 mm, via (#00244) 21.73 mm
-   pour refill only KiCad    3.089 mm^2 at ( -12.767,    8.900) 0.98x5.15 mm  near C72-1 (ISODC+) 3.43 mm, via (#00244) 19.03 mm
-   pour refill only KiCad    3.089 mm^2 at ( -55.133,    8.800) 0.98x5.15 mm  near C61-1 (ISODC+) 3.43 mm, via (GPIO_BYPASS_RLY_ISO) 9.92 mm
    pour refill only Proteus  1.699 mm^2 at (  -9.200,  -37.531) 6.90x0.28 mm  near C79-1 (DC+) 4.83 mm, via (#00017) 15.36 mm
    pad shape  only KiCad   67.580 mm^2 at ( -49.504,   48.496) 9.10x9.10 mm  near J10-1 (INU_FILTER_INPUT) 10.83 mm, via (GPIO_BYPASS_RLY_ISO) 38.38 mm
    pad shape  only KiCad   12.701 mm^2 at (  50.988,   17.587) 4.03x4.03 mm  near U15-9 (GND) 4.01 mm, via (GND) 5.48 mm
@@ -11789,14 +11846,14 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    pad shape  only KiCad    0.015 mm^2 at (  55.013,  -58.353) 0.38x0.05 mm  near J2-20 (G3_SOURCE_HI) 5.20 mm, via (5V) 10.88 mm
    pad shape  only KiCad    0.015 mm^2 at (  56.288,  -58.353) 0.38x0.05 mm  near J2-22 (G3_GATE_HI) 5.20 mm, via (5V) 9.61 mm
 
-== B.Cu: Proteus copper 15580.9 mm^2, KiCad copper 13966.2 mm^2
-   raw XOR 6674.52 mm^2; after 0.05 mm tolerance: only Proteus 4031.42 mm^2, only KiCad 2426.01 mm^2, 1600 clusters (119 below 0.01 mm^2)
+== B.Cu: Proteus copper 15580.9 mm^2, KiCad copper 13865.8 mm^2
+   raw XOR 6747.65 mm^2; after 0.05 mm tolerance: only Proteus 4115.11 mm^2, only KiCad 2413.55 mm^2, 1597 clusters (119 below 0.01 mm^2)
    pad shape   575 clusters, 512.28 mm^2
    clearance    32 clusters, 0.83 mm^2
    zone fill     1 clusters, 0.94 mm^2
-   pour refill    4 clusters, 45.01 mm^2
-   v4 deviation  869 clusters, 5898.07 mm^2
-   coverage: Proteus 3472 draws / 734 flashes, 0 not on KiCad copper (1514 explained by clearance / pad shape); KiCad 2079 draws / 1239 flashes, 0 not on Proteus copper (1852 explained by pad shape)
+   pour refill    1 clusters, 35.68 mm^2
+   v4 deviation  869 clusters, 5978.62 mm^2
+   coverage: Proteus 3472 draws / 734 flashes, 0 not on KiCad copper (1576 explained by clearance / pad shape); KiCad 2079 draws / 1239 flashes, 0 not on Proteus copper (1852 explained by pad shape)
    MISSING   Proteus draw Conductor 0.1524 mm at (33.055, -64.800)  26 samples off copper, 76 in clearance/pad shape, of 102; near J1-35 (G4_GATE_LO) 0.63 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (29.245, -64.800)  26 samples off copper, 76 in clearance/pad shape, of 102; near J1-29 (PGND) 0.63 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (30.515, -64.800)  26 samples off copper, 76 in clearance/pad shape, of 102; near J1-33 (PGND) 0.63 mm
@@ -12320,7 +12377,37 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (-26.000, -36.500)  544 samples off copper, 0 in clearance/pad shape, of 1041; near R14-2 (AC_IN_1) 5.23 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (-25.369, -29.369)  43 samples off copper, 0 in clearance/pad shape, of 143; near R15-1 (#00039) 2.98 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (17.040, -26.000)  216 samples off copper, 0 in clearance/pad shape, of 5732; near C11-2 (PGND) 7.22 mm
-   MISSING   Proteus draw Conductor 0.1524 mm at (61.838, -29.255)  18 samples off copper, 0 in clearance/pad shape, of 521; near R41-2 (DC+) 2.77 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (57.505, -32.834)  32 samples off copper, 0 in clearance/pad shape, of 55; near R41-2 (DC+) 2.89 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (57.848, -33.759)  149 samples off copper, 0 in clearance/pad shape, of 149; near R41-2 (DC+) 3.43 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (58.060, -34.896)  48 samples off copper, 0 in clearance/pad shape, of 48; near C12-1 (DC+) 4.38 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (58.167, -35.453)  58 samples off copper, 0 in clearance/pad shape, of 58; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (58.023, -36.198)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (58.023, -37.002)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (58.180, -37.789)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (58.487, -38.531)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (58.933, -39.199)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (59.501, -39.767)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (60.169, -40.213)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (60.911, -40.520)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (61.698, -40.677)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (62.502, -40.677)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (63.289, -40.520)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (64.031, -40.213)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (64.699, -39.767)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (65.267, -39.199)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (65.713, -38.531)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (66.020, -37.789)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (66.177, -37.002)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (66.177, -36.198)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (66.020, -35.411)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (65.713, -34.669)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (65.267, -34.001)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (64.699, -33.433)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (64.031, -32.987)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (63.289, -32.680)  65 samples off copper, 0 in clearance/pad shape, of 65; near C12-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (62.502, -32.523)  65 samples off copper, 0 in clearance/pad shape, of 65; near R41-2 (DC+) 3.49 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (61.969, -32.497)  22 samples off copper, 0 in clearance/pad shape, of 22; near R41-2 (DC+) 3.03 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (61.838, -29.255)  99 samples off copper, 0 in clearance/pad shape, of 521; near R41-2 (DC+) 2.77 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (63.419, -26.000)  27 samples off copper, 0 in clearance/pad shape, of 253; near R27-2 (#00232) 3.96 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (-13.277, -33.102)  65 samples off copper, 0 in clearance/pad shape, of 65; near C79-1 (DC+) 4.10 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (-13.120, -33.889)  65 samples off copper, 0 in clearance/pad shape, of 65; near C79-1 (DC+) 4.10 mm
@@ -12354,6 +12441,38 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (-12.813, -30.769)  65 samples off copper, 0 in clearance/pad shape, of 65; near C79-1 (DC+) 4.10 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (-13.120, -31.511)  65 samples off copper, 0 in clearance/pad shape, of 65; near C79-1 (DC+) 4.10 mm
    MISSING   Proteus draw Conductor 0.1524 mm at (-13.277, -32.298)  65 samples off copper, 0 in clearance/pad shape, of 65; near C79-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (22.423, -33.602)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (22.580, -34.389)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (22.887, -35.131)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (23.333, -35.799)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (23.901, -36.367)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (24.569, -36.813)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (25.311, -37.120)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (26.098, -37.277)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (26.902, -37.277)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (27.689, -37.120)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (28.431, -36.813)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (29.099, -36.367)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (29.667, -35.799)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (30.113, -35.131)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (30.420, -34.389)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (30.577, -33.602)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (30.577, -32.798)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (30.420, -32.011)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (30.113, -31.269)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (29.667, -30.601)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (29.099, -30.033)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (28.431, -29.587)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (27.689, -29.280)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (26.902, -29.123)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (26.098, -29.123)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (25.311, -29.280)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (24.569, -29.587)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (23.901, -30.033)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (23.333, -30.601)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (22.887, -31.269)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (22.580, -32.011)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
+   MISSING   Proteus draw Conductor 0.1524 mm at (22.423, -32.798)  65 samples off copper, 0 in clearance/pad shape, of 65; near C11-1 (DC+) 4.10 mm
    explained Proteus draw Conductor 0.1524 mm at (102.372, -79.973)  0 samples off copper, 10 in clearance/pad shape, of 29; near Q10-3 (PGND) 0.88 mm
    explained Proteus draw Conductor 0.1524 mm at (102.504, -80.291)  0 samples off copper, 29 in clearance/pad shape, of 29; near Q10-3 (PGND) 0.88 mm
    explained Proteus draw Conductor 0.1524 mm at (102.748, -80.535)  0 samples off copper, 29 in clearance/pad shape, of 29; near Q10-3 (PGND) 0.88 mm
@@ -15222,6 +15341,7 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    v4 deviation only Proteus 129.863 mm^2 at (  84.708,   54.087) 21.20x18.82 mm  near J4-47 (PWM_TRANS4) 3.96 mm, via (PWM_TRANS4) 12.93 mm
    v4 deviation only KiCad   124.496 mm^2 at ( 109.463,  -72.392) 25.10x13.85 mm  near DAB_PRI_1-1 (DAB_SOURCE_HI_PRI) 2.75 mm, via (PWM_TRANS3) 18.06 mm
    v4 deviation only KiCad   95.544 mm^2 at ( -27.130,  -52.266) 7.43x21.70 mm  near FILTER_OUT-1 (LEMOUT) 6.97 mm, via (AC_IN_1) 19.54 mm
+   v4 deviation only Proteus 91.653 mm^2 at (  30.741,  -35.623) 17.35x13.45 mm  near C11-1 (DC+) 4.88 mm, via (MDATA) 19.44 mm
    v4 deviation only Proteus 91.119 mm^2 at (  23.102,   58.494) 17.82x6.95 mm  near J8-43 (PWM_Q7) 6.32 mm, via (ISOGND) 14.91 mm
    v4 deviation only KiCad   67.899 mm^2 at (  81.039,   63.677) 18.28x16.48 mm  near Q8-3 (ISOPGND) 4.62 mm, via (ISOGND) 22.87 mm
    v4 deviation only KiCad   66.457 mm^2 at (  17.410,   66.361) 21.73x7.93 mm  near Q7-1 (Q7_G) 1.78 mm, via (ISOGND) 23.92 mm
@@ -15229,9 +15349,9 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    v4 deviation only KiCad   55.444 mm^2 at (  38.444,   65.606) 12.50x7.93 mm  near Q5-2 (ISODC+) 3.07 mm, via (ISOGND) 25.64 mm
    v4 deviation only Proteus 49.267 mm^2 at ( 103.975,  -12.146) 3.38x32.10 mm  near C15-1 (20V_ISO_SEC) 3.59 mm, via (20V_ISO_SEC) 1.43 mm
    v4 deviation only Proteus 47.903 mm^2 at ( 109.767,   63.181) 5.10x13.20 mm  near Q12-2 (DAB_SOURCE_HI_SEC) 4.95 mm, via (ISO_DAB_SDM_RAW_VOLTAGE) 23.18 mm
-   v4 deviation only Proteus 46.129 mm^2 at (  34.918,  -38.008) 8.15x7.35 mm  near C11-1 (DC+) 9.69 mm, via (GPIO_BYPASS_RLY) 19.17 mm
-   v4 deviation only Proteus 44.703 mm^2 at (  -9.200,  -32.701) 10.10x10.10 mm  near C79-1 (DC+) 0.00 mm, via (#00017) 10.86 mm
+   v4 deviation only Proteus 44.701 mm^2 at (  -9.200,  -32.700) 10.10x10.10 mm  near C79-1 (DC+) 0.00 mm, via (#00017) 10.86 mm
    v4 deviation only KiCad   41.606 mm^2 at ( -64.020,   41.528) 6.48x13.88 mm  near CM3-2 (INU_FILTER_INPUT) 6.42 mm, via (GPIO_BYPASS_RLY_ISO) 28.52 mm
+   v4 deviation only Proteus 38.168 mm^2 at (  62.607,  -37.336) 10.15x10.18 mm  near C12-1 (DC+) 0.89 mm, via (PWM_G1) 15.52 mm
    v4 deviation only KiCad   35.749 mm^2 at ( 103.668,  -58.389) 10.03x4.38 mm  near J3-33 (PGND) 0.80 mm, via (PWM_TRANS3) 6.51 mm
    v4 deviation only KiCad   35.334 mm^2 at (  83.084,  -78.076) 13.45x3.65 mm  near Q9-3 (DAB_SOURCE_HI_PRI) 3.65 mm, via (20V) 17.58 mm
    v4 deviation only KiCad   35.076 mm^2 at (   7.636,   52.509) 4.83x9.73 mm  near R91-2 (INU_SHUNT1) 3.94 mm, via (#00270) 9.26 mm
@@ -15282,7 +15402,7 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    v4 deviation only Proteus  7.402 mm^2 at (  43.030,  -65.439) 38.33x3.18 mm  near J1-47 (PWM_TRANS1) 3.06 mm, via (PWM_TRANS1) 6.09 mm
    v4 deviation only KiCad    7.333 mm^2 at (  65.082,   22.969) 9.68x4.35 mm  near J11-1 (ISOADA3) 18.91 mm, via (ISOGND) 3.25 mm
    v4 deviation only KiCad    7.144 mm^2 at (  80.471,  -27.063) 4.15x6.38 mm  near TR2-10 (N/C) 3.80 mm, via (DAB_PWM_PRI_LO) 12.79 mm
-   v4 deviation only Proteus  7.121 mm^2 at (  68.677,  -41.438) 2.75x6.43 mm  near PWM1-2 (#00343) 7.21 mm, via (GND) 12.89 mm
+   v4 deviation only Proteus  7.121 mm^2 at (  68.678,  -41.438) 2.75x6.43 mm  near PWM1-2 (#00343) 7.21 mm, via (GND) 12.89 mm
    v4 deviation only Proteus  7.057 mm^2 at (-107.159,  -61.072) 10.05x1.20 mm  near R89-2 (GPIO_BYPASS_RLY) 2.35 mm, via (GPIO_BYPASS_RLY) 4.79 mm
    v4 deviation only Proteus  6.781 mm^2 at (  14.390,   45.721) 5.35x10.45 mm  near C54-2 (INU_SHUNT2) 0.54 mm, via (GPIO_BYPASS_RLY_ISO) 10.41 mm
    v4 deviation only Proteus  6.725 mm^2 at ( -34.075,  -80.291) 5.15x1.95 mm  near C20-2 (FILTER_INPUT) 17.76 mm, via (AC_IN_1) 47.86 mm
@@ -15318,7 +15438,7 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    v4 deviation only KiCad    4.264 mm^2 at (  61.831,   -1.163) 4.78x6.60 mm  near R6-1 (#00010) 15.79 mm, via (GND) 1.51 mm
    v4 deviation only KiCad    4.179 mm^2 at (  96.733,   38.650) 12.08x10.65 mm  near J4-32 (DAB_SOURCE_HI_SEC) 10.85 mm, via (ISOGND) 0.50 mm
    v4 deviation only KiCad    4.141 mm^2 at (  97.569,   39.514) 13.18x10.20 mm  near J4-32 (DAB_SOURCE_HI_SEC) 10.00 mm, via (ISOGND) 1.53 mm
-   v4 deviation only Proteus  4.136 mm^2 at ( -25.619,  -31.906) 1.10x4.85 mm  near R14-2 (AC_IN_1) 2.78 mm, via (AC_IN_1) 2.93 mm
+   v4 deviation only Proteus  4.134 mm^2 at ( -25.619,  -31.906) 1.10x4.85 mm  near R14-2 (AC_IN_1) 2.78 mm, via (AC_IN_1) 2.93 mm
    v4 deviation only KiCad    4.124 mm^2 at (  76.473,   -9.079) 1.33x5.20 mm  near TR2-10 (N/C) 14.63 mm, via (VCC) 12.47 mm
    v4 deviation only KiCad    4.121 mm^2 at (  76.582,  -30.559) 3.60x5.50 mm  near TR2-1 (DC+) 4.41 mm, via (DAB_PWM_PRI_HI) 11.79 mm
    v4 deviation only KiCad    4.119 mm^2 at (  84.612,   24.090) 10.25x8.12 mm  near J4-48 (20V_ISO_SEC) 25.51 mm, via (ISOGND) 4.52 mm
@@ -15362,7 +15482,6 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    v4 deviation only KiCad    3.154 mm^2 at (  59.699,   28.571) 13.18x2.70 mm  near J11-11 (ADASEL0_ISO) 13.53 mm, via (3V3_ISO) 3.58 mm
    v4 deviation only Proteus  3.151 mm^2 at ( 113.577,   20.829) 4.53x15.68 mm  near J4-16 (DAB_GROUND) 29.37 mm, via (3V3_ISO) 1.78 mm
    v4 deviation only KiCad    3.136 mm^2 at ( 117.045,   -1.624) 1.23x3.18 mm  near J12-43 (ISOGND) 14.37 mm, via (ISOGND) 4.58 mm
-   v4 deviation only KiCad    3.135 mm^2 at (  26.500,  -36.638) 5.20x0.98 mm  near C11-1 (DC+) 3.44 mm, via (VCC) 21.30 mm
    v4 deviation only Proteus  3.123 mm^2 at (  57.781,  -64.039) 3.38x2.12 mm  near J2-24 (G3_GATE_HI) 0.59 mm, via (5V) 8.83 mm
    v4 deviation only KiCad    3.121 mm^2 at (  65.297,   32.125) 13.95x0.50 mm  near J6-34 (ISOPGND) 18.61 mm, via (3V3_ISO) 6.46 mm
    v4 deviation only KiCad    3.088 mm^2 at (  80.505,   25.838) 11.98x4.50 mm  near J4-48 (20V_ISO_SEC) 24.51 mm, via (ISOGND) 4.98 mm
@@ -16110,9 +16229,6 @@ board outline -128.2 .. 118.6 x -83.0 .. 71.7 mm
    clearance  only Proteus  0.010 mm^2 at (  63.900,   39.475) 0.05x0.20 mm  near J6-36 (Q6_G) 11.25 mm, via (#00275) 1.82 mm
    zone fill  only Proteus  0.943 mm^2 at (  77.719,  -42.980) 0.78x2.83 mm  near C66-2 (GND) 0.28 mm, via (GND) 7.39 mm
    pour refill only Proteus 35.680 mm^2 at (  11.295,   18.730) 8.55x5.90 mm  near C8-1 (ISODC+) 13.09 mm, via (#00276) 17.55 mm
-   pour refill only KiCad    3.134 mm^2 at (  26.500,  -29.762) 5.20x0.98 mm  near C11-1 (DC+) 3.44 mm, via (MDATA) 18.51 mm
-   pour refill only KiCad    3.098 mm^2 at (  29.933,  -33.200) 1.00x5.25 mm  near C11-1 (DC+) 3.43 mm, via (MDATA) 18.07 mm
-   pour refill only KiCad    3.097 mm^2 at (  23.067,  -33.201) 1.00x5.23 mm  near C11-1 (DC+) 3.43 mm, via (ADCLK) 20.85 mm
    pad shape  only KiCad   33.661 mm^2 at ( 113.265,   55.562) 6.03x6.03 mm  near J4-15 (DAB_GROUND) 7.73 mm, via (ISO_DAB_SDM_RAW_VOLTAGE) 18.77 mm
    pad shape  only KiCad   27.594 mm^2 at ( -49.367,   46.120) 9.10x3.90 mm  near J10-1 (INU_FILTER_INPUT) 9.30 mm, via (GPIO_BYPASS_RLY_ISO) 36.25 mm
    pad shape  only KiCad   22.021 mm^2 at ( 104.583,   54.553) 6.03x4.03 mm  near J4-19 (DAB_GROUND) 3.78 mm, via (ISO_DAB_SDM_RAW_VOLTAGE) 13.24 mm

@@ -1172,3 +1172,8 @@ area,B.Cu,-126.25,-81.25,-123.25,-78.25,,"v6 step 15: fiducial FID5 (1 mm copper
 area,B.Cu,113.75,-81.25,116.75,-78.25,,"v6 step 15: fiducial FID6 (1 mm copper dot, board-only)"
 area,B.Cu,-82.6,45.8,-69.3,49.1,,"v6 step 16: INU_CHOKE link R91 pad 4 - J9, 3.0 mm B.Cu track (20 A copper-loss check)"
 area,F.Cu,82.9,46.9,108.75,69.3,,"v6 step 16: ISOPGND pour from the bus end at J40 to R64 pad 3 (20 A copper-loss check)"
+area,F.Cu,11.1,24.4,17.1,32.4,,"v6 step 17: ISODC+ pour gives way to the U2 tap vias (2.5 mm; bus-voltage gap check)"
+area,B.Cu,21.2,-38.5,31.8,-27.9,,"v6 step 17: PGND pour gives way to C11-1 [DC+] (2.5 mm)"
+area,B.Cu,56.8,-41.9,67.4,-31.3,,"v6 step 17: PGND pour gives way to C12-1 [DC+] (2.5 mm)"
+area,F.Cu,-57.0,3.5,-46.4,14.1,,"v6 step 17: ISOPGND pour gives way to C61-1 [ISODC+] (2.5 mm)"
+area,F.Cu,-21.5,3.6,-10.9,14.2,,"v6 step 17: ISOPGND pour gives way to C72-1 [ISODC+] (2.5 mm)"

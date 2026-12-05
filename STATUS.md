@@ -38,6 +38,20 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
   ISO lane; U18 temperature at 450 V; double-pulse test of the card (decides R_off); control card out when an ISO
   card east of J11 is pulled.
 
+## v6 step 17 – bus pours pulled back from two tap vias and four bulk capacitor pads (2026-12-05)
+
+- Checks of 2026-12-05 are in `REVIEW_CHECKLIST.md` (sections 3-5): card insulation gaps measured, IXDN609SIA pinout,
+  SHF hole size, J11 / J12 pin nets against the control card (44 of 44), the old high-voltage pairs listed.
+- `tools/v6/v6_17_bus_gaps.py` (seed 7700): the ISODC+ F.Cu pour gives way to the two U2 divider-tap vias (was
+  0.15 mm at the ISO bus voltage); the PGND B.Cu pour to C11-1 and C12-1, the ISOPGND F.Cu pour to C61-1 and C72-1
+  (was 0.55 mm). All now 2.5 mm or more. Five area rows in `lib/v6_copper.csv`.
+- After it: `tools/check_all.sh` ALL CHECKS PASSED (0 opens, 0 shorts, DRC 0 unconnected); high-voltage pairs
+  123 -> 117; the nine PGND / ISODC+ / ISOPGND copper-loss cases unchanged. Fab files regenerated and copied to
+  `C:\dev\ac_psu_revb\baseboard` (16 Gerber / drill files, CPL 292 parts, 59 vias in pads: unchanged counts).
+- **U8 (K7805-2000R3) stands 0.8 mm under the control card's edge** and cannot be moved where it is (8.5 mm
+  between the card's edge and T1 for a 9.0 mm body; barrier strip to the east). **User 2026-12-05: the pins are
+  bent at assembly** (note in `fab/hand_fit.csv`); no board change.
+
 ## v6 step 16 – two narrow power joints widened after the 20 A copper-loss check (2026-12-01, branch `step-16`)
 
 - `REVIEW_CHECKLIST.md` (new): review checklist for the baseboard and the half-bridge card before ordering. Section 1

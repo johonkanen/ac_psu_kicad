@@ -155,12 +155,31 @@ Options (user 2026-12-01):
 
 ## 3. Insulation and safety
 
-- [ ] The 126 old 2.5 mm pairs from the v4 copper (STATUS): list them, decide which matter at 450 V.
+- [x] The old 2.5 mm pairs from the v4 copper, listed 2026-12-05 (`tools/v6/route/block_A_hv.py --all -v`: 123
+      pairs in 42 net pairs). Most are 1.5-2.4 mm, or between nets of one divider chain. Two kinds carried the bus
+      voltage over a small gap; **both fixed in v6 step 17** (`tools/v6/v6_17_bus_gaps.py`, 2026-12-05: the pours
+      give way to 2.5 mm; 117 pairs left, check_all passes, the PGND / ISODC+ / ISOPGND cases of section 1 are
+      unchanged to 0.01 mOhm):
+  - **0.15 mm, ISODC+ pour (F.Cu "pour 11") to two vias of the U2 divider taps** (`Net-(U2-+)` at IPC
+    (14.18, 29.48), `Net-(U2--)` at (14.07, 27.37)): the taps sit a few volts from ISOGND, the pour at the ISO bus
+    voltage. The pour's own clearance is 0.15 mm; the B.Cu pour at the same vias keeps 1.95 mm.
+  - **0.55 mm, bulk capacitor pad to the opposite bus pour:** C11-1 and C12-1 (DC+) to the PGND B.Cu pour,
+    C61-1 and C72-1 (ISODC+) to the ISOPGND F.Cu pour. C8-1 has 1.73 mm.
+  - Next smallest at bus voltage: 1.39-1.5 mm (DC+ F.Cu pour to four PWM vias and C12-2; R41 / R98 and AUX_VIN to
+    the PGND B.Cu pour).
 - [ ] Creepage at the card terminals and pigtail holes on the baseboard, lugs and screw heads included.
 - [ ] PE6 / PE7 screw heads against the Y capacitors (accepted "for now" in v5 step 13): recheck on real parts.
 - [ ] Aux transformer T1: reinforced barriers, fly-lead holes, margin tape, hipot plan.
-- [ ] Card: SW to DC+ / DC- spacing under the parts, the high-side driver's isolation barrier and its transformer,
-      the insulating pad and the low parts under it on side A.
+- [x] Card: copper gaps between the insulation groups measured from the board copper (pads, tracks, vias, fills),
+      2026-12-05, independent of the DRC rules. Outer layers: SW group to DC- / CTRL group 2.17 mm at the least
+      (an HS_TA track to T1 pin 5, covered by the "T1 pin row" rule), otherwise >= 2.6 mm; DC+ to DC- 2.50 mm; DC+
+      to SW 2.99 mm; MID to DC+ / DC- 1.55 / 1.60 mm (rule 1.5). Inner layers: 1.00 mm everywhere (rule 1.0).
+      Gaps inside one part: T1 pin 8 to pin 5 (HS to LS winding) 1.33 mm, C1-C6 (DC+ to DC-) 1.80 mm, R1 1.80 mm,
+      U1 across the barrier 3.01 mm, Q1 / Q2 more than 8 mm.
+- [ ] Card: different groups overlap on adjacent layers through the prepreg (F.Cu SW over In1 DC- 76 mm2, In2 DC+
+      under B.Cu SW 77 mm2, under B.Cu DC- 55 mm2): the bus voltage stands across the prepreg, so its thickness in
+      JLC's 2 oz stack has to be known (0.2 mm assumed).
+- [ ] Card: the insulating pad and the low parts under it on side A.
 - [ ] Control-card domain (CTRL): the barriers to both power sides after the final routing passes.
 
 ## 4. Schematic and function
@@ -173,23 +192,39 @@ Options (user 2026-12-01):
       print SHF-1XX-01-X-D-XX-XX-XX rev AB, sheet 1 (2026-12-02): pin 1 at one end with the odd row on the side of
       the polarising slot, even row opposite; body 12.70 x 5.59 mm; pins on 1.27 x 1.27 mm centred in the body;
       slot 2.54 mm wide in the odd-row wall. The footprint has all of that the right way round.
-- [ ] Header hole size: 0.74 mm for the 0.41 mm square pin (0.58 mm across corners) is taken from the right-angle
-      layout; Samtec's through-hole footprint drawing could not be downloaded (403). The cable must be FFSD
+- [x] Header hole size (2026-12-05): Samtec footprint SHF-1XX-01-X-D-XX-XX-FOOTPRINT rev A, sheet 4, gives
+      0.74 mm finished PTH for the straight through-hole version, the same as the right-angle one. No tolerance or
+      pad size is given. The figure is for -TH-LC; the plain -TH without the two clip holes is taken as the same
+      pattern. Note: the tail is 1.91 mm below the body (print rev AB), so about 0.3 mm stands out of a 1.6 mm
+      board on both boards. The cable must be FFSD
       without the strain-relief option (Samtec catalogue: SHF does not take -SR).
-- [ ] Control card (efinix_soc_board) pin nets against J11 / J12 after the last pin swaps in block E.
+- [x] Control card pin nets against J11 / J12 (2026-12-05): every pad of J11 (38) and J12 (6) paired by position
+      with the pad of the control card that lands on it (`ti135_card.kicad_pcb` J3 and J6, frame offset
+      -88.932 / -98.054 mm). All 44 names agree; J11 pin 38 is open on the baseboard (`res1` on the card).
 - [ ] Sigma-delta clock and data: series resistors, routing length, which isolator channel carries which signal.
 - [ ] B0512S (U29 / U30): minimum load, unregulated output against the ADuM7701 supply range.
 - [ ] Aux flyback: U18 drain copper (230 mm2 was wanted), clamp, line over-voltage stop at 478 V, EEL19 winding
       design run still open.
-- [ ] Gate drive on the card: R_off value (10R in the BOM; the 2026-11-26 loop study and the DAB 4 kW work point to
-      3R3-6R8), R_on, the high-side gate loop of about 21 mm.
+- [x] IXDN609SIATR pinout (2026-12-05, IXYS DS-IXD_609-R09 p. 3): one pin diagram for the PI / SI / SIA packages,
+      1 VCC, 2 IN, 3 NC, 4 / 5 GND, 6 / 7 OUT, 8 VCC; the board has 15V, PWM_TRANS, open, GND, GND, TR_P1, TR_P1,
+      15V. Supply 4.5-35 V.
+- [ ] Gate drive on the card: R_off stays 10R (user 2026-12-02; to be settled by the double-pulse test), R_on, the
+      high-side gate loop of about 21 mm.
 - [ ] Card variants: which parts are fitted on the AFE, inverter and DAB cards (MID capacitors, MID hole).
 
 ## 5. Mechanics and assembly
 
 - [ ] Card envelope on the baseboard: 33 x 58 mm cards, board edge 2 mm from the heatsink face, wire lengths from
       each card's SW terminal to its landing (J5S, FILTER_IN1, J7S, J10) and the DAB leads.
-- [ ] Control card 5.3 mm above the baseboard: tall parts under it; an ISO card east of J11 cannot be pulled with
+- [x] **U8 (K7805-2000R3) stands under the control card's edge; user 2026-12-05: the pins are bent at assembly
+      (note in `fab/hand_fit.csv`). A Traco TSR 2-2450N (7.6 mm thick) would fit with 0.4-0.5 mm margins.** (2026-12-05, Mornsun datasheet 2025.09.29-A/9):
+      body 11.5 x 9.0 x 17.5 mm, pin row 2.15 mm from the back face. With the pins at KiCad y 20.1 the back face is
+      at y 17.95; the card's edge is at y 18.77 and 5.3 mm up: 0.8 mm overlap (body tolerance +/- 0.5 mm). The
+      footprint is the RECOM R-78E outline. **Not fixed: there is no room to move it.** Between the card's edge and
+      the body of T1 (EEL19, F.Fab edge at IPC y -27.30) are 8.5 mm for a 9.0 mm body; east of T1 the reinforced
+      barrier strip starts at x 97.5. Open choices: another place for U8, a lower part, the laid-flat
+      K7805-2000R3L (9.0 mm high, 19 x 11.5 mm) on the bottom side, or the pins bent at assembly.
+- [ ] Control card 5.3 mm above the baseboard: other tall parts under it; an ISO card east of J11 cannot be pulled with
       the control card in place (STATUS open question).
 - [ ] Toroids on 5 mm spacers: 54 x 28 mm profile, lead holes, the disc capacitor height assumed 16 mm.
 - [ ] Mounting holes and standoffs, PE screws M3 with 6.0 mm heads.
