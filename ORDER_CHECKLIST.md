@@ -8,7 +8,7 @@ Order files: `C:\dev\ac_psu_revb\half_bridge\` (card) and `C:\dev\ac_psu_revb\ba
 `C:\dev\ac_psu_revb\hb_card\` is an older copy: delete it.
 
 State on 2026-12-05: both boards routed, `tools/check_all.sh` passes on both, fab files current (card `a8930cb`,
-baseboard: v6 step 18).
+baseboard: v6 step 20, 2026-12-08).
 
 ## 1. Half-bridge card (order 10-12 boards)
 
@@ -19,6 +19,7 @@ baseboard: v6 step 18).
       (about 75 mm2 each); 0.2 mm is assumed.
 - [ ] **Press-fit holes.** JLC holds 1.475 +/- 0.05 mm finished on the 12 terminal holes (press-fit option or an
       order remark). If not: the terminals are soldered.
+      The 12 holes are J1 (DC+), J2 (DC-) and J3 (SW); J4 is a soldered wire hole, not press-fit.
 - [ ] **DC+ path.** 5.0 mOhm, 2.0 W at 20 A DC on one 1 oz inner layer. The ripple current between the capacitor
       bank and Q1 uses the same passage and is not calculated. Accept, or order 2 oz inner copper.
 - [ ] **Terminal pins on the heatsink side.** They stand 1.9 mm out, 2.55 mm from the earthed heatsink. Cut them or
@@ -53,16 +54,27 @@ baseboard: v6 step 18).
 
 ### Must be settled before the PCB order
 
+- [x] **T1 bobbin: the old 4 + 6 EEL19 is used for now** (user 2026-12-08; the 5 + 5 bobbin with more creepage
+      takes weeks to arrive, its footprint `Transformer_EEL19_V_5+5_SideLeads` is in the library, not on the board).
+      Measured on the old bobbin (user 2026-12-08): 6 pins in the long row, 4-pin row pitch 3.54 mm, 12.38 mm over
+      the outside of the two pin rows, winding width 19.43 mm, window depth 2.6 to 2.9 mm. **v6 step 20:** the
+      isolated row moved 0.6 mm inwards (rows 11.9 mm apart) with 1.3 mm holes, so 0.6-0.8 mm pins drop in. Not
+      blocking the order: the **winding** (design assumed 21.2 mm width, widest layer 20.0 mm) needs fewer turns
+      per layer or another layer split before T1 is wound.
 - [ ] **U8 against the control card.** The regulator body (9.0 mm) does not fit between the control card's edge and
       T1 (8.5 mm). Decided: bend the pins. That works only if the real T1 sits back from the end of its base.
       **Measure the EEL19:** setback of windings and core from the base end facing U8 at 5, 10 and 17 mm height
       (an 18 deg lean needs about 1.5, 3.1 and 5.8 mm). If it has no setback: change U8 to the Traco TSR 2-2450N
       (layout change: U8, C93 and C94 move 0.65 mm).
-- [ ] **AC paths on one layer.** At 20 A: `LEMOUT` 4.9 W, `JEE` 1.8 W, `AC_IN2` 1.2 W. Accept, add solder on mask
-      openings, or go to 2 oz outer copper (the header rings are too small for JLC's 2 oz rules as drawn).
+- [x] **AC paths on one layer.** At 20 A: `LEMOUT` 4.9 W, `JEE` 1.8 W, `AC_IN2` 1.2 W. Accepted for the order
+      (2026-12-08): at the DAB's 2 kW continuous limit the mains side carries 8.7 A at 230 V, `LEMOUT` 0.93 W.
+      Bench fix if 20 A continuous is ever wanted: scrape the mask and solder a 1.5 mm2 wire along `LEMOUT`
+      (bottom side, CM1 pin 2 to R48 pad 3).
 - [ ] **Header annular rings.** J11 0.127 mm, J21-J26 0.155 mm, against JLC's 0.15 mm minimum at 1 oz. Ask JLC, or
       enlarge the pads.
-- [ ] **Via in pad.** 59 vias: order "filled and capped". Stack JLC06161H-3313, 6 layers, 1.6 mm.
+- [ ] **Via in pad.** 89 vias (30 of them in the DAB shunt's pads, v6 step 19): order "filled and capped". Stack JLC06161H-3313, 6 layers, 1.6 mm.
+- [ ] **Press-fit holes.** 32 holes (J31-J38, four each), 1.475 +/- 0.05 mm finished, ENIG: the same question to
+      JLC as for the card. If not: the terminals are soldered.
 - [ ] **PEC1 screw (control ground bond).** Its head sits over a signal track and its standoff over a via, under
       the solder mask. Fit an insulating washer under the head, or have the tracks re-routed (layout change).
 - [ ] **PEC2 lug:** 6 mm outer diameter at most (1.06 mm to the W1.1 pad after the move in step 18).
@@ -93,6 +105,8 @@ baseboard: v6 step 18).
 - [x] Bus-voltage gaps: the 0.15 mm and 0.55 mm spots are now 2.5 mm (v6 step 17). The 117 remaining pairs under
       2.5 mm are 1.4 mm or more at bus voltage.
 - [x] Copper loss at 20 A: narrow joints fixed in steps 16 and 17.
+- [x] DAB shunt R64 on the bottom side (v6 step 19, 2026-12-07), under its old place; the three R64 paths are
+      0.2-0.25 mOhm higher through the vias (ISOPGND from J40 1.14 W, DAB_GROUND 0.32 W at 20 A).
 - [x] Screws (v6 step 18): PE1 moved 1.2 mm east, the 15V track moved out round PE8, PEC2 moved 1.1 mm west. The
       chassis holes for PE1 and PEC2 move with them.
 - [x] The 10 ERC warnings: none needs a change (two are a harmless wire stub beside R48 and R91).
@@ -136,8 +150,12 @@ Follows from the measurements:
 - [ ] Thermal pad: at least 4 kV and 3 W/m·K, covering the whole card face.
 - [ ] Heatsink drilling: four M2.5 threaded holes per card, 24 in total (positions in section 3).
 - [ ] EP7 gate transformer: bobbins and cores from Würth directly (not at DigiKey or Mouser); 12 to wind.
-- [ ] Würth 7462810 terminals (36) and Samtec SHF headers: DigiKey has both.
-- [ ] Ring-lug fit on J4 for the DAB cards.
+- [ ] Würth 7462810 press-fit terminals: 44 (36 for 12 cards, 8 for the baseboard). DigiKey had 4 071 on
+      2026-12-05; JLC has 4. Pressed in by hand: a press and a flat support are needed. Samtec SHF headers:
+      DigiKey.
+- [ ] DAB cards (user 2026-12-08: the split capacitors and the MID lead stay on the card; a placement trial on the
+      baseboard found no room): the transformer's MID fly lead is soldered into J4 (plated hole, 2.6 mm; no lug). Check that the
+      lead fits the hole and that its solder joint clears the lugs on J1 and J2, about 6 mm away on either side.
 - [ ] DAB transformer place: the 3D model's assumed size overlaps the Inverter leg B card by about 6 mm.
 - [ ] Terminal, lug and wire ratings at 20 A; relay, shunt and choke dissipation.
 - [ ] B0512S minimum load; aux flyback winding design; U18 temperature.

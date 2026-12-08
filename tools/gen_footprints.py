@@ -174,12 +174,30 @@ PROJECT = {
     # primary fly-lead holes 12 (drain) / 11 (DC+) are beside the primary row instead of beyond the end (the slot
     # between U8 and J3 is 28 mm long), 4.8 mm apart as in the tube PSU (2.6 mm between their pads: the full primary
     # voltage), and there is no milled slot (10.8 mm between the rows' pads; this board asks for 5.0 mm).
+    # v6 step 20 (2026-12-08): the user measured the bobbin: 12.38 mm over the outside of the two pin rows (seller: 12.5 mm
+    # centre to centre), pin diameter not known. The isolated row moved 0.6 mm towards the primary row and its holes
+    # grew from 0.9 to 1.3 mm: pins of 0.6 ... 0.8 mm now drop in with the rows 11.55 ... 12.25 mm apart.
     "Transformer_EEL19_V_4+6_SideLeads": dict(
-        pins=[("1", -6.25, -5.25, 1.8, 1.0), ("2", -6.25, -1.75, 1.8, 1.0), ("9", 6.25, -4.05, 1.6, 0.9), ("10", 6.25, -6.75, 1.6, 0.9),
+        pins=[("1", -6.25, -5.25, 1.8, 1.0), ("2", -6.25, -1.75, 1.8, 1.0), ("9", 5.65, -4.05, 2.0, 1.3), ("10", 5.65, -6.75, 2.0, 1.3),
               ("12", -10.6, 5.5, 2.2, 1.2), ("11", -10.6, 10.3, 2.2, 1.2)],
         pad=1.8, drill=1.0, body=(15.8, 22.5),
-        descr="EEL19 vertical bobbin 4+6 (rows 12.5 mm apart), aux flyback T1: 1 Out1, 2 GND, 9 ISOGND, 10 Out2, fly leads "
+        descr="EEL19 vertical bobbin 4+6 (rows 11.9 mm apart, isolated row in 1.3 mm holes: v6 step 20), aux flyback T1: 1 Out1, 2 GND, 9 ISOGND, 10 Out2, fly leads "
               "11 DC+ / 12 drain beside the primary row; body 15.8 x 22.5 mm, height about 29 mm (confirm with calipers)"),
+    # Not on the board (user 2026-12-08: the 4 + 6 bobbin above stays for now, this one takes weeks to arrive).
+    # Another EEL19 bobbin, 5 + 5 pins, more creepage between the pins and the core.
+    # Seller's drawing (RANLO): pins 0.8 mm on a 4.0 mm pitch, rows 10.2 mm apart, base 22.0 x 16.0 x 7.0 mm, top flange
+    # 13.6 x 17.7 mm, 29.6 mm high; CONFIRM WITH CALIPERS. Pin numbers are this project's: 1 ... 5 down the primary row,
+    # 6 ... 10 back up the isolated row, so 1 and 10 are the pair at the end nearest U8. Pads only for the pins this
+    # board uses (1 Out1, 2 GND; 10 Out2, 9 ISOGND; the six others are clipped). Origin = centre of the base. The
+    # fly-lead holes 12 (drain) / 11 (DC+) keep their places on the board: 9.45 mm west of the centre, 0.35 mm beside
+    # the base. 1.0 mm holes with 1.6 mm pads.
+    "Transformer_EEL19_V_5+5_SideLeads": dict(
+        pins=[("1", -5.1, -8.0, 1.6, 1.0), ("2", -5.1, -4.0, 1.6, 1.0), ("9", 5.1, -4.0, 1.6, 1.0), ("10", 5.1, -8.0, 1.6, 1.0),
+              ("12", -9.45, 3.65, 2.2, 1.2), ("11", -9.45, 8.45, 2.2, 1.2)],
+        pad=1.6, drill=1.0, body=(16.0, 22.0),
+        descr="EEL19 vertical bobbin 5+5 (pins 0.8 mm, pitch 4.0 mm, rows 10.2 mm apart), aux flyback T1: 1 Out1, 2 GND, "
+              "9 ISOGND, 10 Out2, fly leads 11 DC+ / 12 drain beside the primary row; base 16.0 x 22.0 mm, height 29.6 mm "
+              "(seller's drawing: confirm with calipers)"),
     # v5 step 11 (user 2026-11-19): vertical blade tab instead of a soldered wire. TE 62409-1 FASTON 250 PCB tab,
     # customer drawing C-62409 rev S: two posts 5.08 mm apart in 1.34-1.52 mm holes, blade 6.35 x 0.8 mm, body 7.5 mm
     # wide, 12.6 mm above the board. Both posts are pin 1. The body rectangle is the room of an insulated receptacle.
@@ -602,7 +620,8 @@ def main():
     # (AC_PSU_PROTEUS=1, tools/regen_check.sh), where they are used
     retired = set() if deviations.proteus_mode() else {
         "TO-247-3_Vertical_Proteus", "PinHeader_2x24_P1.27mm_Vertical_Pins15-48", "Tab_FASTON250_TE_62409-1_Vertical",
-        "Tab_FASTON250_TE_62409-1_Vertical_Pad2.0mm", "Terminal_D4.0mm_Drill2.55mm"}   # last: AFE_OUT1, deleted in v6 step 4d
+        "Tab_FASTON250_TE_62409-1_Vertical_Pad2.0mm", "Terminal_D4.0mm_Drill2.55mm",    # last: AFE_OUT1, deleted in v6 step 4d
+        "Transformer_EEL19_V_5+5_SideLeads"}   # drawn 2026-12-08 for a later bobbin, not on the board
     unused = sorted(set(PROJECT) - used - retired - {n for n, s in PROJECT.items() if s.get("board_only")})
     undefined = sorted(used - set(PROJECT))
     for n in unused:

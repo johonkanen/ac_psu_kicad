@@ -38,6 +38,48 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
   ISO lane; U18 temperature at 450 V; double-pulse test of the card (decides R_off); control card out when an ISO
   card east of J11 is pulled.
 
+## v6 step 20 – T1's isolated pin row fits the measured bobbin (2026-12-08)
+
+User 2026-12-08: the old 4 + 6 EEL19 bobbin is used (the 5 + 5 one takes weeks to arrive), and the board is to be
+ordered: "the pcbs need to fit together and not heat too much". `tools/v6/v6_20_t1_holes.py` (seed 8000):
+
+- Measured on the bobbin (user): 12.38 mm over the outside of the two pin rows, 4-pin row pitch 3.54 mm, 6 pins in
+  the long row, winding width 19.43 mm, window depth 2.6-2.9 mm. Pin diameter not measured.
+- **T1 pads 9 (`ISOGND`) and 10 (`AUX_W2`)** moved 0.6 mm towards the primary row (rows now 11.9 mm apart, were
+  12.5 mm) and are 2.0 mm pads with 1.3 mm holes (were 1.6 / 0.9 mm). Pins of 0.6-0.8 mm drop in with the rows
+  11.55-12.25 mm apart. The primary row keeps its 1.0 mm holes (a 15V track passes 0.2 mm from pad 2).
+- The `15V_ISO` track R109.1 -> C116.1 on B.Cu (0.8 mm at x 91.9) would have touched the new pad 9: it runs at
+  x 91.525 and is 0.5 mm wide, 0.275 mm from R109 pad 2 and from pad 9.
+- Same change in `tools/gen_footprints.py` (`Transformer_EEL19_V_4+6_SideLeads`); one area row in
+  `lib/v6_copper.csv`. The 5 + 5 footprint `Transformer_EEL19_V_5+5_SideLeads` is in the library, not used.
+- Heat, for the order decision: the copper loss table (REVIEW_CHECKLIST 1.1) is at 20 A. The DAB limits the unit
+  to 2 kW continuous, 8.7 A at 230 V on the mains side: the worst path `LEMOUT` is then 0.93 W and about 17 K in
+  the (pessimistic) sheet model, against 4.9 W / 87 K at 20 A. No copper changed for it.
+
+## v6 step 19 – DAB shunt R64 on the bottom side (2026-12-07)
+
+User 2026-12-07: "move the dab shunt to the bottom side". `tools/v6/v6_19_dab_shunt_bottom.py` (seed 7900):
+
+- **R64** (FKK5R0020FE, `ISOPGND` – `DAB_GROUND`) flipped top to bottom and set 4.1 mm north, (109.65, 42.55) ->
+  (109.65, 46.65): its force pads lie exactly under their old places, so the power copper stays on F.Cu. A 2.9 mm
+  F.Cu track stands where each top pad was and 15 vias (0.3 mm drill) per pad join it to the bottom pad.
+- **Kelvin pads** are now on the north side (y 48.7; 3.55 mm from the `ISODC+` pigtail pad J41). Their lines run on
+  B.Cu in the 2 mm lane between the force pads, under the shunt body, to two vias at y 40.6 and join the old F.Cu
+  lines to R74 / R73. Pad 1 (`DAB_SHUNT2`) is still the west one: measurement sign unchanged.
+- **15V_ISO** B.Cu track between the vias (107.75, 35.85) and (101.35, 42.1) moved 1.05 mm south-west (it crossed
+  the new pad 3).
+- Bookkeeping: `MOVED["R64"]` in `tools/v6/v6_parts.py` (one `moved` row), two area rows in `lib/v6_copper.csv`.
+- Checks: `tools/check_all.sh` ALL CHECKS PASSED (DRC 0 copper errors, 35 accepted courtyard overlaps as before,
+  domain gaps 0 violations). R64's bottom courtyard overlaps nothing.
+- Copper loss at 20 A (1 oz; `tools/review`): `ISOPGND` J40 -> R64 2.64 -> 2.85 mOhm (1.14 W), J38 -> R64 5.86 ->
+  6.08 mOhm (2.43 W), `DAB_GROUND` R64 -> J42 0.56 -> 0.81 mOhm (0.32 W). The increase is the via barrels.
+- Fab: 89 vias in pads (was 59); 292 JLC parts unchanged (R64 is hand-fitted, now on the bottom side); outputs
+  regenerated and copied to `C:\dev\ac_psu_revb\baseboard\`.
+
+To verify:
+- The Kelvin lines run under the shunt's body between its force pads (solder mask only between them and the body).
+- 15 vias of 0.3 mm per pad carry the full DAB secondary current (1.3 A each at 20 A): filled and capped via in pad.
+
 ## v6 step 18 – two screws moved and a 15V track moved out after the creepage check (2026-12-05)
 
 - Checks of 2026-12-05, second round (`REVIEW_CHECKLIST.md`, `ORDER_CHECKLIST.md`): ERC warnings, DRC items, parts

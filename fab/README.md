@@ -49,7 +49,7 @@ inductance is measured.
 
 Order flow: `flock ~/.cache/ac_psu_heavy.lock fab/make_fab.sh` (plots with the zones refilled), upload
 `fab/out/ac_psu_gerber.zip`: **6 layers, 1.6 mm, stack-up JLC06161H-3313**, 1 oz outer / 0.5 oz inner, milled slots
-on Edge.Cuts, **"via in pad: yes, filled and capped"** for the 59 vias in SMD pads listed in `out/via_in_pad.txt`.
+on Edge.Cuts, **"via in pad: yes, filled and capped"** for the 89 vias in SMD pads listed in `out/via_in_pad.txt`.
 Assembly on **both sides**: `fab/jlc_bom.csv` + `fab/jlc_cpl.csv` (292 parts), **check every rotation in JLC's
 preview** (the bottom-side sign of the corrections in `make_cpl.py` is still unverified). Fiducials FID1-FID6
 (3 per side, board-only) are in the Gerbers and not in the BOM / CPL. The silkscreen is plotted with the solder mask

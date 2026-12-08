@@ -39,10 +39,10 @@ separately; the "together" figure takes one path per net.
 | `isodc+_J41_J37` | `ISODC+`, J41 → J37 | 3.62 / 1.45 | 2.36 / 0.94 |  |
 | `isodc+_J41_J39` | `ISODC+`, J41 → J39 | 1.49 / 0.60 | 0.97 / 0.39 |  |
 | `isodc+_J39_J37` | `ISODC+`, J39 → J37 | 2.50 / 1.00 | 1.63 / 0.65 |  |
-| `isopgnd_J38_R64` | `ISOPGND`, J38 → R64.3 | 5.86 / 2.35 | 3.42 / 1.37 | 16.98 / 6.79 |
-| `isopgnd_J40_R64` | `ISOPGND`, J40 → R64.3 | 2.64 / 1.05 | 1.35 / 0.54 | 13.13 / 5.25 |
+| `isopgnd_J38_R64` | `ISOPGND`, J38 → R64.3 | 6.08 / 2.43 | 3.59 / 1.44 | 16.98 / 6.79 |
+| `isopgnd_J40_R64` | `ISOPGND`, J40 → R64.3 | 2.85 / 1.14 | 1.52 / 0.61 | 13.13 / 5.25 |
 | `isopgnd_J38_J40` | `ISOPGND`, J38 → J40 | 3.19 / 1.28 | 2.07 / 0.83 |  |
-| `dab_ground_R64_J42` | `DAB_GROUND`, R64.4 → J42 | 0.56 / 0.23 | 0.28 / 0.11 |  |
+| `dab_ground_R64_J42` | `DAB_GROUND`, R64.4 → J42 | 0.81 / 0.32 | 0.47 / 0.19 |  |
 | `inv_B_1_sw_inv_b` | `SW_INV_B`, J7S.1 → J7 | 1.08 / 0.43 | 0.70 / 0.28 |  |
 | `inv_B_2_inu_choke` | `INU_CHOKE`, J9 → R91.4 | 0.81 / 0.32 | 0.44 / 0.17 | 4.69 / 1.88 |
 | `inv_B_3_inductor_output` | `INDUCTOR_OUTPUT`, R91.3 → CM3.1 | 0.21 / 0.09 | 0.11 / 0.04 |  |
@@ -258,7 +258,7 @@ Options (user 2026-12-01):
 
 ## 6. Manufacturing
 
-- [ ] Baseboard: via-in-pad list (59) ordered filled and capped; 6-layer stack JLC06161H-3313.
+- [ ] Baseboard: via-in-pad list (89 since v6 step 19) ordered filled and capped; 6-layer stack JLC06161H-3313.
 - [ ] Card: stack with 2 oz outer and 1 oz inner copper confirmed with JLC (capability page 2026-12-01: 2 oz
       track / gap 0.15 / 0.15 mm, annular ring 0.254 mm for plated holes), checked against the layout.
 - [ ] Baseboard: header annular rings (J11 0.127 mm, J21-J26 0.155 mm) against JLC's 0.15 mm minimum / 0.20 mm
