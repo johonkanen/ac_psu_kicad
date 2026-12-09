@@ -38,6 +38,27 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
   ISO lane; U18 temperature at 450 V; double-pulse test of the card (decides R_off); control card out when an ISO
   card east of J11 is pulled.
 
+## v6 step 21 – ground pour under the mains voltage sense tracks (2026-12-08)
+
+User 2026-12-08: "re-route the vac_in pair over a ground plane", after the noise baseline from the first baseboard
+(`~/dev/tz100_ac_psu/bringup/measurements/2026-12-08_noise/README.md`: the mains voltage reading `vac_in` had
+14.3 V of scatter at idle, the filter voltage reading on the same node 1.9 V). `tools/v6/v6_21_sense_ground.py`
+(seed 8100):
+
+- The two input nodes of U1A (ADA2) run 65 mm on In2.Cu, 1.5 mm apart, and had no copper over or under them for
+  67 mm. The tracks stay; a **GND pour on In3.Cu** (0.1 mm of prepreg below In2) now lies under them and under the
+  two middle nodes of the U1B (ADA3) dividers: x -23 ... 47.6, y -26.5 ... -14, and north to y 2.5 at x 40.1 ... 47.6.
+- **Four GND vias** tie it to the In1 / In4 GND planes at the amplifier end: (43.75, -13.9) between the pair's two
+  end vias, (46.75, -13.75), (44.0, -5.5), (44.5, 2.0).
+- The outline keeps 6.0 mm from the centre of mounting hole H3. The U1B divider node's track at x 40.1 runs on the
+  pour's edge.
+- After it: U1A's nodes run over GND for 76 and 80 mm of their 83 and 86 mm (were 15 and 19 mm).
+- The other three points of that noise report, checked on v6 with no change: the output-side sense nodes
+  (U7, U2) run as pairs over ISOGND and no switching copper is within 6 mm of any sense node (the bridges are on
+  the cards); R48 / R91 sit at the quiet ends of the chokes; every amplifier input has its 1 nF (v4 fix 11/12).
+  The face panel's lines do not pass through the baseboard. At assembly: keep the cards' switch-node wires away
+  from the strips x -15 ... 52, y -25 ... -5 and x -10 ... 110, y 2 ... 58.
+
 ## v6 step 20 – T1's isolated pin row fits the measured bobbin (2026-12-08)
 
 User 2026-12-08: the old 4 + 6 EEL19 bobbin is used (the 5 + 5 one takes weeks to arrive), and the board is to be

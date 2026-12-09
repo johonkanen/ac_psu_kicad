@@ -8,7 +8,7 @@ Order files: `C:\dev\ac_psu_revb\half_bridge\` (card) and `C:\dev\ac_psu_revb\ba
 `C:\dev\ac_psu_revb\hb_card\` is an older copy: delete it.
 
 State on 2026-12-05: both boards routed, `tools/check_all.sh` passes on both, fab files current (card `a8930cb`,
-baseboard: v6 step 20, 2026-12-08).
+baseboard: v6 step 21, 2026-12-08).
 
 ## 1. Half-bridge card (order 10-12 boards)
 
@@ -146,6 +146,9 @@ Follows from the measurements:
 
 ## 4. Not blocking the PCB orders (can be done while the boards are made)
 
+- [ ] Wiring: keep the cards' switch-node wires away from the voltage sense runs on the baseboard (strips
+      x -15 ... 52, y -25 ... -5 and x -10 ... 110, y 2 ... 58, IPC frame); noise baseline of the first board in
+      `~/dev/tz100_ac_psu/bringup/measurements/2026-12-08_noise/`.
 - [ ] Clamp hardware for the cards: press bar, spacers, spring washers (concept only).
 - [ ] Thermal pad: at least 4 kV and 3 W/m·K, covering the whole card face.
 - [ ] Heatsink drilling: four M2.5 threaded holes per card, 24 in total (positions in section 3).
