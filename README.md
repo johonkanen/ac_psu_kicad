@@ -49,7 +49,7 @@ and coordinates. Every check in this repo compares against that file.
 </tr>
 <tr>
 <td align="center"><img src="https://raw.githubusercontent.com/johonkanen/ac_psu_kicad/renders/ac_psu/In2_Cu.svg" width="400"><br><b>In2.Cu: signal, 3V3_ISO, INU_FILTER_INPUT, GND, ISOPGND, 3V3_CTRL and 5 more pours</b></td>
-<td align="center"><img src="https://raw.githubusercontent.com/johonkanen/ac_psu_kicad/renders/ac_psu/In3_Cu.svg" width="400"><br><b>In3.Cu: signal, DC+, ISODC+ pours</b></td>
+<td align="center"><img src="https://raw.githubusercontent.com/johonkanen/ac_psu_kicad/renders/ac_psu/In3_Cu.svg" width="400"><br><b>In3.Cu: signal, DC+, GND, ISODC+ pours</b></td>
 </tr>
 <tr>
 <td align="center"><img src="https://raw.githubusercontent.com/johonkanen/ac_psu_kicad/renders/ac_psu/In4_Cu.svg" width="400"><br><b>In4.Cu: signal, ISOGND, CTRLGND, ISOPGND, CTRLGND_A, GND and 1 more pours</b></td>
