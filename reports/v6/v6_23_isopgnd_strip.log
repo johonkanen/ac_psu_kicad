@@ -1,0 +1,10 @@
+== v6 step 23: ISOPGND strip J38 - capacitors
+  keep-out 'v6 block D fill keep-out F.Cu pour 8 J37': 2 corners from x 25.9 to 27.5
+  deleted track B.Cu GPIO_BYPASS_RLY_ISO (23.974,39.063)-(22.433,39.063) w0.152
+  deleted track B.Cu GPIO_BYPASS_RLY_ISO (22.433,39.063)-(22.138,38.767) w0.152
+  deleted via GPIO_BYPASS_RLY_ISO at (22.14, 38.77)
+  deleted via GPIO_BYPASS_RLY_ISO at (23.97, 39.06)
+  track In2.Cu GPIO_BYPASS_RLY_ISO w0.15: (22.140,38.770)-(22.430,39.060)
+  track In2.Cu GPIO_BYPASS_RLY_ISO w0.15: (22.430,39.060)-(23.970,39.060)
+  pour 'Proteus F.Cu pour 11' (ISODC+): dead end x > 19, y > 33 cut off
+  zone v6 step 23 ISOPGND strip J38 F.Cu F.Cu ISOPGND prio 45: (21.0,47.0) (27.4,47.0) (27.4,41.9) (30.5,41.9) (30.5,35.6) (21.0,35.6)

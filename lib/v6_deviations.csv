@@ -44,7 +44,15 @@ footprint,J7,,ac_psu:Terminal_D4.0mm_Drill2.55mm,ac_psu:WireHole_D5.0mm_Drill2.3
 footprint,J9,,ac_psu:Terminal_D4.0mm_Drill2.55mm,ac_psu:WireHole_D5.0mm_Drill2.3mm,v6,"v6: plain soldered hole for the inductor lead (2.0 mm wire), V6_PLAN section 15"
 footprint,J5,,ac_psu:Terminal_D4.0mm_Drill2.55mm,ac_psu:WireHole_D5.0mm_Drill2.3mm,v6,"v6: plain soldered hole for the inductor lead (2.0 mm wire), V6_PLAN section 15"
 footprint,FILTER_OUT,,ac_psu:Terminal_D4.0mm_Drill2.55mm,ac_psu:WireHole_D5.0mm_Drill2.3mm,v6,"v6: plain soldered hole for the inductor lead (2.0 mm wire), V6_PLAN section 15"
-footprint,FILTER_IN,,ac_psu:Terminal_D4.0mm_Drill2.55mm,ac_psu:WirePigtail_D6.0mm_Drill3.0mm,v6,"v6: plain soldered hole for the inductor lead (2.0 mm wire), V6_PLAN section 15"
+footprint,FILTER_IN,,ac_psu:Terminal_D4.0mm_Drill2.55mm,ac_psu:Wuerth_REDCUBE-PressFit_7462810_M3,v6,v6 step 25: M3 press-fit screw terminal for the AFE leg 2 SW wire
+footprint,PE1,,ac_psu:Terminal_D4.0mm_Drill3.0mm,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,v6 step 24: 3.2 mm hole for the M3 earth screw
+footprint,PE2,,ac_psu:Terminal_D4.0mm_Drill2.0mm,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,v6 step 24: 3.2 mm hole for the M3 earth screw
+footprint,PE3,,ac_psu:Terminal_D4.0mm_Drill2.55mm,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,v6 step 24: 3.2 mm hole for the M3 earth screw
+footprint,PE4,,ac_psu:Terminal_D4.0mm_Drill2.0mm,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,v6 step 24: 3.2 mm hole for the M3 earth screw
+footprint,PE5,,ac_psu:Terminal_D4.0mm_Drill3.0mm,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,v6 step 24: 3.2 mm hole for the M3 earth screw
+footprint,PE6,,ac_psu:Terminal_D4.0mm_Drill3.0mm,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,v6 step 24: 3.2 mm hole for the M3 earth screw
+footprint,PE7,,ac_psu:Terminal_D4.0mm_Drill3.0mm,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,v6 step 24: 3.2 mm hole for the M3 earth screw
+footprint,PE8,,ac_psu:Terminal_D3.05mm_Drill1.52mm,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,v6 step 24: 3.2 mm hole for the M3 earth screw
 moved,R48,,,,v6,v6: AFE current sense at the choke-lead terminal FILTER_OUT1
 moved,U5,,,,v6,v6: AFE current sense at the choke-lead terminal FILTER_OUT1
 moved,D8,,,,v6,v6: AFE current sense at the choke-lead terminal FILTER_OUT1
@@ -138,21 +146,25 @@ part,R258,,,Resistor_SMD:R_0603_1608Metric,v6,INU_ADCLK series resistor at the U
 value,R258,,,33R,v6,
 part,D17,,,ac_psu:D_SOD-323_AC,v6,U6 VDD1 5.1 V
 value,D17,,,MM3Z5V1T1,v6,
-part,U29,,,ac_psu:Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4,v6,U5 side-1 supply from 5V (AFE current sense at the choke's filter end)
-value,U29,,,B0512S-1WR3,v6,
+part,U29,,,ac_psu:Converter_DCDC_B05xxLS-1WR3_SIP-4,v6,U5 side-1 supply from 5V (AFE current sense at the choke's filter end)
+value,U29,,,B0512LS-1WR3,v6,
 part,C160,,,Capacitor_SMD:C_0603_1608Metric,v6,U29 input
 value,C160,,,1u,v6,
 part,C161,,,Capacitor_SMD:C_0603_1608Metric,v6,U29 output
 value,C161,,,1u 25V,v6,
-part,U30,,,ac_psu:Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4,v6,U4 side-1 supply from 5V_ISOL (inverter current sense at the choke's output end)
-value,U30,,,B0512S-1WR3,v6,
+part,U30,,,ac_psu:Converter_DCDC_B05xxLS-1WR3_SIP-4,v6,U4 side-1 supply from 5V_ISOL (inverter current sense at the choke's output end)
+value,U30,,,B0512LS-1WR3,v6,
 part,C162,,,Capacitor_SMD:C_0603_1608Metric,v6,U30 input
 value,C162,,,1u,v6,
 part,C163,,,Capacitor_SMD:C_0603_1608Metric,v6,U30 output
 value,C163,,,1u 25V,v6,
+part,PEC1,,,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,"PE bond of CTRL island A (CTRLGND_A), 3.2 mm hole"
+value,PEC1,,,PIN,v6,
+part,PEC2,,,ac_psu:Terminal_D4.0mm_Drill3.2mm,v6,"PE bond of CTRL island B (CTRLGND), 3.2 mm hole"
+value,PEC2,,,PIN,v6,
 part,J7S,,,ac_psu:Wuerth_REDCUBE-THR_74650074_M4_PTH,v6,"SW wire landing of the inverter leg B card, joined to the inductor lead hole J7 (net SW_INV_B)"
 value,J7S,,,PIN,v6,
-part,J5S,,,ac_psu:WirePigtail_D6.0mm_Drill3.0mm,v6,"SW wire landing of the AFE leg 1 card (soldered pigtail), joined to the choke lead hole J5 (net SW_AFE_1)"
+part,J5S,,,ac_psu:Wuerth_REDCUBE-PressFit_7462810_M3,v6,"SW wire landing of the AFE leg 1 card (M3 press-fit terminal), joined to the choke lead hole J5 (net SW_AFE_1)"
 value,J5S,,,PIN,v6,
 add,J21,1,,PWM_G1,v6,
 add,J21,2,,GND,v6,
@@ -272,6 +284,8 @@ add,C162,1,,5V_ISOL,v6,
 add,C162,2,,ISOGND,v6,
 add,C163,1,,ISO_AFE_SDM_RAW_VOLTAGE,v6,
 add,C163,2,,INU_SHUNT2,v6,
+add,PEC1,1,,CTRLGND_A,v6,
+add,PEC2,1,,CTRLGND,v6,
 add,J7S,1,,SW_INV_B,v6,
 add,J5S,1,,SW_AFE_1,v6,
 pin,FILTER_OUT,1,LEMOUT,AFE_CHOKE1,v6,v6: current sense at the quiet end of the choke (was LEMOUT)

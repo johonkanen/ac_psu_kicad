@@ -66,8 +66,8 @@ def base_rows():
                         note=f"v6: switch-node net {b_} (V6_PLAN section 15)"))
     for ref, fp in V.FOOTPRINT.items():
         old = next((r["from"] for r in deviations.rows() if r["kind"] == "footprint"   # the rule footprint (v4 swaps from it too)
-                    and deviations.kref(r["ref"]) == deviations.kref(ref)), "")
-        out.append(dict(kind="footprint", ref=ref, pin="", **{"from": old}, to=fp, fix=FIX, note=V.FOOTPRINT_NOTE))
+                    and deviations.kref(r["ref"]) == deviations.kref(ref)), V.PE_RULE if ref.startswith("PE") else "")
+        out.append(dict(kind="footprint", ref=ref, pin="", **{"from": old}, to=fp, fix=FIX, note=V.FOOTPRINT_NOTES.get(ref, V.FOOTPRINT_NOTE)))
     back = {b: a for a, b in deviations.refdes_map().items()}
     for ref, note in V.MOVED.items():
         if ref in V.MOVED_NOT_PROTEUS:

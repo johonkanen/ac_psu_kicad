@@ -10,11 +10,11 @@ sh = sheet("01_afe.kicad_sch")
 # J5 stays as a wire landing point: the SW wire of the AFE leg 1 card and the lead of the AFE choke (J5 - FILTER_OUT1)
 # meet on it. AFE_OUT1 is deleted (user 2026-11-24): the leg 2 card's SW wire lands on FILTER_IN1 directly.
 # v6 step 5c (user 2026-11-27): J5 is a plain hole for the choke lead; the leg 1 card's SW wire is soldered into the
-# pigtail hole J5S between J32 and the wall, joined to J5 by copper (net SW_AFE_1)
+# terminal J5S (M3 press-fit) between J32 and the wall, joined to J5 by copper (net SW_AFE_1)
 for ref, y in (("J5", g(44)), ("J5S", g(52))):
     t = terminal(sh, ref, g(100), y, "right")
     net_at(sh, t.pin(1), "SW_AFE_1", "right", 4)
-sh.text("J5 = lead of the AFE choke (J5 - FILTER_OUT1, hole), J5S = SW wire of the leg-1 card (pigtail hole), net SW_AFE_1; the leg-2 card's SW wire lands on FILTER_IN1.", g(20), g(95))
+sh.text("J5 = lead of the AFE choke (J5 - FILTER_OUT1, hole), J5S = SW wire of the leg-1 card (M3 screw terminal), net SW_AFE_1; the leg-2 card's SW wire lands on FILTER_IN1.", g(20), g(95))
 
 # ---- R48 shunt, v6: at the filter end of the leg-1 choke (V6_PLAN.md section 9), sensed by U5 (sheet 8) -------
 SX, SY = g(118), g(36)
