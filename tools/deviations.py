@@ -44,11 +44,18 @@ def proteus_mode():
     return os.environ.get("AC_PSU_PROTEUS") == "1"
 
 
+_cache = {}   # path -> ((mtime, size), rows): the checks ask for the lists once per pad or via
+
+
 def _read(path):
     if not os.path.exists(path):
         return []
-    with open(path, newline="") as f:
-        return list(csv.DictReader(l for l in f if not l.startswith("#")))
+    st = os.stat(path)
+    key = (st.st_mtime_ns, st.st_size)
+    if _cache.get(path, (None,))[0] != key:
+        with open(path, newline="") as f:
+            _cache[path] = (key, list(csv.DictReader(l for l in f if not l.startswith("#"))))
+    return [dict(r) for r in _cache[path][1]]
 
 
 def _read_all(paths):
@@ -196,9 +203,11 @@ def footprint_changes():
 def terminal_area(ref):
     """(x0, y0, x1, y1) of the copper area of a swapped footprint (area row, layer *, note 'REF ...'). The last
     matching row wins: a later list (v6) may move the terminal (v6 step 3: INU_OUT2)."""
+    m = refdes_map()
+    want = m.get(ref, ref)
     found = None
     for r in copper_rows():
-        if r["kind"] == "area" and r["layer"] == "*" and kref(r["note"].split(" ", 1)[0]) == kref(ref):
+        if r["kind"] == "area" and r["layer"] == "*" and m.get(w := r["note"].split(" ", 1)[0], w) == want:
             x0, x1 = sorted((float(r["x"]), float(r["x1"])))
             y0, y1 = sorted((float(r["y"]), float(r["y1"])))
             found = (x0, y0, x1, y1)
@@ -207,9 +216,11 @@ def terminal_area(ref):
 
 def terminal_areas(ref):
     """All terminal areas of a swapped footprint, the v4 one and those of later moves (v6 step 5: J10, FILTER_IN)."""
+    m = refdes_map()
+    want = m.get(ref, ref)
     out = []
     for r in copper_rows():
-        if r["kind"] == "area" and r["layer"] == "*" and kref(r["note"].split(" ", 1)[0]) == kref(ref):
+        if r["kind"] == "area" and r["layer"] == "*" and m.get(w := r["note"].split(" ", 1)[0], w) == want:
             x0, x1 = sorted((float(r["x"]), float(r["x1"])))
             y0, y1 = sorted((float(r["y"]), float(r["y1"])))
             out.append((x0, y0, x1, y1))
