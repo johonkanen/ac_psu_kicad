@@ -138,8 +138,10 @@ Follows from the measurements:
 - [ ] **Heatsink faces are 1.1 mm from the board edges** (1.6 mm by the manufacturer's figure), not the 2 mm
       assumed before: check the power wire lengths and the card ribbon on the first card.
 - [ ] **Clamp holes in the heatsinks,** with 12 mm standoffs: 40.8 mm and 57.8 mm above the floor, 12.5 mm either
-      side of each card's centre line; card centres 31.7, 65.7 and 99.7 mm in the board's x (IPC frame), three per
-      wall. Mark them from a fitted baseboard, not from these numbers alone.
+      side of each card's centre line; three cards per wall. Card centres in the board's x (IPC frame), corrected
+      2026-12-23 (31.7, 65.7 and 99.7 mm before, 0.5 mm off V6_PLAN.md): **primary wall 32.2, 66.2 and 100.2 mm; ISO
+      wall 34.2, 68.2 and 102.2 mm** (2 mm towards the front panel, to make room for the DAB transformer). Mark them
+      from a fitted baseboard, not from these numbers alone.
 - [ ] **Floor holes moved in v6 step 18:** PE1 1.2 mm and PEC2 1.1 mm from their earlier places.
 - [ ] **Room under the lid:** the cards reach 62 mm and the DAB transformer is assumed at 66 mm, against 70.4 mm.
 - [ ] **U8 against T1:** measure the EEL19 (section 2) before the regulator is fitted.
