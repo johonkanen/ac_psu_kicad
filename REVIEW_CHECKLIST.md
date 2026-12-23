@@ -223,7 +223,8 @@ Options (user 2026-12-01):
       with the pad of the control card that lands on it (`ti135_card.kicad_pcb` J3 and J6, frame offset
       -88.932 / -98.054 mm). All 44 names agree; J11 pin 38 is open on the baseboard (`res1` on the card).
 - [ ] Sigma-delta clock and data: series resistors, routing length, which isolator channel carries which signal.
-- [ ] B0512S (U29 / U30): minimum load, unregulated output against the ADuM7701 supply range.
+- [x] U29 / U30 (2026-12-23): the board has the B0512**LS** pin pattern (pins 1 Vin, 2 GND, 4 0V, 6 +Vo); part number and
+      footprint corrected in v6 step 22. Load about 15 mA, minimum 8.4 mA.
 - [ ] Aux flyback: U18 drain copper (230 mm2 was wanted), clamp, line over-voltage stop at 478 V, EEL19 winding
       design run still open.
 - [x] IXDN609SIATR pinout (2026-12-05, IXYS DS-IXD_609-R09 p. 3): one pin diagram for the PI / SI / SIA packages,

@@ -140,3 +140,11 @@ PARTS += [("J7S", 5, "PIN", "PIN", "ac_psu:Wuerth_REDCUBE-THR_74650074_M4_PTH",
 PARTS += [("J5S", 1, "PIN", "PIN", TERM,
            "SW wire landing of the AFE leg 1 card (M3 press-fit terminal), joined to the choke lead hole J5 (net SW_AFE_1)")]
 VALUE = {p[0]: p[3] for p in PARTS}
+
+# step 26 (design review 2026-12-23): values of kept parts, ref -> (old, new, note)
+DIVIDERS = ("R2 R3 R4 R5 R6 R11 R12 R13 R14 R15 R16 R27 R28 R35 R36 R41 R42 R60 R61 R62 R63 R65 R66 R67 R68 R69 R70 R71 "
+            "R80 R81 R82 R83 R84 R85 R95 R256").split()
+VALUES = {**{r: ("91K", "1M", "v6 step 26: 3 x 1M : 10k = 1 : 300 as on the built board (3 x 220k fitted there, user 2026-12-23); "
+                              "with 91k the 14-bit ADC reads full scale at about 93 V") for r in DIVIDERS},
+          "C5": ("1u", "4.7u", "v6 step 26: 3V3_ISO regulator U10 needs 2.2 uF at least"),
+          "C17": ("100n", "4.7u", "v6 step 26: AVDD of AD1 is its reference, 3.3 uF recommended")}

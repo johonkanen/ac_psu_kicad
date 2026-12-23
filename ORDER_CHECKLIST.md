@@ -7,8 +7,10 @@ settled and write the answer next to it. The full design review, with the measur
 Order files: `C:\dev\ac_psu_revb\half_bridge\` (card) and `C:\dev\ac_psu_revb\baseboard\`. The folder
 `C:\dev\ac_psu_revb\hb_card\` is an older copy: delete it.
 
-State: both boards routed, `tools/check_all.sh` passes on both, fab files current (card: 2026-12-23;
-baseboard: v6 step 21, 2026-12-08).
+**Do not order from those two folders yet:** they hold the files from before the design review. New files are made after
+the review branches (`review-fixes` in both repositories, 2026-12-23) are merged.
+
+State: both boards routed, all checks pass on both. Baseboard: v6 step 26; card: R5 not fitted, J4 3.0 mm.
 
 ## 1. Half-bridge card (order 10-12 boards)
 
@@ -78,27 +80,24 @@ baseboard: v6 step 21, 2026-12-08).
       (bottom side, CM1 pin 2 to R48 pad 3).
 - [ ] **Header annular rings.** J11 0.127 mm, J21-J26 0.155 mm, against JLC's 0.15 mm minimum at 1 oz. Ask JLC, or
       enlarge the pads.
-- [ ] **Via in pad.** 89 vias (30 of them in the DAB shunt's pads, v6 step 19): order "filled and capped". Stack JLC06161H-3313, 6 layers, 1.6 mm.
-- [ ] **Press-fit holes.** 32 holes (J31-J38, four each), 1.475 +/- 0.05 mm finished, ENIG: the same question to
-      JLC as for the card. If not: the terminals are soldered.
-- [ ] **Screw terminals instead of soldered wires?** (user 2026-12-23; layout change, decide before the order.) Checked
-      with the M3 terminal 7462810 of J31-J38 and lugs of 6.6 mm outside diameter at most; DRC on a trial copy of the
-      board: no new errors, nothing unconnected.
-      - **FILTER_IN1: fits** in its present place. The lug is 0.7 mm from choke CM1 and 1.3 mm from C20: insulate it.
-      - **J5S: fits at (10.6, -77.7)**, 11.6 mm east of now, out from under the AFE choke. The SW_AFE_1 strip gets
-        longer; the DC+ / PGND lanes of AFE leg 1 narrow from 7.4-9.4 to 5.0-7.7 mm per layer over about 10 mm.
-      - **J39-J42: do not fit** as laid out. At J40 and J42 the lug would touch the screw of the card's J1 (DC+, about
-        400 V away), and 15V_ISO and the DAB shunt R64 are in the way of moving them. They stay soldered.
-- [ ] **PEC1 screw (control ground bond).** Its head sits over a signal track and its standoff over a via, under
-      the solder mask. Fit an insulating washer under the head, or have the tracks re-routed (layout change).
+- [ ] **Via in pad.** 90 vias (30 of them in the DAB shunt's pads, v6 step 19): order "filled and capped". Stack JLC06161H-3313, 6 layers, 1.6 mm.
+- [ ] **Press-fit holes.** 40 holes in 10 terminals, ENIG. PCB remark: "J31-J38, FILTER_IN1, J5S: 40 press-fit holes,
+      1.475 mm finished, +/-0.05 mm".
+- [x] **Screw terminals instead of soldered wires** (v6 step 25): FILTER_IN1 and J5S are M3 press-fit terminals now, J5S
+      11.6 mm east of its old place. Lugs at most 6.6 mm wide; **insulate the lug at FILTER_IN1**, it is 0.7 mm from choke
+      CM1. J39-J42 stay soldered: a lug at J40 or J42 would touch the card's DC+ screw.
+- [x] **U29 / U30** (v6 step 22): the board has the pin pattern of the **B0512LS-1WR3**, not of the B0512S that was in the
+      list. The list is corrected (C2682419), the holes and outlines match its drawing, three small parts moved.
+- [x] **ISOPGND path from J38** (v6 step 23): 0.9 mm wide at its narrowest place before, 5.7 mm now.
+- [x] **Screw holes 3.2 mm** (v6 step 24) at H1-H4, PE1-PE8, PEC1 and PEC2; no track or via under the PEC1 screw any more.
 - [ ] **PEC2 lug:** 6 mm outer diameter at most (1.06 mm to the W1.1 pad after the move in step 18).
 - [ ] **Board ends against the end panels.** The board is 246.9 mm in 249 mm (measured; 250 mm stated): about
       1 mm at each end. The control end has isolated-side copper 0.55 mm inside the edge, so 1.6-2.1 mm from the
       earthed panel (rule 2.5 mm). Fit an insulating strip on the panel there, or pull that copper back (layout
       change).
-- [ ] **Mounting holes H1-H4: nylon or metal standoffs?** (12 mm long, see section 3.) With metal ones to the earthed floor, live copper is
-      0.8-1.5 mm away under the solder mask (H2 and H3: ISODC+ pour). Nylon needs no change; metal needs the
-      pours cut back (layout change).
+- [x] **Mounting holes H1-H4: metal or nylon standoffs** (v6 step 24): the live copper is cut back to 5.5 mm or more from
+      the hole centre, so metal ones are possible. Check at H1: pad 1 of J7S is 2.3 mm from the corner of a 6.4 mm hex
+      standoff; turn a flat towards it (2.7 mm) or use nylon there.
 - [ ] **Six body overlaps from the original placement:** U9 with C67 / C58, film capacitor C21 with C23 / C19,
       C24 with C13 / C23 (0.35-1.7 mm in the drawing). Compare with the built unit.
 
@@ -107,11 +106,18 @@ baseboard: v6 step 21, 2026-12-08).
 - [ ] **AMC1306M05 (U4-U6).** DigiKey 0 on 2026-12-05 (reels expected 2027-01-28); Mouser figures unclear. TI names
       AMC0306M05 as a drop-in replacement: not checked against the datasheet.
 - [ ] **ICE5AR0680AG (U18).** JLC had 3; DigiKey 1 178.
+- [ ] **Divider resistors: 1M, not 220k** (36 pieces, changed 2026-12-23). The built board has 220k on top and, from its
+      measured 16.86 counts/V, about 2.2k below: a ratio of 1 : 300. The new board has 10k below, and 1M gives the same
+      ratio. 220k with 10k would read full scale at about 220 V. Confirm the 2.2k on the built board (R in the feedback
+      of U1 / U2 / U7) with a meter.
 - [ ] **Stock on the order day:** `python3 fab/jlc_bom_check.py <boards>`.
+- [ ] **X2 capacitors C21 and C24:** the 6.8 uF type is 22 mm thick, the outline 20 mm; the discs C13, C19 and C23 stand
+      in the way. Buy a 20 mm type for these two, or bend the discs.
 
 ### Check in JLC's preview when ordering
 
-- [ ] **Rotation of every part, both sides** (292 parts; bottom-side sign unverified).
+- [ ] **Rotation of every part, both sides** (292 parts). The bottom-side formula was corrected on 2026-12-23; it has not been
+      through a real order. Look first at C15, C28, C137, C138, D5, D9, D10, D13, D15, Q13, U5, U18-U21, U25-U27, R87.
 
 ### Checked and fine (2026-12-05)
 
@@ -145,7 +151,7 @@ Decided:
 Follows from the measurements:
 
 - [ ] **Insulating sheet on the floor** (0.3-0.5 mm, with holes for the standoffs and earth screws): with 12 mm
-      standoffs C116 (isolated side, metal can) is 2.0 mm and U29 / U30 are 1.8 mm from the earthed floor.
+      standoffs C116 (isolated side, metal can) is 2.0 mm and U29 / U30 are 1.9 mm from the earthed floor.
 - [ ] **Insulating strip at the control end panel** (section 2).
 - [ ] **Front panel cut-out for the control card's Ethernet jack:** it overhangs the board end by about 4.9 mm
       and the panel is 1 mm away, so it reaches 3.8 mm into the 5.5 mm panel.
@@ -162,6 +168,15 @@ Follows from the measurements:
 
 ## 4. Not blocking the PCB orders (can be done while the boards are made)
 
+- [ ] **Control card sockets.** The baseboard gets female sockets at J11 / J12 (user 2026-12-23). The Ti135 card's own
+      J3 / J6 are drawn as female sockets too (efinix_soc_board/MECHANICAL.md): fit male headers there instead, or use
+      loose double-ended pin strips. The gap between the boards then changes from the 5.3 mm of the 3D model.
+- [ ] **From the design review, outside the boards:** an inlet fuse and a 275 VAC varistor; about 100k across the X
+      capacitors; a bleeder on each DC bus (for example 100k, 3 W or more); insulating press bars (G10); an insulating
+      sheet at the front panel by the DAB secondary card (its DC+ lug is about 1 mm from the panel).
+- [ ] **DAB cards stay charged** when they are pulled out: discharge the split capacitors before touching them.
+- [ ] **FPGA before power-up** (tz100_ac_psu): PWM Q7 is held low and sent to `pwm_q7_flywire`; the inverter current has
+      the wrong sign and the scale of a 0.5 mOhm shunt (2 mOhm is fitted); the output relay R79 is not driven.
 - [ ] Wiring: keep the cards' switch-node wires away from the voltage sense runs on the baseboard (strips
       x -15 ... 52, y -25 ... -5 and x -10 ... 110, y 2 ... 58, IPC frame); noise baseline of the first board in
       `~/dev/tz100_ac_psu/bringup/measurements/2026-12-08_noise/`.
@@ -169,7 +184,7 @@ Follows from the measurements:
 - [ ] Thermal pad: at least 4 kV and 3 W/m·K, covering the whole card face.
 - [ ] Heatsink drilling: four M2.5 threaded holes per card, 24 in total (positions in section 3).
 - [ ] EP7 gate transformer: bobbins and cores from Würth directly (not at DigiKey or Mouser); 12 to wind.
-- [ ] Würth 7462810 press-fit terminals: 44 (36 for 12 cards, 8 for the baseboard). DigiKey had 4 071 on
+- [ ] Würth 7462810 press-fit terminals: 46 (36 for 12 cards, 10 for the baseboard). DigiKey had 4 071 on
       2026-12-05; JLC has 4. Pressed in by hand: a press and a flat support are needed. Samtec SHF headers:
       DigiKey.
 - [ ] **Card ribbon cables: 6** (one per card, card J5 to baseboard J21-J26, 10-way, straight 1:1; the nets of all ten
@@ -177,10 +192,11 @@ Follows from the measurements:
       3D model's runs are about 30-65 mm. Not the -SR version (does not fit SHF). Wired straight, pin 1 to
       pin 1 (Samtec's drawing, read 2026-12-23).
 - [ ] DAB cards (user 2026-12-08: the split capacitors and the MID lead stay on the card; a placement trial on the
-      baseboard found no room): the transformer's MID fly lead is soldered into J4 (plated hole, 2.6 mm; no lug). Check that the
+      baseboard found no room): the transformer's MID fly lead is soldered into J4 (plated hole, 3.0 mm; no lug). Check that the
       lead fits the hole and that its solder joint clears the lugs on J1 and J2, about 6 mm away on either side.
 - [ ] DAB transformer place: the 3D model's assumed size overlaps the Inverter leg B card by about 6 mm.
 - [ ] Terminal, lug and wire ratings at 20 A; relay, shunt and choke dissipation.
-- [ ] B0512S minimum load; aux flyback winding design; U18 temperature.
+- [x] U29 / U30 minimum load: about 15 mA drawn, 8.4 mA needed (10 %).
+- [ ] Aux flyback winding design; U18 temperature.
 - [ ] Power-up plan: aux supply alone, logic rails, gate signals without bus voltage, double-pulse on one card,
       low voltage, full voltage.

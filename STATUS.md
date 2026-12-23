@@ -1,8 +1,34 @@
 # Status
 
-**v6 (power-card baseboard): fully routed and cleaned up for manufacturing (0 open, step 15); see the first entry below.**
+**v6 (power-card baseboard): fully routed and cleaned up for manufacturing (0 open, step 15); see the entry of 2026-12-01; changes after the design review in the first entry below.**
 
 Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see there; v5 step 13: PE6 / PE7 accepted as they are; v5 step 12: PE screw holes 3.0 mm; v5 step 11: cable ties removed, blade tabs for the DAB wires; v5 step 10: spare isolator U17 removed); 2026-11-18 (v5 step 9: aux flyback area placed; v5 step 8: aux flyback on the EEL19 with the SMD controller ICE5AR0680AG; v5 step 7: aux flyback controller ICE5AR0680BZS; v5 step 6: DC bus wire link past J11); 2026-11-17 (v5 step 5: card-area placement revision 2, routing open); 2026-11-15 (v5 steps 3–4: six layers, card area placed in three isolated domains, routing open); 2026-11-15 (BOM complete, REF3125 for REF3025); 2026-11-12 (v5 passives: JLC codes in fab/jlc_bom.csv); 2026-11-09 (v5 step 2: refdes AFE_OUT1, FILTER_IN1, FILTER_OUT1 so the GUI "Update PCB from Schematic" works); 2026-11-05 (v5 step 1: aux flyback + CTRL isolation in the schematic, board staged for the GUI layout); 2026-11-05 (v4 fix 16: pours without holes, KiCad clearances, domain DRC rules); 2026-11-01 (v4 fix 15: cable-tie anchors at 8 soldered lead pins; user confirmed IEC 61010-1 and the 5.0 / 2.5 mm spacing); 2026-10-31 (v4 fix 13/14 on branch `v4-terminals`: M4 terminals on 7 lead connections, insulation spacing P-I 5.0 mm / P,I-PE 2.5 mm; tools/v4/domain_gaps.py in check_all); 2026-10-30 (v4 fix 11/12: measurement filters from reports/noise, AMC1306M05 in the BOM); 2026-10-29: U8 → K7805-2000R3 with C93/C94, fix 10; user answers to the JLC questions recorded; v5 aux flyback planned, decisions taken except D4; board frozen, edited by tools/v4/fix_*.py)
+
+## 2026-12-23: fixes after the design review, v6 steps 22-26 (branch `review-fixes`, Claude Opus 5.6)
+
+Four reviewers went through both boards before the order. What was changed on the baseboard (scripts
+`tools/v6/v6_22_converters.py` ... `v6_26_values.py`, logs of 22-25 in `reports/v6/`):
+
+| Step | Change |
+|---|---|
+| 22 | U29 / U30: the board has the pin pattern of the B0512**LS**-1WR3. New footprint from its drawing (1.0 mm holes), part number corrected, C161, R55, C64, C71, C73 and C162 moved clear of the bodies |
+| 23 | ISOPGND from J38 to the capacitors: 5.7 mm at its narrowest, 0.9 mm before |
+| 24 | H1-H4, PE1-PE8, PEC1, PEC2: 3.2 mm holes, live copper cut back to 5.5 mm or more round H1-H4, signals moved from under the PEC1 screw. One more via in a pad (U15-5): 90 vias in pads now |
+| 25 | FILTER_IN1 and J5S are press-fit M3 terminals; J5S now at (10.6, -77.7). DC+ to J31-J33 8.0 mm (9.6), PGND to J32-J36 6.6 mm (7.5) |
+| 26 | Values: the 36 divider resistors 1M (91k), C5 and C17 4.7 uF. No copper change |
+
+- **Dividers.** The built board was populated by hand with 220k (user) and reads 16.86 counts/V, so its lower resistors
+  are about 2.2k: 1 : 300. The new board keeps its 10k and gets 1M: 16.55 counts/V, the same firmware scaling within 2 %.
+  Not 220k + 2.2k, because REF_1V65 comes from a 422R / 820R divider (279 Ohm): with 2.2k that would unbalance the
+  difference amplifiers by about 13 % instead of 3 %.
+- **Part lists** (table in `fab/README.md`): D11, D14, D15, C111 and C112 were sold out and have new codes; 470R 0.5 W,
+  AO3400A for the relays, 1 % for the REF_1V65 divider; `hand_fit.csv` agrees with the board again. `make_cpl.py` has the
+  right formula for the bottom side.
+- **Checks:** `tools/check_all.sh` passes (0 shorts, 0 open, 0 parity). `tools/v6/run_checks.py` runs the same steps five
+  at a time in about half a minute. The 3D model shows no new clash.
+- **Not changed, for information:** L-N gaps 1.25-1.30 mm on the mains side; a divider tap 0.22 mm from MDATA (R5) and
+  0.65 mm from PWM_G4 (R27); the sigma-delta lines have no reference plane under part of their length.
+- **Next:** review and merge, then the submodule, new order files, the open items of `ORDER_CHECKLIST.md`.
 
 ## Where the work stopped (2026-12-01): ready to order; v6 merged to `main`
 

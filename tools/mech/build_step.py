@@ -29,7 +29,7 @@ import kicad_step  # noqa: E402
 REPLACE = ("CP_Radial_D35.0mm", "C_Rect_L33.0mm", "C_Disc_D12.5mm", "Wuerth_REDCUBE-THR", "Converter_DCDC_RECOM",
            "PinHeader_2x19_P1.27mm", "PinHeader_2x03_P1.27mm")
 NO_BODY = ("Fiducial", "WireHole", "WirePigtail", "ClampHole", "CTRL_Winding_Leads")
-SCREW = "Terminal_D4.0mm_Drill3.0mm"         # H1-H4, PE1-PE8, PEC1-PEC2: M3 pan head on top, standoff below
+SCREW = "Terminal_D4.0mm_Drill3.2mm"         # H1-H4, PE1-PE8, PEC1-PEC2: M3 pan head on top, standoff below
 DISC_D = 8.0                                 # TDK CS45-E2GA222M-NKA (fab/hand_fit.csv)
 HEAD_D, STANDOFF_AF, STANDOFF_CLEAR = 6.0, 5.5, 7.0
 SKIP_BASE = ("U8", "J13", "J14")            # U8 is added leaning; J13 / J14: cable soldered from below, no headers (user, STATUS.md)

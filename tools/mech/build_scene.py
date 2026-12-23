@@ -56,12 +56,12 @@ EST = dict(
 H_EXTRA = {
     "CP_Radial_D35.0mm_P10.00mm_SnapIn_Proteus": (50.0, True), "C_Disc_D12.5mm_W5.0mm_P7.50mm": (12.0, True),
     "C_Rect_L33.0mm_W20.0mm_P27.50mm_MKS4": (39.5, True), "C_Rect_L33.0mm_W20.0mm_P27.50mm_MKS4_Proteus": (39.5, True),
-    "Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4": (10.2, False), "Converter_DCDC_RECOM_R-78E-0.5_THT_Proteus": (10.4, True),
+    "Converter_DCDC_B05xxLS-1WR3_SIP-4": (10.1, False), "Converter_DCDC_RECOM_R-78E-0.5_THT_Proteus": (10.4, True),
     "L_CommonMode_WE-CMBNC": (27.0, True), "Relay_SLA-12VDC-SL-A": (27.9, True),
     "R_Radial_Power_L13.0mm_W9.0mm_P5.00mm": (25.0, True), "Samtec_SHF-105-01-L-D-TH": (5.33, False),
     "Wuerth_REDCUBE-PressFit_7462810_M3": (7.0, False), "Wuerth_REDCUBE-THR_74650074_M4_PTH": (11.0, False),
     "PinHeader_2x19_P1.27mm_Vertical_Proteus": (CTRL_GAP, False), "PinHeader_2x03_P1.27mm_Vertical_Pins43-48": (CTRL_GAP, False),
-    "Terminal_D4.0mm_Drill3.0mm": (3.0, True), "Terminal_2x1_P5.00mm_D2.0mm_Drill1.4mm": (3.0, True),
+    "Terminal_D4.0mm_Drill3.2mm": (3.0, True), "Terminal_2x1_P5.00mm_D2.0mm_Drill1.4mm": (3.0, True),
     # card
     "C_2220_5750Metric": (2.5, False), "Infineon_PG-HDSOP-16_TOLT": (2.3, False), "SOIC-8_3.9x4.9mm_P1.27mm": (1.75, False),
     "Transformer_Wuerth_EP7_SMD_8": (9.5, True), "D_SOD-323": (1.1, False), "D_0603_1608Metric": (0.9, False),

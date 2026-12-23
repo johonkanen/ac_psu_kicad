@@ -16,7 +16,7 @@
 Order flow: `fab/make_fab.sh`, upload `fab/out/ac_psu_gerber.zip` (**6 layers, 1.6 mm, stack-up
 JLC06161H-3313**: 1 oz outer, 0.5 oz inner, as set in the board file since v5 step 3), then `fab/jlc_bom.csv` and `fab/jlc_cpl.csv` for assembly. **Check every rotation in
 JLC's placement preview**, both sides. The corrections in `make_cpl.py` are the usual KiCad →
-JLC values, and the bottom-side sign is not verified against a real order.
+JLC values and are not verified against a real order.
 
 Since v5 step 4 the board has **milled slots** (15, 1.2 mm wide, on Edge.Cuts) and **many bottom-side parts**
 in the card area (U19–U24, the difference amplifiers, U27, C137/C138, L2): order assembly for both sides.
@@ -49,19 +49,38 @@ inductance is measured.
 
 Order flow: `flock ~/.cache/ac_psu_heavy.lock fab/make_fab.sh` (plots with the zones refilled), upload
 `fab/out/ac_psu_gerber.zip`: **6 layers, 1.6 mm, stack-up JLC06161H-3313**, 1 oz outer / 0.5 oz inner, milled slots
-on Edge.Cuts, **"via in pad: yes, filled and capped"** for the 89 vias in SMD pads listed in `out/via_in_pad.txt`.
+on Edge.Cuts, **"via in pad: yes, filled and capped"** for the 90 vias in SMD pads listed in `out/via_in_pad.txt`.
 Assembly on **both sides**: `fab/jlc_bom.csv` + `fab/jlc_cpl.csv` (292 parts), **check every rotation in JLC's
-preview** (the bottom-side sign of the corrections in `make_cpl.py` is still unverified). Fiducials FID1-FID6
+preview** (the corrections in `make_cpl.py` have not been through a real order). Fiducials FID1-FID6
 (3 per side, board-only) are in the Gerbers and not in the BOM / CPL. The silkscreen is plotted with the solder mask
 subtracted (the 35 mm snap-in caps' polarity hatch runs over their pads in the footprint).
 
 v6 changes to the lists: the 2220 split capacitors C1/C35/C45-C50, the power stage Q1-Q12, the gate-card sockets
 J1-J8, the DAB tabs, the DC bus wire link BUSP/BUSN and INU_OUT2 / AFE_OUT1 are gone with the power stage (the
 half-bridge cards carry it). New JLC lines: C148-C159 100 nF 0603 (C14663, card header decoupling), C160-C163 1 uF
-50 V 0603 (C15849, B0512S in/out), D17 MM3Z5V1T1G (C75074), R257 390R 1206 (C4491, U6 VDD1 dropper), R258 33R 0603
+50 V 0603 (C15849, U29 / U30 in/out), D17 MM3Z5V1T1G (C75074), R257 390R 1206 (C4491, U6 VDD1 dropper), R258 33R 0603
 (C23140, INU_ADCLK). New hand-fit rows: J21-J26 Samtec SHF-105-01-L-D-TH (card control headers), J31-J38 Wuerth
-REDCUBE PressFit 7462810 M3 (card power terminals, pressed in), J5S / J39-J42 soldered wire pigtails, J7S on the
-REDCUBE THR row, U29 / U30 B0512S-1WR3 (THT on the bottom, JLC C3031179), W1 with T1.
+REDCUBE PressFit 7462810 M3 (card power terminals, pressed in; since step 25 also FILTER_IN1 and J5S), J39-J42 soldered
+wire pigtails, J7S / J10 REDCUBE THR M4, U29 / U30 B0512LS-1WR3 (THT on the bottom, JLC C2682419), W1 with T1.
+
+**Changes after the design review (2026-12-23, `jlc_stock_2026-12-23.json`):**
+
+| Ref | Was | Now | Why |
+|---|---|---|---|
+| 36 divider resistors (R2-R6, R11-R16, R27, R28, R35, R36, R41, R42, R60-R63, R65-R71, R80-R85, R95, R256) | 91k C2933767 | **1M 1 % 1206 C17927** | The built board has 220k (user 2026-12-23) and reads 16.86 counts/V, so its bottom resistors are 2.2k and its ratio is 1 : 300. 3 x 1M : 10k gives the same ratio (1 : 301), so the firmware scaling stays. With 91k : 10k the ADC reads full scale at about 93 V |
+| U29, U30 | B0512S-1WR3 | B0512LS-1WR3 C2682419 (hand-fit) | The board has the LS pin pattern; the S type does not fit |
+| R59, R75, R94 | 470R 0805 1/8 W C17710 | 470R 0805 0.5 W C441978 | 0.12-0.17 W in them |
+| Q13, Q14 | 2N7002 C8545 | AO3400A C20917 | Relay coils switched from 3.3 V logic; the 2N7002 may need 2.5 V just to start conducting. Same pins |
+| R30, R40 | 820R 5 % C54920831 | 820R 1 % C25135 | They set REF_1V65 |
+| C5 / C17 | 1 uF / 100 nF | 4.7 uF 10 V 0402 C23733 | U10 needs 2.2 uF at its output; AVDD of AD1 is its reference |
+| D11 | BAS16WSQ C2942457 (gone) | BAS16WS C2919740 | same diode |
+| D14, D15 | ES2DA C698723 (gone) | ES2D C382964 | same diode, SMA |
+| C111, C112 | 47 nF 1 kV C54916903 (gone) | 47 nF 630 V Murata C97970 | 71 % at 450 V |
+
+Rotation of the bottom-side parts: `make_cpl.py` now uses 180 - angle + correction, the formula of the KiCad plugin
+kicad-jlcpcb-tools; the packages of U18, U25 / U26 and R87 and the SMB diode D13 got their missing table entry. Parts with
+a polarity or pin 1 that change: C15, C28, C137, C138, D5, D9, D10, D13, D15, Q13, U5, U18-U21, U25-U27, R87. JLC's
+preview still decides.
 **Stock for 5 boards (2026-12-01, `jlc_stock_2026-12-01.json`):** every JLC BOM line in stock except AMC1306M05
 (U4-U6: 2 for 15, the user buys from Mouser/Digikey as before) and **ICE5AR0680AG (U18: 3 for 5; new shortage: buy
 from a distributor or order fewer boards)**. Hand-fit: FKK5R0020FE 0 at JLC (distributor, as planned). Rerun
@@ -72,7 +91,7 @@ The DC bus wire link section below is v5 history (removed in v6), and so is the 
 
 Open items that need a decision or a measurement by the user. Tick them off here.
 
-- [ ] **PE screws PE1–PE8 (M3 pan head on top, standoff below; v5 step 12).** All holes are 3.0 mm with 4.0 mm
+- [ ] **PE screws PE1–PE8 (M3 pan head on top, standoff below; v5 step 12).** All holes are 3.2 mm (since v6 step 24) with 4.0 mm
       pads; at PE1–PE5 and PE8 other copper is 2.5 mm from a 6.0 mm head and a 6.4 mm standoff. PE6 and PE7 stand between two Y
       capacitors 5.8 / 5.9 mm apart (drawn bodies): the 6.0 mm head touches them, accepted for now (user
       2026-11-19, v5 step 13). PE6's standoff reaches about 0.45 mm over the board edge. PE4: only 0.2 mm between the head and C24 / R10. Check with the real screws, standoffs
@@ -149,7 +168,7 @@ basic, C20526); Q16 MMBT3906LT1G (onsemi, C53444). Hand-fit (`hand_fit.csv`): T1
 W1 = its CTRL flying-lead holes), J13/J14 (1x2 header C32713268 + a double-insulated 2-wire cable),
 PEC1/PEC2 (PIN terminals, like PE1).
 
-Voltage margins at DC+ max 450 V (user, 2026-10-29): 91k divider chains 3 × 91k → 150 V per 200 V
+Voltage margins at DC+ max 450 V (user, 2026-10-29): divider chains 3 × 1M → 150 V per 200 V
 resistor (75 %); 2220 split capacitors 225 V on 450 V (50 %); C68 450 V on 500 V (90 %); the
 snap-in DC link capacitors are 450 V parts (user: OK).
 

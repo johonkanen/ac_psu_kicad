@@ -118,7 +118,7 @@ sh.text("v4: U8 K7805-2000R3 (Mornsun, 5 V / 2 A, 8-36 V in) instead of VXO7805-
         g(100), g(150))
 sh.text("C93 input 10u 50V (22u 50V not stocked in 1206/1210), C94 output 22u 10V, next to U8's pins (bottom side).",
         g(100), g(153))
-vref(sh, "REF2", g(160), g(110), "3V3_ISO", "ISOGND", "REF_1V65_ISO", ("C5", "1u"), ("C6", "1u"),
+vref(sh, "REF2", g(160), g(110), "3V3_ISO", "ISOGND", "REF_1V65_ISO", ("C5", "4.7u"), ("C6", "1u"),
      ("R32", "422R"), ("R40", "820R"), rcap=("C110", "100n"))
 
 sh.text("3V3 / 3v3 in the Proteus schematic = net VCC (VCC/VDD=POWER); 3V3_ISO is the isolated 3.3 V.",
