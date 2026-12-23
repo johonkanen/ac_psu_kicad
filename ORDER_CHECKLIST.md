@@ -7,38 +7,44 @@ settled and write the answer next to it. The full design review, with the measur
 Order files: `C:\dev\ac_psu_revb\half_bridge\` (card) and `C:\dev\ac_psu_revb\baseboard\`. The folder
 `C:\dev\ac_psu_revb\hb_card\` is an older copy: delete it.
 
-State on 2026-12-05: both boards routed, `tools/check_all.sh` passes on both, fab files current (card `a8930cb`,
+State: both boards routed, `tools/check_all.sh` passes on both, fab files current (card: 2026-12-23;
 baseboard: v6 step 21, 2026-12-08).
 
 ## 1. Half-bridge card (order 10-12 boards)
 
 ### Must be settled before the PCB order
 
-- [ ] **Copper build.** JLC confirms a 4-layer stack with 2 oz outer and 1 oz inner copper. Ask for the prepreg
-      thickness between layers 1-2 and 3-4: the bus voltage stands across it where DC+, SW and DC- copper overlap
-      (about 75 mm2 each); 0.2 mm is assumed.
-- [ ] **Press-fit holes.** JLC holds 1.475 +/- 0.05 mm finished on the 12 terminal holes (press-fit option or an
-      order remark). If not: the terminals are soldered.
-      The 12 holes are J1 (DC+), J2 (DC-) and J3 (SW); J4 is a soldered wire hole, not press-fit.
-- [ ] **DC+ path.** 5.0 mOhm, 2.0 W at 20 A DC on one 1 oz inner layer. The ripple current between the capacitor
-      bank and Q1 uses the same passage and is not calculated. Accept, or order 2 oz inner copper.
-- [ ] **Terminal pins on the heatsink side.** They stand 1.9 mm out, 2.55 mm from the earthed heatsink. Cut them or
-      cover them with the pad. If neither is acceptable, the terminals move to the other side (layout change).
-- [ ] **Via in pad.** 7 vias: order "filled and capped".
+- [ ] **Copper build.** Ask JLC: how thick is the prepreg between layers 1-2 and 3-4 with 2 oz outer and 1 oz inner
+      copper? The bus voltage stands across it where DC+, SW and DC- copper overlap (about 75 mm2 each); 0.2 mm is
+      assumed. JLC's page offers these copper weights and shows 0.21 mm for JLC04161H-7628, but drawn with 1 oz outer
+      copper only (2026-12-23).
+- [x] **Press-fit holes.** JLC lists +/- 0.05 mm for press-fit holes on multilayer ENIG boards when the holes are named
+      in the PCB remark (2026-12-23). Choose ENIG and write: "J1, J2, J3: 12 press-fit holes, 1.475 mm finished,
+      +/-0.05 mm". J4 is a soldered wire hole, not press-fit.
+- [ ] **DC+ path.** 5.0 mOhm, 2.0 W at 20 A DC on one 1 oz inner layer; about 0.1 W at the 5 A of 2 kW / 400 V. The
+      ripple current between the capacitor bank and Q1 uses the same passage and is not calculated. Accept (proposed
+      2026-12-23), or order 2 oz inner copper.
+- [ ] **Terminal pins on the heatsink side.** They stand 1.9 mm out, 2.55 mm from the earthed heatsink. Proposed
+      2026-12-23: cut them after pressing and cover them with the thermal pad. If that is not acceptable, the terminals
+      move to the other side (layout change).
+- [ ] **Via in pad.** 7 vias: order "filled and capped". JLC's page does not say whether it is offered on 4 layers: ask.
 
 ### Must be settled before the assembly order
 
-- [ ] **Q1 / Q2 (IMLT65R020M2H).** 24 needed for 12 cards, JLC had 7. DigiKey had 1 111 on 2026-12-05. Consign to
-      JLC, or have the cards built without Q1 / Q2 and solder them by hand.
-- [ ] **Bank capacitors C7-C9, C11-C13.** 72 needed. JLC: 0 under C2168251, 193 under C445674 (most likely the same
-      TDK part under its older code: not confirmed on TDK's site). DigiKey had 11 742. Choose: JLC C445674, or
-      hand-fit from DigiKey.
-- [ ] **Stock on the order day.** Rerun `python3 fab/bom.py` in the card repository after a new stock file.
+- [ ] **Q1 / Q2 (IMLT65R020M2H): buy 24 for 12 cards** at DigiKey (1 111 on 2026-12-05, 52 weeks lead time).
+      Hand-soldered (user 2026-12-23): JLC has 0, and they are not in the JLC files. Ask JLC to print no paste on Q1,
+      Q2 and T1. Proposed: solder two cards first and run the double-pulse test before the rest.
+- [x] **Bank capacitors C7-C9, C11-C13: fitted by JLC** (user 2026-12-23). C2168251: 500 in stock, 72 needed for 12
+      cards.
+- [ ] **Stock on the order day.** Order files regenerated 2026-12-23 (`fab/stock_2026-12-23.csv`); every other part JLC
+      fits has at least 700 in stock. If the order is much later: new stock file, `python3 fab/bom.py`,
+      `fab/make_fab.sh`.
+- [ ] **Two assembly orders**, standard and DAB (folders `standard` and `dab`). One unit needs 4 standard and 2 DAB cards.
 
 ### Check in JLC's preview when ordering
 
 - [ ] **Rotation of every part, both sides.** The bottom-side correction sign has never been checked on a real
-      order. Q1 / Q2 (TOLT) have no known correction: pin 1 (source) and the drain row must match the footprint.
+      order.
 
 ### Checked and fine (2026-12-05)
 
@@ -75,6 +81,14 @@ baseboard: v6 step 21, 2026-12-08).
 - [ ] **Via in pad.** 89 vias (30 of them in the DAB shunt's pads, v6 step 19): order "filled and capped". Stack JLC06161H-3313, 6 layers, 1.6 mm.
 - [ ] **Press-fit holes.** 32 holes (J31-J38, four each), 1.475 +/- 0.05 mm finished, ENIG: the same question to
       JLC as for the card. If not: the terminals are soldered.
+- [ ] **Screw terminals instead of soldered wires?** (user 2026-12-23; layout change, decide before the order.) Checked
+      with the M3 terminal 7462810 of J31-J38 and lugs of 6.6 mm outside diameter at most; DRC on a trial copy of the
+      board: no new errors, nothing unconnected.
+      - **FILTER_IN1: fits** in its present place. The lug is 0.7 mm from choke CM1 and 1.3 mm from C20: insulate it.
+      - **J5S: fits at (10.6, -77.7)**, 11.6 mm east of now, out from under the AFE choke. The SW_AFE_1 strip gets
+        longer; the DC+ / PGND lanes of AFE leg 1 narrow from 7.4-9.4 to 5.0-7.7 mm per layer over about 10 mm.
+      - **J39-J42: do not fit** as laid out. At J40 and J42 the lug would touch the screw of the card's J1 (DC+, about
+        400 V away), and 15V_ISO and the DAB shunt R64 are in the way of moving them. They stay soldered.
 - [ ] **PEC1 screw (control ground bond).** Its head sits over a signal track and its standoff over a via, under
       the solder mask. Fit an insulating washer under the head, or have the tracks re-routed (layout change).
 - [ ] **PEC2 lug:** 6 mm outer diameter at most (1.06 mm to the W1.1 pad after the move in step 18).
@@ -158,6 +172,10 @@ Follows from the measurements:
 - [ ] Würth 7462810 press-fit terminals: 44 (36 for 12 cards, 8 for the baseboard). DigiKey had 4 071 on
       2026-12-05; JLC has 4. Pressed in by hand: a press and a flat support are needed. Samtec SHF headers:
       DigiKey.
+- [ ] **Card ribbon cables: 6** (one per card, card J5 to baseboard J21-J26, 10-way, straight 1:1; the nets of all ten
+      pins agree on both boards, checked 2026-12-23). Samtec FFSD-05-D-04.00-01-N: socket on both ends, 101.6 mm; the
+      3D model's runs are about 30-65 mm. Not the -SR version (does not fit SHF). Wired straight, pin 1 to
+      pin 1 (Samtec's drawing, read 2026-12-23).
 - [ ] DAB cards (user 2026-12-08: the split capacitors and the MID lead stay on the card; a placement trial on the
       baseboard found no room): the transformer's MID fly lead is soldered into J4 (plated hole, 2.6 mm; no lug). Check that the
       lead fits the hole and that its solder joint clears the lugs on J1 and J2, about 6 mm away on either side.
