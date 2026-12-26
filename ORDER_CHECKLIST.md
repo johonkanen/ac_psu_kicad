@@ -16,6 +16,10 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 26; card:
 
 ### Must be settled before the PCB order
 
+- [ ] **T1 bobbins confirmed before ordering the cards:** the bobbins in hand, or a drawing that matches the footprint (EP7 SMD, 8
+      terminals, 2.5 mm pitch, 8.1 mm between the centres of the two pad rows). The card is drawn for Wuerth 070-7148; no
+      distributor stock found on 2026-12-26: ask Wuerth for about 20. TDK B65840N1106T001 (in stock at DigiKey) does not fit this
+      footprint: 6 terminals, pad rows 11.5 mm apart.
 - [ ] **Copper build.** Ask JLC: how thick is the prepreg between layers 1-2 and 3-4 with 2 oz outer and 1 oz inner
       copper? The bus voltage stands across it where DC+, SW and DC- copper overlap (about 75 mm2 each); 0.2 mm is
       assumed. JLC's page offers these copper weights and shows 0.21 mm for JLC04161H-7628, but drawn with 1 oz outer
@@ -202,7 +206,8 @@ Follows from the measurements:
 - [ ] Clamp hardware for the cards: press bar, spacers, spring washers (concept only).
 - [ ] Thermal pad: at least 4 kV and 3 W/m·K, covering the whole card face.
 - [ ] Heatsink drilling: four M2.5 threaded holes per card, 24 in total (positions in section 3).
-- [ ] EP7 gate transformer: bobbins and cores from Würth directly (not at DigiKey or Mouser); 12 to wind.
+- [ ] **EP7 gate transformer T1, cores:** TDK B65839A0000R087 (N87, no air gap, AL 1100 nH, one order unit = a set of 2 halves).
+      DigiKey 3 915 on 2026-12-26. 12 to wind; buy about 20 sets. Bobbins: section 1.
 - [ ] Würth 7462810 press-fit terminals: 46 (36 for 12 cards, 10 for the baseboard). DigiKey had 4 071 on
       2026-12-05; JLC has 4. Pressed in by hand: a press and a flat support are needed. Samtec SHF headers:
       DigiKey.
