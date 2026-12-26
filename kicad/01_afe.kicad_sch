@@ -5135,7 +5135,7 @@
 				)
 			)
 		)
-		(property "Value" "8.2k"
+		(property "Value" "820R"
 			(at 246.38 109.22 90)
 			(effects
 				(font
@@ -6287,7 +6287,7 @@
 				)
 			)
 		)
-		(property "Value" "8.2k"
+		(property "Value" "820R"
 			(at 345.44 154.94 90)
 			(effects
 				(font
@@ -6623,7 +6623,7 @@
 			)
 		)
 	)
-	(text "v4: R7 10k (v3 1k: + leg unmatched, common-mode gain ~0.033 - ADA3 was FILTER_INPUT vs GND); C95-C98 1n C0G across the 10k legs (15.9 kHz, tap-node HF filter); R18/R9 8.2k (v3 100R) with C88/C89 4.7n -> 4.1 kHz."
+	(text "v4: R7 10k (v3 1k: + leg unmatched, common-mode gain ~0.033 - ADA3 was FILTER_INPUT vs GND); C95-C98 1n C0G across the 10k legs (15.9 kHz, tap-node HF filter); R18/R9 820R (v3 100R) with C88/C89 47n -> 4.1 kHz."
 		(exclude_from_sim no)
 		(at 193.04 129.54 0)
 		(effects

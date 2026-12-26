@@ -25,17 +25,17 @@ NAME = {"pri": ("ADA1 DC+", "ADA2 mains", "ADA3 AFE filter"), "iso": ("ISOADA3 I
 ISO_GAIN = 10e3 / 25e3 * 2.49     # 8.2k + 6.8k over 10k, isolation amplifier, difference amplifier
 # common mode: which nodes move together, and the channel that measures the difference
 CM = {"pri": {"mains": ("ac1", "ac2"), "filter": ("lem", "fil")}, "iso": {"filter": ("lem", "fil"), "output": ("ac1", "ac2")}}
-VARIANTS = {"1M : 10k": (1e6, 10e3, None), "1M : 10k, 1.8 V ref": (1e6, 10e3, 1.8), "220k : 2.2k": (220e3, 2.2e3, None),
-            "91k : 10k": (91e3, 10e3, None)}
+# top, bottom resistors; True: the reference before v6 step 27, 2.5 V through 422R / 820R
+VARIANTS = {"as drawn": (1e6, 10e3, False), "1M, 2.5 V divider": (1e6, 10e3, True), "220k:2k2, 2.5 V div": (220e3, 2.2e3, True),
+            "91k : 10k": (91e3, 10e3, False)}
 
 
-def deck(side, var="1M : 10k", **kw):
+def deck(side, var="as drawn", **kw):
     d = c.Deck(side, **kw)
-    top, leg, ref = VARIANTS[var]
+    top, leg, old = VARIANTS[var]
     d.set_top(top, leg)
-    if ref:                       # a 1.8 V reference straight on REF_1V65: R19 / R32 0R, R30 / R40 stay as its load
-        d.parts["R19" if side == "pri" else "R32"] = 0.2
-        d.x = [l.replace("0 2.5", f"0 {ref}") if l.startswith("Vref") else l for l in d.x]
+    if old:
+        d.set_ref(2.5, 422)
     return d
 
 
@@ -98,7 +98,7 @@ def freq():
     dm = {"pri": [("dcp", 0), ("ac2", 1), ("lem", 2)], "iso": [("dcp", 0), ("lem", 1), ("ac1", 2)]}
     fr = np.logspace(1, 6, 61)
     keep = {}
-    for var, sc in (("1M : 10k", 0), ("1M : 10k", 1), ("1M : 10k", 2), ("220k : 2.2k", 1)):
+    for var, sc in (("as drawn", 0), ("as drawn", 1), ("as drawn", 2), ("220k:2k2, 2.5 V div", 1)):
         for side in ("pri", "iso"):
             d = deck(side, var, scale=sc)
             r = ac(f"freq_{side}", d, [{s: 1} for s, _ in dm[side]], [50, F1, F2] + list(fr))[0]
@@ -109,7 +109,7 @@ def freq():
                 f3 = np.interp(-0.7071, -h[3:], fr)
                 ph = np.degrees(np.angle(r[ci, 0, ch]))
                 ph = (ph + 90) % 180 - 90
-                L.append(f"  {var:12s} strays x{sc}  {NAME[side][ch]:24s} {f3 / 1e3:5.2f} kHz  {-ph:5.2f} deg = {-ph / 360 / 50 * 1e6:4.0f} us   "
+                L.append(f"  {var:20s} strays x{sc}  {NAME[side][ch]:24s} {f3 / 1e3:5.2f} kHz  {-ph:5.2f} deg = {-ph / 360 / 50 * 1e6:4.0f} us   "
                          f"40 kHz {20 * np.log10(h[1]):6.1f} dB  150 kHz {20 * np.log10(h[2]):6.1f} dB")
     np.savez(os.path.join(c.BUILD, "freq.npz"), f=fr, **{f"{v}|{s}|{a}|{ch}": h for (v, s, a, ch), h in keep.items()})
     return L
@@ -147,7 +147,7 @@ def cm():
          "nominal, then the 95 % and largest of 200 boards (R 1 %, C 5 %, uniform)", ""]
     jobs = [(s, v, 1, 0, 0) for v in VARIANTS for s in ("pri", "iso")]
     jobs += [(s, v, 1, 40, k + 1) for v in list(VARIANTS)[:3] for s in ("pri", "iso") for k in range(5)]
-    jobs += [(s, "1M : 10k", x, 0, 0) for x in (0, 2) for s in ("pri", "iso")]
+    jobs += [(s, "as drawn", x, 0, 0) for x in (0, 2) for s in ("pri", "iso")]
     with ProcessPoolExecutor(3) as ex:
         res = dict(zip(jobs, ex.map(cm_job, jobs)))
     for side in ("pri", "iso"):
@@ -163,7 +163,7 @@ def cm():
                         q = np.percentile(m, 95, axis=0)
                         t += "   | 200 boards 95 % / max: " + "  ".join(f"{a:.3g} / {b:.3g}" for a, b in zip(q, m.max(axis=0)))
                     L.append(t)
-                s0, s2 = (res[side, "1M : 10k", x, 0, 0][0, gi, 1, ch] * 100 for x in (0, 2))
+                s0, s2 = (res[side, "as drawn", x, 0, 0][0, gi, 1, ch] * 100 for x in (0, 2))
                 L.append(f"    {'':20s} 40 kHz without strays {s0:.3f}, with doubled strays {s2:.3f}")
     return L
 
@@ -171,7 +171,7 @@ def cm():
 def offset():
     L = ["DC accuracy over 200 boards: R 1 % (0.1 % where fitted), op-amp offset within its maximum, reference 0.2 %",
          "zero: reading at 0 V; gain error of the reading; both before any calibration", ""]
-    for var in ("1M : 10k", "220k : 2.2k"):
+    for var in ("as drawn", "220k:2k2, 2.5 V div"):
         for side in ("pri", "iso"):
             d = deck(side, var, scale=0)
             rnd = random.Random(7)
@@ -180,8 +180,8 @@ def offset():
             vos = [l.split()[0] for l in d.x if l.startswith("Vos")]
             for a in tolerance(side, 200, 11, d):
                 ctl += [f"alter {n} = {v:.6g}" for n, v in a.items() if n[0] == "R"]
-                ctl += [f"alter {v} dc = {rnd.uniform(-1, 1) * (0.5e-3 if 'U1' == v[3:5] and v[5:6] in 'ab' or 'U7' in v or 'U2' in v and v[5:6].isdigit() else 3e-3):.4g}" for v in vos]
-                ctl += [f"alter vref dc = {2.5 * (1 + rnd.uniform(-1, 1) * 0.002):.6g}"]
+                ctl += [f"alter {v} dc = {rnd.uniform(-1, 1) * (0.5e-3 if v[3:].rstrip('ab') in ('U1', 'U7', 'U25', 'U26') else 3e-3):.4g}" for v in vos]
+                ctl += [f"alter vref dc = {d.vref * (1 + rnd.uniform(-1, 1) * 0.002):.6g}"]
                 for x in (0, 1):
                     ctl += [f"alter v_{s} dc = {(20 if s == 'dcp' else 0) + 200 * x}" for s in sig] + ["op"]
                     ctl += [f"let r{i} = v({o})\nprint r{i}" for i, o in enumerate(OUT[side])]
@@ -190,7 +190,7 @@ def offset():
             for ch in range(3):
                 g = np.abs(r[ch, :, 1] - r[ch, :, 0]) / 200
                 z0 = np.abs(r[ch, :, 0]) - (20 * g if ch == 0 else np.median(np.abs(r[ch, :, 0])))
-                L.append(f"  {var:12s} {NAME[side][ch]:24s} zero {np.percentile(np.abs(z0), 95):5.2f} V (95 %), {np.abs(z0).max():5.2f} V (max)   "
+                L.append(f"  {var:20s} {NAME[side][ch]:24s} zero {np.percentile(np.abs(z0), 95):5.2f} V (95 %), {np.abs(z0).max():5.2f} V (max)   "
                          f"gain {np.percentile(np.abs(g / np.median(g) - 1), 95) * 100:4.2f} % (95 %), {np.abs(g / np.median(g) - 1).max() * 100:4.2f} % (max)")
     return L
 
@@ -211,7 +211,7 @@ def aggressor(net):
 
 def pickup():
     L = ["Pickup through the board's stray capacitances: amplitude of the reading's error in V", ""]
-    for var in ("1M : 10k", "220k : 2.2k"):
+    for var in ("as drawn", "220k:2k2, 2.5 V div"):
         for side in ("pri", "iso"):
             d = deck(side, var)
             ag = [(net, node, *aggressor(net)) for net, node in d.aggr.items() if aggressor(net)]
@@ -255,7 +255,7 @@ def tran_job(a):
 def tran():
     L = ["Everything switching at once: the measured nodes jump 0-400 V together at 40 kHz (10 ns edges, 40 % duty), DC link",
          "ripple 10 Vpp at 150 kHz, every gate, clock and data signal. The true difference voltages are 0.", ""]
-    jobs = [(s, v, 1) for v in ("1M : 10k", "1M : 10k, 1.8 V ref", "220k : 2.2k") for s in ("pri", "iso")] + [("pri", "1M : 10k", 2)]
+    jobs = [(s, v, 1) for v in ("as drawn", "1M, 2.5 V divider", "220k:2k2, 2.5 V div") for s in ("pri", "iso")] + [("pri", "as drawn", 2)]
     with ProcessPoolExecutor(4) as ex:
         res = dict(zip(jobs, ex.map(tran_job, jobs)))
     z = {}
@@ -278,10 +278,12 @@ def mux():
          "All eight positions in turn; Y4, Y6, Y7 and Y2 open, Y5 grounded. ADA1 = 400 V, ADA2 = ADA3 = 0 V true.", ""]
     val, pins, _ = c.netlist()
     pos = {"Y0": "nada2", "Y1": "nada1", "Y2": None, "Y3": "nada3", "Y4": None, "Y5": "0", "Y6": None, "Y7": None}
+    old = {"R18": 8200, "R9": 8200, "R39": 8200, "C88": 4.7e-9, "C89": 4.7e-9, "C42": 10e-9}
+    three = ("Y0", "Y1", "Y3")
     for label, step, only, change in (("2.1 us a position (FPGA default)", 2.1e-6, None, {}), ("1.17 us a position (as measured 2026-12-08)", 1.17e-6, None, {}),
-                                      ("2.1 us, only Y0, Y1, Y3 scanned", 2.1e-6, ("Y0", "Y1", "Y3"), {}),
-                                      ("2.1 us, 820R + 47 nF (ADA1 100 nF) after the op-amps", 2.1e-6, None, {"R18": 820, "R9": 820, "R39": 820, "C88": 47e-9, "C89": 47e-9, "C42": 100e-9}),
-                                      ("the same at 1.17 us", 1.17e-6, None, {"R18": 820, "R9": 820, "R39": 820, "C88": 47e-9, "C89": 47e-9, "C42": 100e-9})):
+                                      ("2.1 us, only Y0, Y1, Y3 scanned", 2.1e-6, three, {}),
+                                      ("2.1 us, 8.2k + 4.7 nF (ADA1 10 nF), before step 27", 2.1e-6, None, old),
+                                      ("the same at 1.17 us", 1.17e-6, None, old), ("the same at 2.1 us, only Y0, Y1, Y3", 2.1e-6, three, old)):
         d = deck("pri", scale=0)
         d.parts.update(change)
         seq = [p for p in pos if only is None or p in only]
@@ -359,10 +361,10 @@ quit
 def first_board():
     L = ["The first board (Proteus layout, 220k : 2.2k, no capacitors at the op-amps) against the measurement of 2026-12-08",
          "(vac_in's readings moved +-19 V over the DAB's 150 kHz period, vfilt_in's +-2.4 V, vdc_in's +-0.5 V)", ""]
-    d = deck("pri", "220k : 2.2k", strays="strays_first_board.csv")
+    d = deck("pri", "220k:2k2, 2.5 V div", strays="strays_first_board.csv")
     for r in ("C95", "C96", "C97", "C98", "C99", "C100", "C109"):
         d.parts[r] = 1e-18
-    new = deck("pri", "1M : 10k")
+    new = deck("pri", "as drawn")
     for lab, r18, c88 in (("100R + 1 nF after the op-amps", 100.0, 1e-9), ("8.2k + 1 nF after the op-amps", 8200.0, 1e-9)):
         d.parts.update(R18=r18, R9=r18, C88=c88, C89=c88, C42=1e-9)
         for what, src in (("DC link ripple 1 V amplitude", {"dcp": 1}), ("mains nodes 1 V common mode", {"ac1": 1, "ac2": 1}), ("filter nodes 1 V common mode", {"lem": 1, "fil": 1}),

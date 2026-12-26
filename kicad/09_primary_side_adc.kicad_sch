@@ -2908,8 +2908,8 @@
 				)
 			)
 		)
-		(property "Value" "4.7n C0G"
-			(at 27.26 133.35 0)
+		(property "Value" "47n"
+			(at 24.51 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3082,8 +3082,8 @@
 				)
 			)
 		)
-		(property "Value" "4.7n C0G"
-			(at 39.96 133.35 0)
+		(property "Value" "47n"
+			(at 37.21 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3239,7 +3239,7 @@
 			)
 		)
 	)
-	(text "v4: C88/C89 4.7n C0G (0402) with R18/R9 8.2k filter ADA2/ADA3 at 4.1 kHz; placed next to U11."
+	(text "v6: C88/C89 47n with R18/R9 820R filter ADA2/ADA3 at 4.1 kHz; low resistance for the charge U11 carries between channels."
 		(exclude_from_sim no)
 		(at 12.7 144.78 0)
 		(effects

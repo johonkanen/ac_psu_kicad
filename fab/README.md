@@ -10,6 +10,7 @@
 | `make_cpl.py` | KiCad position CSV → JLC CPL, with per-package rotation corrections |
 | `jlc_bom_check.py` | Checks every JLC code (BOM and hand-fit list) for stock against the number of boards: `python3 fab/jlc_bom_check.py 5` |
 | `jlc_stock_2026-12-01.json` | v6 stock check for 5 boards (see the v6 section) |
+| `jlc_stock_2026-12-26.json` | stock check for 5 boards after v6 step 27: short are AMC1306M05 (0 for 15) and ICE5AR0680AG (3 for 5) |
 | `jlc_stock_2026-11-15.json` | Result of the v5 stock check for 5 boards: every BOM line in stock except AMC1306M05 (2 for 15; the user buys the rest from Mouser/Digikey). Tight: IPD95R450P7 (18). Hand-fit codes incl. the snap-in and X2 capacitors. Older files: the checks before later BOM changes |
 | `jlc_stock_search.py`, `jlc_stock_2026-10-22.json` | The first search (2026-10-22) that found the codes, kept for reference |
 
@@ -71,7 +72,7 @@ wire pigtails, J7S / J10 REDCUBE THR M4, U29 / U30 B0512LS-1WR3 (THT on the bott
 | U29, U30 | B0512S-1WR3 | B0512LS-1WR3 C2682419 (hand-fit) | The board has the LS pin pattern; the S type does not fit |
 | R59, R75, R94 | 470R 0805 1/8 W C17710 | 470R 0805 0.5 W C441978 | 0.12-0.17 W in them |
 | Q13, Q14 | 2N7002 C8545 | AO3400A C20917 | Relay coils switched from 3.3 V logic; the 2N7002 may need 2.5 V just to start conducting. Same pins |
-| R30, R40 | 820R 5 % C54920831 | 820R 1 % C25135 | They set REF_1V65 |
+| R30, R40 | 820R 5 % C54920831 | 820R 1 % C25135 | They set REF_1V65 (since v6 step 27: the load of the REF3318) |
 | C5 / C17 | 1 uF / 100 nF | 4.7 uF 10 V 0402 C23733 | U10 needs 2.2 uF at its output; AVDD of AD1 is its reference |
 | D11 | BAS16WSQ C2942457 (gone) | BAS16WS C2919740 | same diode |
 | D14, D15 | ES2DA C698723 (gone) | ES2D C382964 | same diode, SMA |
@@ -124,15 +125,15 @@ Open items that need a decision or a measurement by the user. Tick them off here
 | U13, U15 | Si8661BD-B-IS (2 in stock) | Chipanalog CA-IS3761LW (C528659) | Same 16-pin assignment (VDD 1/16, GND 8/9, 5 forward channels on pins 2–6 → 15–11, reverse channel 10 → 7), default output low (L = Si866x "B"), 5 kVrms wide body. U17 (spare, not fitted) is not in the BOM. |
 | U16 | Si8660BD-B-IS (6 in stock) | TI ISO7760FDWR (C2878538) | Same 16-pin assignment (VCC1 1 / VCC2 16, GND1 8 / GND2 9, INA–INF 2–7 → OUTA–OUTF 15–10), "F" = default output low like Si8660 "B" (PWM gate signals stay off on power loss), 2.25–5.5 V, 5 kVrms reinforced, wide SOIC-16. |
 | U1, U7 | OPA2353EA (16 in stock) | TI OPA2350EA/2K5 (C115876) | Same family and VSSOP-8 pinout, rail-to-rail in/out, 2.7–5.5 V (3.3 V here), 38 MHz vs 44 MHz GBW: plenty for the 50 Hz voltage measurements. Cheaper fallback: TLV9062IDGKR (C398356, 10 MHz). |
-| REF1, REF2 | REF3025AIDBZR (0 stock 2026-11-12) | **TI REF3125AIDBZR (C33297)**, 2026-11-15 | Same SOT-23-3 (DBZ) pinout: 1 IN, 2 OUT, 3 GND (REF30 and REF31 data sheets, Table 5-1). Stable with any capacitive load (C40/C6 1 µF stay), sources 10 mA (the 422R + 820R divider draws 2 mA), dropout 5–50 mV from 3.3 V, 0.2 % initial, 20 ppm/°C (better drift than the REF3025). Iq 115 µA max instead of 50 µA. |
+| REF1, REF2 | REF3025AIDBZR (2.5 V) | **TI REF3318AIDBZR (C115877)**, v6 step 27 (2026-12-26) | 1.8 V, straight on REF_1V65 / REF_1V65_ISO. Same SOT-23-3 (DBZ) pinout: 1 IN, 2 OUT, 3 GND. Output capacitor 0.1-10 uF (C40 / C6 1 uF + 100 nF), sources and sinks 5 mA. |
 | AD1 | ADS7056IRUGR | bought by the user, not in the JLC BOM (`hand_fit.csv`) | Consign the parts to JLC (X2QFN-8, 0.5 mm pitch) rather than hand-solder. |
 | R7 | 1k | **10k** (C25744), v4 fix 11 | U1B's + leg is now matched to its 10k feedback. With 1k, ADA3 measured about 0.0366·V(FILTER_INPUT) − 0.0038·V(LEMOUT) against GND: a common-mode gain of ≈ 0.033. Now it measures 0.0366 × (LEMOUT − FILTER_INPUT) around 1.65 V, so **the firmware scaling of ADA3 changes**. |
-| R18, R9 | 100R | 8.2k (C25924), v4 fix 11 | With C88/C89 4.7 nF C0G (C1518204): 4.1 kHz output filter on ADA2/ADA3. |
-| C42, C2 | 1n | 10 nF C0G (C22400107), v4 fix 11 | With R39/R77 8.2k: 1.9 kHz DC-link filters (ADA1 = DC+, ISOADA3 = ISODC+). |
+| R18, R9 | 100R | 820R (C25135), v6 step 27 (8.2k in v4) | With C88/C89 47 nF X7R (C106260): 4.1 kHz output filter on ADA2/ADA3, low resistance for the multiplexer U11. |
+| C42 / C2 | 1n | 100 nF (C1525), v6 step 27 / 10 nF C0G (C22400107) | With R39 820R / R77 8.2k: 1.9 kHz DC-link filters (ADA1 = DC+, ISOADA3 = ISODC+). |
 | C95–C106 | (new, v4 fix 11) | 1 nF C0G 0402 (C307441) | Across every 10k leg of the six difference amplifiers (15.9 kHz): tap-node filter (reports/noise finding 1). |
 | C107, C108 | (new, v4 fix 11) | 4.7 nF C0G 0402 (C1518204) | ISOADA1/ISOADA2 at R54/R56 8.2k: 4.1 kHz. The control card's ADC sees an 8.2 kΩ ∥ 4.7 nF source on ISOADA1–3 (ISOADA3: 8.2k ∥ 10 nF). |
-| C109, C110 | (new, v4 fix 11) | 100 nF 0402 (C1525) | Decoupling REF_1V65 / REF_1V65_ISO (279 Ω source, 28 µs). |
-| R19, R32 | 420R | 422R (C67237) | v4 fix 9 changed the design value too: 1.6506 V instead of 1.6532 V. |
+| C109, C110 | (new, v4 fix 11) | 100 nF 0402 (C1525) | Decoupling REF_1V65 / REF_1V65_ISO (at the reference output since v6 step 27). |
+| R19, R32 | 420R | 0R (C17168), v6 step 27 | The reference drives the node directly; R30 / R40 820R must stay fitted as its load. |
 | R87 | RESISTOR_ARRAY (no value in the Proteus data) | 4 × 33R convex 4D02 (C25501) | 33R confirmed by the user (SPI series termination). |
 | C67 | 100u (now drawn as a ceramic, v4 fix 7) | Murata GRM31CR61A107MEA8L 10 V X5R (C883598) | |
 | C1, C35, C45–C50 | 2.2u 2220 | TDK C5750X6S2W225KT000N 450 V X6S (C445674) | Each sees half the DC link: 225 V at DC+ max 450 V (50 %); the earlier 250 V part had 90 %. |

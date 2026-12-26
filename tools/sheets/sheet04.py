@@ -46,8 +46,8 @@ sh.text("Measurement connections (0 R)", g(26), g(122))
 
 # DC-link voltage measurement amplifiers
 r = diff_amp(sh, g(150), g(24), 1, ["R41", "R27", "R35"], ["R42", "R28", "R36"], ("R37", "10k"), None,
-             ("R38", "10k"), ("R39", "8.2k"), "ADA1", opamp=("TLV316IDBVR", "U14"), pins=(3, 4, 1),
-             ref_power="GND", out_cap=("C42", "10n C0G", "GND"), top_power=("DC+", "PGND"),
+             ("R38", "10k"), ("R39", "820R"), "ADA1", opamp=("TLV316IDBVR", "U14"), pins=(3, 4, 1),
+             ref_power="GND", out_cap=("C42", "100n", "GND"), top_power=("DC+", "PGND"),
              par_caps=("C99", "C100", "1n C0G"))
 u = r["u"]
 sh.wire(u.pin(5), up(u.pin(5), 2)); power_at(sh, "VCC", up(u.pin(5), 2), "up")
@@ -61,7 +61,7 @@ u = r["u"]
 sh.wire(u.pin(5), up(u.pin(5), 2)); power_at(sh, "3V3_ISO", up(u.pin(5), 2), "up")
 sh.wire(u.pin(2), down(u.pin(2), 2)); power_at(sh, "ISOGND", down(u.pin(2), 2), "down")
 sh.text("U2: (ISODC+ - ISOPGND) / 3 x 1M, output -> ISOADA3 (J11).", g(144), g(84) + g(56))
-sh.text("v4: C99-C102 1n C0G across the 10k legs (15.9 kHz); C42/C2 10n (v3 1n) -> 8.2k/10n = 1.9 kHz DC-link filters.",
+sh.text("v4: C99-C102 1n C0G across the 10k legs (15.9 kHz); R39/C42 820R/100n and R77/C2 8.2k/10n = 1.9 kHz DC-link filters.",
         g(144), g(84) + g(60))
 
 # decoupling

@@ -118,6 +118,16 @@ value,R95,,91K,1M,v6,"v6 step 26: 3 x 1M : 10k = 1 : 300 as on the built board (
 value,R256,,91K,1M,v6,"v6 step 26: 3 x 1M : 10k = 1 : 300 as on the built board (3 x 220k fitted there, user 2026-12-23); with 91k the 14-bit ADC reads full scale at about 93 V"
 value,C5,,1u,4.7u,v6,v6 step 26: 3V3_ISO regulator U10 needs 2.2 uF at least
 value,C17,,100n,4.7u,v6,"v6 step 26: AVDD of AD1 is its reference, 3.3 uF recommended"
+value,REF1,,REF3025,REF3318,v6,v6 step 27: 1.8 V straight from the reference; the 2.5 V divider (279 Ohm) moved with the bridges' common mode
+value,REF2,,REF3025,REF3318,v6,v6 step 27: 1.8 V straight from the reference; the 2.5 V divider (279 Ohm) moved with the bridges' common mode
+value,R19,,422R,0R,v6,v6 step 27: 1.8 V straight from the reference; the 2.5 V divider (279 Ohm) moved with the bridges' common mode
+value,R32,,422R,0R,v6,v6 step 27: 1.8 V straight from the reference; the 2.5 V divider (279 Ohm) moved with the bridges' common mode
+value,R18,,8.2k,820R,v6,v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance
+value,R9,,8.2k,820R,v6,v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance
+value,R39,,8.2k,820R,v6,v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance
+value,C88,,4.7n C0G,47n,v6,v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance
+value,C89,,4.7n C0G,47n,v6,v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance
+value,C42,,10n C0G,100n,v6,v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance
 part,J21,,,ac_psu:Samtec_SHF-105-01-L-D-TH,v6,"CTRL header of the AFE leg 1 card: Samtec SHF-105-01-L-D-TH, ribbon 1:1"
 value,J21,,,CTRL AFE leg 1,v6,
 part,J31,,,ac_psu:Wuerth_REDCUBE-PressFit_7462810_M3,v6,"DC+ terminal of the AFE leg 1 card: Wuerth 7462810, M3 press-fit"

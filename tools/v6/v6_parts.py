@@ -144,7 +144,16 @@ VALUE = {p[0]: p[3] for p in PARTS}
 # step 26 (design review 2026-12-23): values of kept parts, ref -> (old, new, note)
 DIVIDERS = ("R2 R3 R4 R5 R6 R11 R12 R13 R14 R15 R16 R27 R28 R35 R36 R41 R42 R60 R61 R62 R63 R65 R66 R67 R68 R69 R70 R71 "
             "R80 R81 R82 R83 R84 R85 R95 R256").split()
-VALUES = {**{r: ("91K", "1M", "v6 step 26: 3 x 1M : 10k = 1 : 300 as on the built board (3 x 220k fitted there, user 2026-12-23); "
+VALUES_26 = {**{r: ("91K", "1M", "v6 step 26: 3 x 1M : 10k = 1 : 300 as on the built board (3 x 220k fitted there, user 2026-12-23); "
                               "with 91k the 14-bit ADC reads full scale at about 93 V") for r in DIVIDERS},
           "C5": ("1u", "4.7u", "v6 step 26: 3V3_ISO regulator U10 needs 2.2 uF at least"),
           "C17": ("100n", "4.7u", "v6 step 26: AVDD of AD1 is its reference, 3.3 uF recommended")}
+# step 27 (user 2026-12-26, sim/measurement/README.md): a reference that holds REF_1V65 / REF_1V65_ISO itself (1.8 V, the
+# nets keep their names), and less source resistance at the multiplexer U11 with the same filter corners
+_REF = "v6 step 27: 1.8 V straight from the reference; the 2.5 V divider (279 Ohm) moved with the bridges' common mode"
+_MUX = "v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance"
+VALUES_27 = {"REF1": ("REF3025", "REF3318", _REF), "REF2": ("REF3025", "REF3318", _REF),
+             "R19": ("422R", "0R", _REF), "R32": ("422R", "0R", _REF),
+             "R18": ("8.2k", "820R", _MUX), "R9": ("8.2k", "820R", _MUX), "R39": ("8.2k", "820R", _MUX),
+             "C88": ("4.7n C0G", "47n", _MUX), "C89": ("4.7n C0G", "47n", _MUX), "C42": ("10n C0G", "100n", _MUX)}
+VALUES = {**VALUES_26, **VALUES_27}

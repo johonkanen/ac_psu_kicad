@@ -7,9 +7,14 @@ Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see 
 ## 2026-12-26: measurement circuits simulated (branch `review-fixes`, Claude Opus 5.6)
 
 `sim/measurement/` (ngspice, decks from the KiCad netlist, strays from the copper; findings in its README). The 1M dividers
-work. **Open for the user, not changed on the board:** the 1.65 V references shift the AC readings by 5-9 V when the bridges
-switch (REF3318 and 0R instead of the divider removes it); the multiplexer U11 pulls ADA2 8-14 V low (820R + 47 nF removes most
-of it); the shunt inductance decides the DAB current reading. All three are parts-list changes or bench work.
+work. Two errors found and fixed the same day (user), **v6 step 27, values only, Gerbers and placement unchanged**:
+
+- REF1 / REF2 = **REF3318 (1.8 V)**, R19 / R32 = **0R**; R30 / R40 stay as the load. The 2.5 V divider let the AC readings shift by
+  5-9 V when the bridges switch. The nets keep the names REF_1V65 / REF_1V65_ISO. **The AC channels' zero moves from about 8190
+  to about 8940 counts** (scaling table on the card).
+- R18, R9, R39 = **820R**, C88, C89 = **47n**, C42 = **100n**: same corners, the multiplexer U11 now pulls ADA2 1-2 V low, not 9-15 V.
+
+Open: the shunt inductance decides the DAB current reading (bench measurement).
 
 ## 2026-12-23: fixes after the design review, v6 steps 22-26 (branch `review-fixes`, Claude Opus 5.6)
 

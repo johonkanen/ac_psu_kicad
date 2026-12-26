@@ -20,7 +20,7 @@ def tran():
     d = np.load(os.path.join(HERE, "build", "tran.npz"))
     fig, ax = plt.subplots(1, 2, figsize=(10, 4), sharey=True, layout="constrained")
     for a, side, ch, name in ((ax[0], "pri", 2, "ADA3, AFE filter voltage"), (ax[1], "iso", 1, "ISOADA1, inverter filter voltage")):
-        for var, col, lab in (("1M : 10k", BLUE, "as drawn: 2.5 V reference and divider"), ("1M : 10k, 1.8 V ref", AQUA, "1.8 V reference directly")):
+        for var, col, lab in (("1M, 2.5 V divider", BLUE, "before: 2.5 V reference and divider"), ("as drawn", AQUA, "now: 1.8 V reference directly")):
             w = d[f"{side}|{var}|1"]
             t = (w[:, 0] - w[0, 0]) * 1e6
             m = t <= 100
@@ -38,7 +38,7 @@ def tran():
 def freq():
     d = np.load(os.path.join(HERE, "build", "freq.npz"))
     fig, a = plt.subplots(figsize=(8, 4.4), layout="constrained")
-    for key, col, lab in (("1M : 10k|1|pri|1", BLUE, "ADA2, mains"), ("1M : 10k|1|iso|1", AQUA, "ISOADA1, inverter filter")):
+    for key, col, lab in (("as drawn|1|pri|1", BLUE, "ADA2, mains"), ("as drawn|1|iso|1", AQUA, "ISOADA1, inverter filter")):
         a.semilogx(d["f"], 20 * np.log10(np.maximum(d[key], 1e-6)), color=col, lw=2, label=lab)
     for f, t in ((40e3, "40 kHz bridges"), (150e3, "150 kHz DAB")):
         a.axvline(f, color=SOFT, lw=1, ls=(0, (4, 3)))

@@ -4488,7 +4488,7 @@
 				)
 			)
 		)
-		(property "Value" "8.2k"
+		(property "Value" "820R"
 			(at 236.22 78.74 90)
 			(effects
 				(font
@@ -4613,8 +4613,8 @@
 				)
 			)
 		)
-		(property "Value" "10n C0G"
-			(at 248.96 85.09 0)
+		(property "Value" "100n"
+			(at 247.31 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6852,7 +6852,7 @@
 		)
 		(uuid "d004828a-09d7-50b4-837f-0baae65c7244")
 	)
-	(text "v4: C99-C102 1n C0G across the 10k legs (15.9 kHz); C42/C2 10n (v3 1n) -> 8.2k/10n = 1.9 kHz DC-link filters."
+	(text "v4: C99-C102 1n C0G across the 10k legs (15.9 kHz); R39/C42 820R/100n and R77/C2 8.2k/10n = 1.9 kHz DC-link filters."
 		(exclude_from_sim no)
 		(at 182.88 182.88 0)
 		(effects

@@ -6,6 +6,7 @@ Deck("iso")  U7 (ISOADA1 filter voltage, ISOADA2 output voltage), U2 (ISOADA3 IS
 
 Every R and C on the way comes from the schematic; the strays from strays_*.csv (strays.py). Assumed: 0.04 pF across
 each 1206 resistor. The op-amps are the macro models of opamps.lib. U22-U24 (AMC1311B) are a clipped gain of 1 with 275 kHz bandwidth.
+The reference is not ideal: 0.09 Ohm (50 ppm/mA) at DC rising to 5.5 Ohm, as TI draws it for the REF33 at 1 mA load.
 Ground is GND = PGND (R96) or ISOGND = ISOPGND (R97), and the control side's ground, which is quiet here.
 """
 import csv
@@ -31,6 +32,7 @@ SIDE = {
                 src={"ISODC+": "dcp", "AC_OUT_1": "ac1", "AC_OUT_2": "ac2", "/05 VSI/INDUCTOR_OUTPUT": "lem",
                      "/05 VSI/INU_FILTER_INPUT": "fil"}),
 }
+VREF = {"REF3318": 1.8, "REF3025": 2.5}
 QUIET = {"VCC", "3V3_ISO", "5V", "15V", "5V_ISOL", "15V_ISO", "3V3_CTRL"}
 
 
@@ -91,7 +93,7 @@ class Deck:
                 follow(pins[u]["2"])
         while todo:
             ref = todo.pop()
-            v = (values or {}).get(ref, num(val[ref]))
+            v = (values or {}).get(ref, num(val[ref])) or 0.05          # 0R
             a, b = pins[ref]["1"], pins[ref]["2"]
             self.parts[ref] = v
             self.lines.append((ref, self.n(a), self.n(b)))
@@ -116,7 +118,9 @@ class Deck:
                 i, op, om = self.n(p["2"]), self.n(p["7"]), self.n(p["6"])
                 x += [f"R{u}in {i} 0 1g", f"B{u} {u}c 0 V=max(-0.1,min(2.516,V({i})))", f"R{u}f {u}c {u}f 1k", f"C{u}f {u}f 0 579p",
                       f"E{u}p {op} {u}cm {u}f 0 0.5", f"E{u}m {om} {u}cm {u}f 0 -0.5", f"V{u}cm {u}cm 0 1.44"]
-        self.x = x + [f"Vref {self.n(refnet)} 0 2.5", "Vdd vdd 0 3.3", "Vddc vddc 0 3.3"]
+        self.vref = VREF[val[s["ref"]]]
+        self.x = x + [f"Vref vrefi 0 {self.vref}", "Rrefo vrefi vrefo 0.09", f"Lrefo vrefo {self.n(refnet)} 1m",
+                      f"Rrefp vrefo {self.n(refnet)} 5.5", "Vdd vdd 0 3.3", "Vddc vddc 0 3.3"]
         self.aggr = {}
         self.known = set(self.node.values())
         if strays and scale:
@@ -157,6 +161,12 @@ class Deck:
         name = "g_" + re.sub(r"[^A-Za-z0-9]", "_", net).lower()
         self.aggr[net] = name
         return name
+
+    def set_ref(self, volts, top):
+        """another reference voltage and series resistor (R19 / R32)"""
+        self.vref = volts
+        self.x = [f"Vref vrefi 0 {volts}" if l.startswith("Vref ") else l for l in self.x]
+        self.parts["R19" if self.side == "pri" else "R32"] = top
 
     def set_top(self, top, leg):
         for r in TOP:

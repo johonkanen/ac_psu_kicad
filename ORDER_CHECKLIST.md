@@ -103,16 +103,16 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 26; card:
 
 ### Must be settled before the assembly order
 
-- [ ] **AMC1306M05 (U4-U6).** DigiKey 0 on 2026-12-05 (reels expected 2027-01-28); Mouser figures unclear. TI names
+- [ ] **AMC1306M05 (U4-U6).** JLC 0 on 2026-12-26. DigiKey 0 on 2026-12-05 (reels expected 2027-01-28); Mouser figures unclear. TI names
       AMC0306M05 as a drop-in replacement: not checked against the datasheet.
 - [ ] **ICE5AR0680AG (U18).** JLC had 3; DigiKey 1 178.
 - [ ] **Divider resistors: 1M, not 220k** (36 pieces, changed 2026-12-23). The built board has 220k on top and, from its
       measured 16.86 counts/V, about 2.2k below: a ratio of 1 : 300. The new board has 10k below, and 1M gives the same
       ratio. 220k with 10k would read full scale at about 220 V. Confirm the 2.2k on the built board (R in the feedback
       of U1 / U2 / U7) with a meter.
-- [ ] **Decide: two parts-list changes from the simulation** (2026-12-26, `sim/measurement/README.md`; no layout change).
-      (a) REF1 / REF2 = REF3318AIDBZR (C115877) with R19 / R32 = 0R: removes a 5-9 V shift of the AC readings.
-      (b) R18, R9, R39 = 820R, C88, C89 = 47 nF, C42 = 100 nF: cuts the multiplexer's error on ADA2 from 8-14 V to about 1 V.
+- [x] **Two parts-list changes from the simulation** (v6 step 27, 2026-12-26, no layout change): REF3318 with 0R in R19 / R32;
+      820R with 47 nF / 100 nF at U11.
+- [ ] **At bring-up: set the AC channels' zero to about 8940 counts** in the card's scaling table (was about 8140-8150), then calibrate.
 - [ ] **DAB shunt inductance:** measure on the first board, then set R73 / R74 / C92 (the filter assumes 5 nH).
 - [ ] **Stock on the order day:** `python3 fab/jlc_bom_check.py <boards>`.
 - [ ] **X2 capacitors C21 and C24:** the 6.8 uF type is 22 mm thick, the outline 20 mm; the discs C13, C19 and C23 stand
