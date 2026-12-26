@@ -2476,7 +2476,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.0mm"
+		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.2mm"
 			(at 88.9 50.8 0)
 			(effects
 				(font
@@ -3645,8 +3645,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 202.31 46.99 0)
+		(property "Value" "1M"
+			(at 201.76 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3722,8 +3722,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 202.31 57.15 0)
+		(property "Value" "1M"
+			(at 201.76 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3799,8 +3799,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 202.31 67.31 0)
+		(property "Value" "1M"
+			(at 201.76 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3876,8 +3876,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 186.31 46.99 0)
+		(property "Value" "1M"
+			(at 186.86 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3953,8 +3953,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 186.31 57.15 0)
+		(property "Value" "1M"
+			(at 186.86 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4030,8 +4030,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 186.31 67.31 0)
+		(property "Value" "1M"
+			(at 186.86 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4488,7 +4488,7 @@
 				)
 			)
 		)
-		(property "Value" "8.2k"
+		(property "Value" "820R"
 			(at 236.22 78.74 90)
 			(effects
 				(font
@@ -4613,8 +4613,8 @@
 				)
 			)
 		)
-		(property "Value" "10n C0G"
-			(at 248.96 85.09 0)
+		(property "Value" "100n"
+			(at 247.31 85.09 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5229,7 +5229,7 @@
 			)
 		)
 	)
-	(text "U14: (DC+ - PGND) / 3 x 91K, output -> ADA1 (sheet 9). DC- in the PDF = GND."
+	(text "U14: (DC+ - PGND) / 3 x 1M, output -> ADA1 (sheet 9). DC- in the PDF = GND."
 		(exclude_from_sim no)
 		(at 182.88 101.6 0)
 		(effects
@@ -5257,8 +5257,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 202.31 123.19 0)
+		(property "Value" "1M"
+			(at 201.76 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5334,8 +5334,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 202.31 133.35 0)
+		(property "Value" "1M"
+			(at 201.76 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5411,8 +5411,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 202.31 143.51 0)
+		(property "Value" "1M"
+			(at 201.76 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5488,8 +5488,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 186.31 123.19 0)
+		(property "Value" "1M"
+			(at 186.86 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5565,8 +5565,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 186.31 133.35 0)
+		(property "Value" "1M"
+			(at 186.86 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5642,8 +5642,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 186.31 143.51 0)
+		(property "Value" "1M"
+			(at 186.86 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6841,7 +6841,7 @@
 			)
 		)
 	)
-	(text "U2: (ISODC+ - ISOPGND) / 3 x 91K, output -> ISOADA3 (J11)."
+	(text "U2: (ISODC+ - ISOPGND) / 3 x 1M, output -> ISOADA3 (J11)."
 		(exclude_from_sim no)
 		(at 182.88 177.8 0)
 		(effects
@@ -6852,7 +6852,7 @@
 		)
 		(uuid "d004828a-09d7-50b4-837f-0baae65c7244")
 	)
-	(text "v4: C99-C102 1n C0G across the 10k legs (15.9 kHz); C42/C2 10n (v3 1n) -> 8.2k/10n = 1.9 kHz DC-link filters."
+	(text "v4: C99-C102 1n C0G across the 10k legs (15.9 kHz); R39/C42 820R/100n and R77/C2 8.2k/10n = 1.9 kHz DC-link filters."
 		(exclude_from_sim no)
 		(at 182.88 182.88 0)
 		(effects

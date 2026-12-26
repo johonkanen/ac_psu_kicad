@@ -5,7 +5,7 @@ Pads:  every IPC component pad has a footprint pad with that refdes and pin id w
        0.05 mm, and every footprint pad has an IPC pad (same check in reverse);
        nets: IPC nets and KiCad nets map one-to-one through the pads; N/C pins (and R87-4/5,
        which have no IPC net) sit on no net or KiCad's "unconnected-(...)" net.
-Holes: the 4 IPC 'hole' records are plated mounting holes (3.0 mm drill, 4.0 mm pad, no net).
+Holes: the 4 IPC 'hole' records are plated mounting holes (3.0 mm drill, 3.2 mm since v6 step 24, 4.0 mm pad, no net).
 Vias:  every IPC via has a board via at its position (0.01 mm) on the IPC net, and every board
        via is an IPC via.
 Copper: every track and via has a net, every zone has a net (after tools/make_pcb.sh).
@@ -144,6 +144,9 @@ def check_ties(board, errors):
     return len(fps)
 
 
+HOLE_DRILL = 3.2     # v6 step 24: M3 mounting holes H1-H4 (Proteus 3.0 mm)
+
+
 def check_holes(board, recs, errors):
     holes = [p for p in recs if p["kind"] == "hole"]
     fps = [fp for fp in board.GetFootprints() if fp.IsBoardOnly() and not fp.GetReference().startswith(("TIE_", "FID"))]
@@ -162,10 +165,10 @@ def check_holes(board, recs, errors):
             errors.append(f"mounting hole at ({h['x_mm']}, {h['y_mm']}): {len(hit)} board pads")
             continue
         fp, pad = hit[0]
-        if abs(mm(pad.GetDrillSizeX()) - h["drill"]) > 1e-3 or abs(mm(pad.GetSizeX()) - h["pad_w"]) > 1e-3 \
+        if abs(mm(pad.GetDrillSizeX()) - HOLE_DRILL) > 1e-3 or abs(mm(pad.GetSizeX()) - h["pad_w"]) > 1e-3 \
                 or pad.GetAttribute() != pcbnew.PAD_ATTRIB_PTH or pad.GetNetname():
             errors.append(f"{fp.GetReference()}: hole {mm(pad.GetDrillSizeX())}/{mm(pad.GetSizeX())} mm, "
-                          f"net {pad.GetNetname()!r} (want plated {h['drill']}/{h['pad_w']} mm, no net)")
+                          f"net {pad.GetNetname()!r} (want plated {HOLE_DRILL}/{h['pad_w']} mm, no net)")
     if len(fps) != len(holes):
         errors.append(f"{len(fps)} board-only footprints, {len(holes)} IPC holes")
     return len(holes)

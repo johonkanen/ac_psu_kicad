@@ -1,0 +1,29 @@
+* Op-amp macro models from the datasheets' typical figures. One pole (gain-bandwidth), slew limit, output within 10 mV
+* of the rails, input capacitances, 50 ohm open-loop output resistance, common-mode error 1/CMRR about mid supply.
+* TI's own models find false operating points in ngspice as soon as several are in one circuit; run.py compares these
+* with them on a single amplifier.
+.subckt opamp ip im vdd vss o gbw=10meg sr=6e6 a0=1e5 cd=2p cc=4p cmrr=3e4
+.param cx=10p gm={6.2832*gbw*10p} imax={sr*10p}
+Cd ip im {cd}
+Cp ip vss {cc}
+Cm im vss {cc}
+Rp ip vss 100g
+Rm im vss 100g
+Bg vss x I={imax}*tanh({gm}/{imax}*(V(ip,im)+(V(ip,vss)-1.65)/{cmrr}))
+Rx x mid {a0/gm}
+Emid mid vss vdd vss 0.5
+Cx x vss {cx}
+Dh x hi dclamp
+Vh vdd hi 0.05
+Dl lo x dclamp
+Vl lo vss 0.05
+.model dclamp d(is=1e-14 n=0.1 rs=10)
+Eo y vss x vss 1
+Ro y o 50
+.ends
+.subckt opa2350 ip im vdd vss o
+X1 ip im vdd vss o opamp gbw=38meg sr=22e6 a0=1.2e6 cd=2.5p cc=6.5p cmrr=1.6e4
+.ends
+.subckt tlv316 ip im vdd vss o
+X1 ip im vdd vss o opamp gbw=10meg sr=6e6 a0=1.6e5 cd=2p cc=4p cmrr=3e4
+.ends

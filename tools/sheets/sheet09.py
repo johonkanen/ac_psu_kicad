@@ -34,10 +34,10 @@ sh.text("check logic", MX - g(18), MY - g(26))
 # v4: 1 nF filter caps on the mux inputs ADA2 / ADA3 (ADA1 has C42 on sheet 4), next to U11
 for i, (ref, lab) in enumerate((("C88", "ADA2"), ("C89", "ADA3"))):
     x = g(16 + 10 * i)
-    _, ct, cb = vert2(sh, "C", ref, x, g(104), "4.7n C0G", top=1)
+    _, ct, cb = vert2(sh, "C", ref, x, g(104), "47n", top=1)
     sh.wire(ct, up(ct, 2)); sh.glabel(lab, *up(ct, 2), 90)
     sh.wire(cb, down(cb, 2)); power_at(sh, "GND", down(cb, 2), "down")
-sh.text("v4: C88/C89 4.7n C0G (0402) with R18/R9 8.2k filter ADA2/ADA3 at 4.1 kHz; placed next to U11.", g(10), g(114))
+sh.text("v6: C88/C89 47n with R18/R9 820R filter ADA2/ADA3 at 4.1 kHz; low resistance for the charge U11 carries between channels.", g(10), g(114))
 
 # U12 unity-gain buffer
 OX, OY = g(100), g(58)
@@ -82,8 +82,8 @@ sh.wire(l1b, (LX, RAIL))
 sh.wire((vp[0], RAIL), (FEED_X, RAIL))
 sh.junction(LX, RAIL)
 sh.pwr_flag(g(140), RAIL, 0); sh.junction(g(140), RAIL)
-for xcol, ref in ((g(204), "C17"), (g(210), "C18")):
-    _, t, b = vert2(sh, "C", ref, xcol, g(54), "100n", top=2)
+for xcol, ref, val in ((g(204), "C17", "4.7u"), (g(210), "C18", "100n")):     # C17: AVDD is AD1's reference (v6 step 26)
+    _, t, b = vert2(sh, "C", ref, xcol, g(54), val, top=2)
     sh.wire(t, (xcol, RAIL)); sh.junction(xcol, RAIL)
     sh.wire(b, (xcol, g(58)))
 sh.wire((g(204), g(58)), (g(210), g(58)))

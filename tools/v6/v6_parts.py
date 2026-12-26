@@ -102,16 +102,17 @@ PARTS += [
     ("R258", 11, "R", "33R", "Resistor_SMD:R_0603_1608Metric", "INU_ADCLK series resistor at the U21 output"),
     ("D17", 8, "D_Zener", "MM3Z5V1T1", "ac_psu:D_SOD-323_AC", "U6 VDD1 5.1 V"),
 ]
-# Side-1 supplies of U5 / U4: Mornsun B0512S-1WR3 (5 V in, 12 V out, 1 W, 1.5 kV; JLC C7465188, 10680 in stock on
-# 2026-11-23) into the existing 470R + 5.1 V zener (R59 / D8, R94 / D9): 12 .. 14 V unloaded-ish, 15 .. 19 mA, as the
-# gate cards gave before. Pins as the B_S-1WR3 data sheet (to verify): 1 Vin, 2 GND, 4 0V, 6 +Vo.
-DCDC = "ac_psu:Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4"
+# Side-1 supplies of U5 / U4: B0512LS-1WR3 (5 V in, 12 V out, 1 W, 1.5 kV) into the existing 470R + 5.1 V zener
+# (R59 / D8, R94 / D9): 12 .. 14 V unloaded-ish, 15 .. 19 mA, as the gate cards gave before (above the 10 % minimum load).
+# Pins 1 Vin, 2 GND, 4 0V, 6 +Vo: this is the LS package (step 22, 2026-12-23). The B0512S named here before has the
+# pins 1 GND, 2 Vin, 3 0V, 4 +Vo side by side and cannot be fitted.
+DCDC = "ac_psu:Converter_DCDC_B05xxLS-1WR3_SIP-4"
 C0603_ = "Capacitor_SMD:C_0603_1608Metric"
 PARTS += [
-    ("U29", 8, "B05XXS", "B0512S-1WR3", DCDC, "U5 side-1 supply from 5V (AFE current sense at the choke's filter end)"),
+    ("U29", 8, "B05XXS", "B0512LS-1WR3", DCDC, "U5 side-1 supply from 5V (AFE current sense at the choke's filter end)"),
     ("C160", 8, "C", "1u", C0603_, "U29 input"),
     ("C161", 8, "C", "1u 25V", C0603_, "U29 output"),
-    ("U30", 10, "B05XXS", "B0512S-1WR3", DCDC, "U4 side-1 supply from 5V_ISOL (inverter current sense at the choke's output end)"),
+    ("U30", 10, "B05XXS", "B0512LS-1WR3", DCDC, "U4 side-1 supply from 5V_ISOL (inverter current sense at the choke's output end)"),
     ("C162", 10, "C", "1u", C0603_, "U30 input"),
     ("C163", 10, "C", "1u 25V", C0603_, "U30 output"),
 ]
@@ -119,15 +120,40 @@ PARTS += [
 # (2.3 mm finished, 5 mm pad); the inverter leg B SW wire lands on J7S (M4) outside the inductor profile
 HOLE = "ac_psu:WireHole_D5.0mm_Drill2.3mm"
 FOOTPRINT = {"J7": HOLE, "J9": HOLE, "J5": HOLE, "FILTER_OUT": HOLE,     # Proteus refdes -> new footprint
-             # the AFE leg 2 SW wire lands on FILTER_IN1: no legal place for an M4 terminal outside the AFE choke
-             # profile in the crowded filter area, so it is a soldered pigtail hole like the ISO pigtails (step 5)
-             "FILTER_IN": "ac_psu:WirePigtail_D6.0mm_Drill3.0mm"}
+             # the AFE leg 2 SW wire lands on FILTER_IN1: a soldered pigtail hole in step 5 (no legal place for an M4
+             # terminal), since step 25 the M3 press-fit terminal of the power cards at the same place
+             "FILTER_IN": TERM,
+             # step 24: 3.2 mm holes for the M3 earth screws
+             **{f"PE{i}": "ac_psu:Terminal_D4.0mm_Drill3.2mm" for i in range(1, 9)}}
 RENAME = {"INDUCTOR_INPUT": "SW_INV_B"}   # J7 + J7S: switch node of the inverter leg B, section 15
 FOOTPRINT_NOTE = "v6: plain soldered hole for the inductor lead (2.0 mm wire), V6_PLAN section 15"
+FOOTPRINT_NOTES = {"FILTER_IN": "v6 step 25: M3 press-fit screw terminal for the AFE leg 2 SW wire",
+                   **{f"PE{i}": "v6 step 24: 3.2 mm hole for the M3 earth screw" for i in range(1, 9)}}
+PE_RULE = "ac_psu:Terminal_D4.0mm_Drill3.0mm"     # footprint of PE1, PE5, PE6, PE7 before (no v4 / v5 swap row)
+# step 24: the two CTRL earth bonds are v5 parts; the v6 rows replace their footprint
+PARTS += [("PEC1", 11, "PIN", "PIN", "ac_psu:Terminal_D4.0mm_Drill3.2mm", "PE bond of CTRL island A (CTRLGND_A), 3.2 mm hole"),
+          ("PEC2", 7, "PIN", "PIN", "ac_psu:Terminal_D4.0mm_Drill3.2mm", "PE bond of CTRL island B (CTRLGND), 3.2 mm hole")]
 PARTS += [("J7S", 5, "PIN", "PIN", "ac_psu:Wuerth_REDCUBE-THR_74650074_M4_PTH",
            "SW wire landing of the inverter leg B card, joined to the inductor lead hole J7 (net SW_INV_B)")]
-# step 5c (user 2026-11-27): no legal M4 place north of the bus band beside J21; the AFE leg 1 SW wire is soldered
-# into a pigtail hole between J32 and the wall
-PARTS += [("J5S", 1, "PIN", "PIN", "ac_psu:WirePigtail_D6.0mm_Drill3.0mm",
-           "SW wire landing of the AFE leg 1 card (soldered pigtail), joined to the choke lead hole J5 (net SW_AFE_1)")]
+# step 5c (user 2026-11-27): no legal M4 place north of the bus band beside J21; the AFE leg 1 SW wire was soldered
+# into a pigtail hole between J32 and the wall; since step 25 an M3 press-fit terminal clear of the choke
+PARTS += [("J5S", 1, "PIN", "PIN", TERM,
+           "SW wire landing of the AFE leg 1 card (M3 press-fit terminal), joined to the choke lead hole J5 (net SW_AFE_1)")]
 VALUE = {p[0]: p[3] for p in PARTS}
+
+# step 26 (design review 2026-12-23): values of kept parts, ref -> (old, new, note)
+DIVIDERS = ("R2 R3 R4 R5 R6 R11 R12 R13 R14 R15 R16 R27 R28 R35 R36 R41 R42 R60 R61 R62 R63 R65 R66 R67 R68 R69 R70 R71 "
+            "R80 R81 R82 R83 R84 R85 R95 R256").split()
+VALUES_26 = {**{r: ("91K", "1M", "v6 step 26: 3 x 1M : 10k = 1 : 300 as on the built board (3 x 220k fitted there, user 2026-12-23); "
+                              "with 91k the 14-bit ADC reads full scale at about 93 V") for r in DIVIDERS},
+          "C5": ("1u", "4.7u", "v6 step 26: 3V3_ISO regulator U10 needs 2.2 uF at least"),
+          "C17": ("100n", "4.7u", "v6 step 26: AVDD of AD1 is its reference, 3.3 uF recommended")}
+# step 27 (user 2026-12-26, sim/measurement/README.md): a reference that holds REF_1V65 / REF_1V65_ISO itself (1.8 V, the
+# nets keep their names), and less source resistance at the multiplexer U11 with the same filter corners
+_REF = "v6 step 27: 1.8 V straight from the reference; the 2.5 V divider (279 Ohm) moved with the bridges' common mode"
+_MUX = "v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance"
+VALUES_27 = {"REF1": ("REF3025", "REF3318", _REF), "REF2": ("REF3025", "REF3318", _REF),
+             "R19": ("422R", "0R", _REF), "R32": ("422R", "0R", _REF),
+             "R18": ("8.2k", "820R", _MUX), "R9": ("8.2k", "820R", _MUX), "R39": ("8.2k", "820R", _MUX),
+             "C88": ("4.7n C0G", "47n", _MUX), "C89": ("4.7n C0G", "47n", _MUX), "C42": ("10n C0G", "100n", _MUX)}
+VALUES = {**VALUES_26, **VALUES_27}

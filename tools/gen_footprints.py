@@ -215,11 +215,13 @@ PROJECT = {
         pins=[("1", -1.27, -1.27, 2.0, 1.475), ("1", 1.27, -1.27, 2.0, 1.475), ("1", -1.27, 1.27, 2.0, 1.475), ("1", 1.27, 1.27, 2.0, 1.475)],
         pad=2.0, drill=1.475, body=(5.0, 5.0),
         descr="Wuerth REDCUBE press-fit WP-BUFU 7462810, M3, 4 pins on 2.54 mm, finished hole 1.475 mm, 7.0 mm high, 70 A"),
-    # Mornsun B05xxS-1WR3 (SIP-4 on a 2.54 mm grid, pins 1, 2, 4, 6; body 11.6 x 6.0 mm, 10.2 mm high)
-    "Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4": dict(
-        pins=[("1", -6.35, 0.0, 1.6, 0.9), ("2", -3.81, 0.0, 1.6, 0.9), ("4", 1.27, 0.0, 1.6, 0.9), ("6", 6.35, 0.0, 1.6, 0.9)],
-        pad=1.6, drill=0.9, body=(11.6, 6.0),
-        descr="Mornsun B05xxS-1WR3 isolated DC/DC 1 W, SIP-4: pins 1 Vin, 2 GND, 4 0V, 6 +Vo on a 2.54 mm grid, 10.2 mm high"),
+    # B05xxLS-1WR3 (the LONG package: the S type has 4 pins in a row, 1 GND, 2 Vin, 3 0V, 4 +Vo, and does not fit).
+    # Same drawing at DEXU (C2682419), YLPTEC (C5369450) and EVISUN (C7500918): body 19.6 x 6.0 mm, 10.0-10.2 mm high,
+    # pin 1 2.2 mm from the end, pin row 0.7-0.9 mm from the back face, pins 0.5 x 0.3 mm in 1.0 mm holes.
+    "Converter_DCDC_B05xxLS-1WR3_SIP-4": dict(
+        pins=[("1", -6.35, 0.0, 1.6, 1.0), ("2", -3.81, 0.0, 1.6, 1.0), ("4", 1.27, 0.0, 1.6, 1.0), ("6", 6.35, 0.0, 1.6, 1.0)],
+        pad=1.6, drill=1.0, body=(19.6, 6.0), body_at=(1.27, 2.1),
+        descr="B05xxLS-1WR3 isolated DC/DC 1 W, SIP-4: pins 1 Vin, 2 GND, 4 0V, 6 +Vo on a 2.54 mm grid, body 19.6 x 6.0 mm, 10.2 mm high"),
     # Pigtail hole for a soldered DC wire (2.5 or 4 mm2 stranded): one plated 3.0 mm hole, 6.0 mm pad (planning session
     # 2026-11-23, inverter leg A and DAB secondary cards; the spare second hole did not fit beside the ISO bus lane)
     "WirePigtail_D6.0mm_Drill3.0mm": dict(
@@ -250,6 +252,10 @@ PROJECT = {
         descr="Solder holes for the CTRL winding's TIW flying leads, 1.6 mm drill, 3.0 mm pads, 5.08 mm apart"),
     "Terminal_D4.0mm_Drill2.55mm": dict(ipc="J5", descr="Single PIN terminal"),
     "Terminal_D4.0mm_Drill3.0mm": dict(ipc="PE1", descr="Single PIN terminal"),
+    # v6 step 24: M3 screw holes (H1-H4, PE1-PE8, PEC1, PEC2): 3.2 mm; a 3.0 mm plated hole may come out at 2.92 mm
+    "Terminal_D4.0mm_Drill3.2mm": dict(
+        pins=[("1", 0.0, 0.0, 4.0, 3.2)], pad=4.0, drill=3.2, body=(4.0, 4.0), round=True,
+        descr="Plated 3.2 mm hole for an M3 screw, 4.0 mm pad"),
 }
 
 TOL_KICAD = 0.045   # use a KiCad footprint unchanged up to this residual
@@ -562,24 +568,27 @@ def from_pins(name, spec):
     (fab, silk 0.12 mm outside), courtyard 0.25 mm around body and pads; optional core rect (fab)."""
     pins, d, dr = spec["pins"], spec["pad"], spec["drill"]
     w, h = spec["body"]
+    xc, yc = spec.get("body_at", (0.0, 0.0))     # body centre, when the pin row is off centre
+    fx0, fx1, fy0, fy1 = xc - w / 2, xc + w / 2, yc - h / 2, yc + h / 2
     px = [q[1] for q in pins]
     py = [q[2] for q in pins]
-    bx0, bx1 = min(min(px) - d / 2, -w / 2), max(max(px) + d / 2, w / 2)
-    by0, by1 = min(min(py) - d / 2, -h / 2), max(max(py) + d / 2, h / 2)
+    bx0, bx1 = min(min(px) - d / 2, fx0), max(max(px) + d / 2, fx1)
+    by0, by1 = min(min(py) - d / 2, fy0), max(max(py) + d / 2, fy1)
     node = [Sym("footprint"), name, [Sym("version"), 20260206], [Sym("generator"), "ac_psu_gen_footprints"],
             [Sym("layer"), "F.Cu"], [Sym("descr"), f"{spec['descr']} (ac_psu)"],
-            [Sym("property"), "Reference", "REF**", [Sym("at"), 0, _r4(-h / 2 - 1.5), 0], [Sym("layer"), "F.SilkS"], _eff()],
-            [Sym("property"), "Value", name, [Sym("at"), 0, _r4(h / 2 + 1.5), 0], [Sym("layer"), "F.Fab"], _eff()],
+            [Sym("property"), "Reference", "REF**", [Sym("at"), _r4(xc), _r4(fy0 - 1.5), 0], [Sym("layer"), "F.SilkS"], _eff()],
+            [Sym("property"), "Value", name, [Sym("at"), _r4(xc), _r4(fy1 + 1.5), 0], [Sym("layer"), "F.Fab"], _eff()],
             [Sym("attr"), Sym("through_hole")],
-            _rect(-w / 2, -h / 2, w / 2, h / 2, "Fab", 0.1),
-            _rect(-w / 2 - 0.12, -h / 2 - 0.12, w / 2 + 0.12, h / 2 + 0.12, "SilkS", 0.12),
-            _rect(bx0 - 0.25, by0 - 0.25, bx1 + 0.25, by1 + 0.25, "CrtYd", 0.05),
-            [Sym("fp_text"), Sym("user"), "${REFERENCE}", [Sym("at"), 0, 0, 0], [Sym("layer"), "F.Fab"], _eff()]]
+            *([_circle(w / 2, "Fab", 0.1), _circle(w / 2 + 0.12, "SilkS", 0.12), _circle(bx1 + 0.25, "CrtYd", 0.05)] if spec.get("round") else
+              [_rect(fx0, fy0, fx1, fy1, "Fab", 0.1),
+               _rect(fx0 - 0.12, fy0 - 0.12, fx1 + 0.12, fy1 + 0.12, "SilkS", 0.12),
+               _rect(bx0 - 0.25, by0 - 0.25, bx1 + 0.25, by1 + 0.25, "CrtYd", 0.05)]),
+            [Sym("fp_text"), Sym("user"), "${REFERENCE}", [Sym("at"), _r4(xc), _r4(yc), 0], [Sym("layer"), "F.Fab"], _eff()]]
     if spec.get("core"):
         cw, ch = spec["core"]
         node.append(_rect(-cw / 2, -ch / 2, cw / 2, ch / 2, "Fab", 0.1))
     for num, x, y, pd, pdr in [(q + (d, dr))[:5] for q in pins]:     # optional per-pin pad and drill
-        node.append([Sym("pad"), num, Sym("thru_hole"), Sym("rect" if num == "1" else "circle"),
+        node.append([Sym("pad"), num, Sym("thru_hole"), Sym("rect" if num == "1" and not spec.get("round") else "circle"),
                      [Sym("at"), _r4(x), _r4(y)], [Sym("size"), pd, pd], [Sym("drill"), pdr],
                      [Sym("layers"), "*.Cu", "*.Mask"]])
     node.append([Sym("embedded_fonts"), Sym("no")])
@@ -621,6 +630,7 @@ def main():
     retired = set() if deviations.proteus_mode() else {
         "TO-247-3_Vertical_Proteus", "PinHeader_2x24_P1.27mm_Vertical_Pins15-48", "Tab_FASTON250_TE_62409-1_Vertical",
         "Tab_FASTON250_TE_62409-1_Vertical_Pad2.0mm", "Terminal_D4.0mm_Drill2.55mm",    # last: AFE_OUT1, deleted in v6 step 4d
+        "Terminal_D4.0mm_Drill3.0mm",      # 3.2 mm holes since v6 step 24
         "Transformer_EEL19_V_5+5_SideLeads"}   # drawn 2026-12-08 for a later bobbin, not on the board
     unused = sorted(set(PROJECT) - used - retired - {n for n, s in PROJECT.items() if s.get("board_only")})
     undefined = sorted(used - set(PROJECT))

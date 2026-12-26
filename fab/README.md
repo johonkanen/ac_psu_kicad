@@ -10,13 +10,14 @@
 | `make_cpl.py` | KiCad position CSV → JLC CPL, with per-package rotation corrections |
 | `jlc_bom_check.py` | Checks every JLC code (BOM and hand-fit list) for stock against the number of boards: `python3 fab/jlc_bom_check.py 5` |
 | `jlc_stock_2026-12-01.json` | v6 stock check for 5 boards (see the v6 section) |
+| `jlc_stock_2026-12-26.json` | stock check for 5 boards after v6 step 27: short are AMC1306M05 (0 for 15) and ICE5AR0680AG (3 for 5) |
 | `jlc_stock_2026-11-15.json` | Result of the v5 stock check for 5 boards: every BOM line in stock except AMC1306M05 (2 for 15; the user buys the rest from Mouser/Digikey). Tight: IPD95R450P7 (18). Hand-fit codes incl. the snap-in and X2 capacitors. Older files: the checks before later BOM changes |
 | `jlc_stock_search.py`, `jlc_stock_2026-10-22.json` | The first search (2026-10-22) that found the codes, kept for reference |
 
 Order flow: `fab/make_fab.sh`, upload `fab/out/ac_psu_gerber.zip` (**6 layers, 1.6 mm, stack-up
 JLC06161H-3313**: 1 oz outer, 0.5 oz inner, as set in the board file since v5 step 3), then `fab/jlc_bom.csv` and `fab/jlc_cpl.csv` for assembly. **Check every rotation in
 JLC's placement preview**, both sides. The corrections in `make_cpl.py` are the usual KiCad →
-JLC values, and the bottom-side sign is not verified against a real order.
+JLC values and are not verified against a real order.
 
 Since v5 step 4 the board has **milled slots** (15, 1.2 mm wide, on Edge.Cuts) and **many bottom-side parts**
 in the card area (U19–U24, the difference amplifiers, U27, C137/C138, L2): order assembly for both sides.
@@ -49,19 +50,38 @@ inductance is measured.
 
 Order flow: `flock ~/.cache/ac_psu_heavy.lock fab/make_fab.sh` (plots with the zones refilled), upload
 `fab/out/ac_psu_gerber.zip`: **6 layers, 1.6 mm, stack-up JLC06161H-3313**, 1 oz outer / 0.5 oz inner, milled slots
-on Edge.Cuts, **"via in pad: yes, filled and capped"** for the 89 vias in SMD pads listed in `out/via_in_pad.txt`.
+on Edge.Cuts, **"via in pad: yes, filled and capped"** for the 90 vias in SMD pads listed in `out/via_in_pad.txt`.
 Assembly on **both sides**: `fab/jlc_bom.csv` + `fab/jlc_cpl.csv` (292 parts), **check every rotation in JLC's
-preview** (the bottom-side sign of the corrections in `make_cpl.py` is still unverified). Fiducials FID1-FID6
+preview** (the corrections in `make_cpl.py` have not been through a real order). Fiducials FID1-FID6
 (3 per side, board-only) are in the Gerbers and not in the BOM / CPL. The silkscreen is plotted with the solder mask
 subtracted (the 35 mm snap-in caps' polarity hatch runs over their pads in the footprint).
 
 v6 changes to the lists: the 2220 split capacitors C1/C35/C45-C50, the power stage Q1-Q12, the gate-card sockets
 J1-J8, the DAB tabs, the DC bus wire link BUSP/BUSN and INU_OUT2 / AFE_OUT1 are gone with the power stage (the
 half-bridge cards carry it). New JLC lines: C148-C159 100 nF 0603 (C14663, card header decoupling), C160-C163 1 uF
-50 V 0603 (C15849, B0512S in/out), D17 MM3Z5V1T1G (C75074), R257 390R 1206 (C4491, U6 VDD1 dropper), R258 33R 0603
+50 V 0603 (C15849, U29 / U30 in/out), D17 MM3Z5V1T1G (C75074), R257 390R 1206 (C4491, U6 VDD1 dropper), R258 33R 0603
 (C23140, INU_ADCLK). New hand-fit rows: J21-J26 Samtec SHF-105-01-L-D-TH (card control headers), J31-J38 Wuerth
-REDCUBE PressFit 7462810 M3 (card power terminals, pressed in), J5S / J39-J42 soldered wire pigtails, J7S on the
-REDCUBE THR row, U29 / U30 B0512S-1WR3 (THT on the bottom, JLC C3031179), W1 with T1.
+REDCUBE PressFit 7462810 M3 (card power terminals, pressed in; since step 25 also FILTER_IN1 and J5S), J39-J42 soldered
+wire pigtails, J7S / J10 REDCUBE THR M4, U29 / U30 B0512LS-1WR3 (THT on the bottom, JLC C2682419), W1 with T1.
+
+**Changes after the design review (2026-12-23, `jlc_stock_2026-12-23.json`):**
+
+| Ref | Was | Now | Why |
+|---|---|---|---|
+| 36 divider resistors (R2-R6, R11-R16, R27, R28, R35, R36, R41, R42, R60-R63, R65-R71, R80-R85, R95, R256) | 91k C2933767 | **1M 1 % 1206 C17927** | The built board has 220k (user 2026-12-23) and reads 16.86 counts/V, so its bottom resistors are 2.2k and its ratio is 1 : 300. 3 x 1M : 10k gives the same ratio (1 : 301), so the firmware scaling stays. With 91k : 10k the ADC reads full scale at about 93 V |
+| U29, U30 | B0512S-1WR3 | B0512LS-1WR3 C2682419 (hand-fit) | The board has the LS pin pattern; the S type does not fit |
+| R59, R75, R94 | 470R 0805 1/8 W C17710 | 470R 0805 0.5 W C441978 | 0.12-0.17 W in them |
+| Q13, Q14 | 2N7002 C8545 | AO3400A C20917 | Relay coils switched from 3.3 V logic; the 2N7002 may need 2.5 V just to start conducting. Same pins |
+| R30, R40 | 820R 5 % C54920831 | 820R 1 % C25135 | They set REF_1V65 (since v6 step 27: the load of the REF3318) |
+| C5 / C17 | 1 uF / 100 nF | 4.7 uF 10 V 0402 C23733 | U10 needs 2.2 uF at its output; AVDD of AD1 is its reference |
+| D11 | BAS16WSQ C2942457 (gone) | BAS16WS C2919740 | same diode |
+| D14, D15 | ES2DA C698723 (gone) | ES2D C382964 | same diode, SMA |
+| C111, C112 | 47 nF 1 kV C54916903 (gone) | 47 nF 630 V Murata C97970 | 71 % at 450 V |
+
+Rotation of the bottom-side parts: `make_cpl.py` now uses 180 - angle + correction, the formula of the KiCad plugin
+kicad-jlcpcb-tools; the packages of U18, U25 / U26 and R87 and the SMB diode D13 got their missing table entry. Parts with
+a polarity or pin 1 that change: C15, C28, C137, C138, D5, D9, D10, D13, D15, Q13, U5, U18-U21, U25-U27, R87. JLC's
+preview still decides.
 **Stock for 5 boards (2026-12-01, `jlc_stock_2026-12-01.json`):** every JLC BOM line in stock except AMC1306M05
 (U4-U6: 2 for 15, the user buys from Mouser/Digikey as before) and **ICE5AR0680AG (U18: 3 for 5; new shortage: buy
 from a distributor or order fewer boards)**. Hand-fit: FKK5R0020FE 0 at JLC (distributor, as planned). Rerun
@@ -72,7 +92,7 @@ The DC bus wire link section below is v5 history (removed in v6), and so is the 
 
 Open items that need a decision or a measurement by the user. Tick them off here.
 
-- [ ] **PE screws PE1–PE8 (M3 pan head on top, standoff below; v5 step 12).** All holes are 3.0 mm with 4.0 mm
+- [ ] **PE screws PE1–PE8 (M3 pan head on top, standoff below; v5 step 12).** All holes are 3.2 mm (since v6 step 24) with 4.0 mm
       pads; at PE1–PE5 and PE8 other copper is 2.5 mm from a 6.0 mm head and a 6.4 mm standoff. PE6 and PE7 stand between two Y
       capacitors 5.8 / 5.9 mm apart (drawn bodies): the 6.0 mm head touches them, accepted for now (user
       2026-11-19, v5 step 13). PE6's standoff reaches about 0.45 mm over the board edge. PE4: only 0.2 mm between the head and C24 / R10. Check with the real screws, standoffs
@@ -105,15 +125,15 @@ Open items that need a decision or a measurement by the user. Tick them off here
 | U13, U15 | Si8661BD-B-IS (2 in stock) | Chipanalog CA-IS3761LW (C528659) | Same 16-pin assignment (VDD 1/16, GND 8/9, 5 forward channels on pins 2–6 → 15–11, reverse channel 10 → 7), default output low (L = Si866x "B"), 5 kVrms wide body. U17 (spare, not fitted) is not in the BOM. |
 | U16 | Si8660BD-B-IS (6 in stock) | TI ISO7760FDWR (C2878538) | Same 16-pin assignment (VCC1 1 / VCC2 16, GND1 8 / GND2 9, INA–INF 2–7 → OUTA–OUTF 15–10), "F" = default output low like Si8660 "B" (PWM gate signals stay off on power loss), 2.25–5.5 V, 5 kVrms reinforced, wide SOIC-16. |
 | U1, U7 | OPA2353EA (16 in stock) | TI OPA2350EA/2K5 (C115876) | Same family and VSSOP-8 pinout, rail-to-rail in/out, 2.7–5.5 V (3.3 V here), 38 MHz vs 44 MHz GBW: plenty for the 50 Hz voltage measurements. Cheaper fallback: TLV9062IDGKR (C398356, 10 MHz). |
-| REF1, REF2 | REF3025AIDBZR (0 stock 2026-11-12) | **TI REF3125AIDBZR (C33297)**, 2026-11-15 | Same SOT-23-3 (DBZ) pinout: 1 IN, 2 OUT, 3 GND (REF30 and REF31 data sheets, Table 5-1). Stable with any capacitive load (C40/C6 1 µF stay), sources 10 mA (the 422R + 820R divider draws 2 mA), dropout 5–50 mV from 3.3 V, 0.2 % initial, 20 ppm/°C (better drift than the REF3025). Iq 115 µA max instead of 50 µA. |
+| REF1, REF2 | REF3025AIDBZR (2.5 V) | **TI REF3318AIDBZR (C115877)**, v6 step 27 (2026-12-26) | 1.8 V, straight on REF_1V65 / REF_1V65_ISO. Same SOT-23-3 (DBZ) pinout: 1 IN, 2 OUT, 3 GND. Output capacitor 0.1-10 uF (C40 / C6 1 uF + 100 nF), sources and sinks 5 mA. |
 | AD1 | ADS7056IRUGR | bought by the user, not in the JLC BOM (`hand_fit.csv`) | Consign the parts to JLC (X2QFN-8, 0.5 mm pitch) rather than hand-solder. |
 | R7 | 1k | **10k** (C25744), v4 fix 11 | U1B's + leg is now matched to its 10k feedback. With 1k, ADA3 measured about 0.0366·V(FILTER_INPUT) − 0.0038·V(LEMOUT) against GND: a common-mode gain of ≈ 0.033. Now it measures 0.0366 × (LEMOUT − FILTER_INPUT) around 1.65 V, so **the firmware scaling of ADA3 changes**. |
-| R18, R9 | 100R | 8.2k (C25924), v4 fix 11 | With C88/C89 4.7 nF C0G (C1518204): 4.1 kHz output filter on ADA2/ADA3. |
-| C42, C2 | 1n | 10 nF C0G (C22400107), v4 fix 11 | With R39/R77 8.2k: 1.9 kHz DC-link filters (ADA1 = DC+, ISOADA3 = ISODC+). |
+| R18, R9 | 100R | 820R (C25135), v6 step 27 (8.2k in v4) | With C88/C89 47 nF X7R (C106260): 4.1 kHz output filter on ADA2/ADA3, low resistance for the multiplexer U11. |
+| C42 / C2 | 1n | 100 nF (C1525), v6 step 27 / 10 nF C0G (C22400107) | With R39 820R / R77 8.2k: 1.9 kHz DC-link filters (ADA1 = DC+, ISOADA3 = ISODC+). |
 | C95–C106 | (new, v4 fix 11) | 1 nF C0G 0402 (C307441) | Across every 10k leg of the six difference amplifiers (15.9 kHz): tap-node filter (reports/noise finding 1). |
 | C107, C108 | (new, v4 fix 11) | 4.7 nF C0G 0402 (C1518204) | ISOADA1/ISOADA2 at R54/R56 8.2k: 4.1 kHz. The control card's ADC sees an 8.2 kΩ ∥ 4.7 nF source on ISOADA1–3 (ISOADA3: 8.2k ∥ 10 nF). |
-| C109, C110 | (new, v4 fix 11) | 100 nF 0402 (C1525) | Decoupling REF_1V65 / REF_1V65_ISO (279 Ω source, 28 µs). |
-| R19, R32 | 420R | 422R (C67237) | v4 fix 9 changed the design value too: 1.6506 V instead of 1.6532 V. |
+| C109, C110 | (new, v4 fix 11) | 100 nF 0402 (C1525) | Decoupling REF_1V65 / REF_1V65_ISO (at the reference output since v6 step 27). |
+| R19, R32 | 420R | 0R (C17168), v6 step 27 | The reference drives the node directly; R30 / R40 820R must stay fitted as its load. |
 | R87 | RESISTOR_ARRAY (no value in the Proteus data) | 4 × 33R convex 4D02 (C25501) | 33R confirmed by the user (SPI series termination). |
 | C67 | 100u (now drawn as a ceramic, v4 fix 7) | Murata GRM31CR61A107MEA8L 10 V X5R (C883598) | |
 | C1, C35, C45–C50 | 2.2u 2220 | TDK C5750X6S2W225KT000N 450 V X6S (C445674) | Each sees half the DC link: 225 V at DC+ max 450 V (50 %); the earlier 250 V part had 90 %. |
@@ -149,7 +169,7 @@ basic, C20526); Q16 MMBT3906LT1G (onsemi, C53444). Hand-fit (`hand_fit.csv`): T1
 W1 = its CTRL flying-lead holes), J13/J14 (1x2 header C32713268 + a double-insulated 2-wire cable),
 PEC1/PEC2 (PIN terminals, like PE1).
 
-Voltage margins at DC+ max 450 V (user, 2026-10-29): 91k divider chains 3 × 91k → 150 V per 200 V
+Voltage margins at DC+ max 450 V (user, 2026-10-29): divider chains 3 × 1M → 150 V per 200 V
 resistor (75 %); 2220 split capacitors 225 V on 450 V (50 %); C68 450 V on 500 V (90 %); the
 snap-in DC link capacitors are 450 V parts (user: OK).
 

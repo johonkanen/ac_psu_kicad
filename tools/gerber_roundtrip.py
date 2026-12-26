@@ -47,6 +47,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 from collections import Counter
 
 import numpy as np
@@ -505,6 +506,17 @@ def compare_drills(kdir, report):
     return errors
 
 
+def one_layer(job):
+    """Compare one copper layer and draw its overlay: (summary, report lines)."""
+    (pname, klayer, ext), kdir, bbox, pads, vias = job
+    lines = []
+    gp = gerber.parse(proteus_path(pname))
+    gk = gerber.parse(os.path.join(kdir, f"ac_psu-{klayer.replace('.', '_')}.{ext}"))
+    summ, arrays = compare_layer(klayer, gp, gk, bbox, pads, vias, lines)
+    overlay(klayer, arrays)
+    return summ, lines
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
@@ -532,13 +544,10 @@ def main():
                   f"positions in the IPC frame (mm, Y up)",
                   f"board outline {bbox[0]} .. {bbox[2]} x {bbox[1]} .. {bbox[3]} mm", ""]
         summaries = []
-        for pname, klayer, ext in LAYERS:
-            gp = gerber.parse(proteus_path(pname))
-            gk = gerber.parse(os.path.join(kdir, f"ac_psu-{klayer.replace('.', '_')}.{ext}"))
-            summ, arrays = compare_layer(klayer, gp, gk, bbox, ipc_pads[klayer], ipc_vias, report)
-            overlay(klayer, arrays)
-            summaries.append(summ)
-            report.append("")
+        with ProcessPoolExecutor(len(LAYERS)) as pool:      # one process per layer, results in layer order
+            for summ, lines in pool.map(one_layer, [(la, kdir, bbox, ipc_pads[la[1]], ipc_vias) for la in LAYERS]):
+                summaries.append(summ)
+                report += lines + [""]
         drill_errors = compare_drills(kdir, report)
         for e in drill_errors:
             report.append("   ERROR " + e)

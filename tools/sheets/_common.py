@@ -113,7 +113,7 @@ def adum_block(sh, UX, UY, ref, value, raw_label, r_raw, zener, caps_vdd, vinp, 
 
 
 def diff_amp(sh, xb, top, unit, plus, minus, r_ref, ref_label, r_fb, r_out, out_label, first=g(12), top_plus=None,
-             opamp=("OPA2353UA", "U1"), rval="91K", pins=None, ref_power=None, out_cap=None, top_power=None,
+             opamp=("OPA2353UA", "U1"), rval="1M", pins=None, ref_power=None, out_cap=None, top_power=None,
              par_caps=None):
     """Difference amplifier (sheets 1, 4, 5): three `rval` resistors per input from `top` down
     to the op-amp (plus chain in the inner column xa = xb + 6 grid, minus chain in xb), r_ref

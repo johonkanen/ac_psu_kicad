@@ -38,7 +38,7 @@ HEADERS = [f"J{n}" for n in range(21, 27)]
 HEIGHT = dict(L.HEIGHT)
 # soldered wire landings (pigtail holes, the SW landing pins AFE_OUT1 / J5 / J7 / INU_OUT2): 0 mm, the wire is not checked
 HEIGHT.update({"WirePigtail_D6.0mm_Drill3.0mm": 0.0, "Terminal_D4.0mm_Drill2.55mm": 0.0, "Wuerth_REDCUBE-PressFit_7462810_M3": 7.0, "Samtec_SHF-105-01-L-D-TH": 5.33,
-               "Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4": 10.2, "R_0603_1608Metric": 0.55, "C_0603_1608Metric": 0.9,
+               "Converter_DCDC_B05xxLS-1WR3_SIP-4": 10.2, "Terminal_D4.0mm_Drill3.2mm": 6.0, "R_0603_1608Metric": 0.55, "C_0603_1608Metric": 0.9,
                "D_SOD-323": 1.1, "D_SOD-123": 1.35,
                "Fiducial_1mm_Mask2mm": 0.0})   # step 15: bare copper dot, nothing stands on it
 # 5. inductor profiles (V6_PLAN sections 14 / 15, planning session 2026-11-26): upright toroids, R 26.6 mm, 27.9 mm
@@ -48,12 +48,10 @@ HEIGHT.update({"WirePigtail_D6.0mm_Drill3.0mm": 0.0, "Terminal_D4.0mm_Drill2.55m
 INDUCTORS = {"AFE choke": (-17.0, -63.85, 5.0, ("J5", "FILTER_OUT1")), "inverter inductor": (-72.0, 57.0, 5.0, ("J7", "J9"))}
 IND_R, IND_HALF, IND_TOL = 26.6, 27.9 / 2, 1.0
 IND_HEIGHT = {"C_Disc_D12.5mm_W5.0mm_P7.50mm": 16.0,          # assumption (to verify)
-              "Terminal_D4.0mm_Drill3.0mm": 6.0, "Wuerth_REDCUBE-THR_74650074_M4_PTH": 11.0,
+              "Terminal_D4.0mm_Drill3.2mm": 6.0, "Wuerth_REDCUBE-THR_74650074_M4_PTH": 11.0,
               "Wuerth_REDCUBE-PressFit_7462810_M3": 11.0, "WireHole_D5.0mm_Drill2.3mm": 0.0,
               "WirePigtail_D6.0mm_Drill3.0mm": 99.0}          # a soldered wire rises from a pigtail: wholly outside
-# J5S (step 5c, user 2026-11-27): the AFE leg 1 SW wire is soldered in under the choke rim and bends out towards the
-# wall; about 8 mm of wire height there instead of a wire standing up
-IND_REF_HEIGHT = {"J5S": 8.0}
+IND_REF_HEIGHT = {}          # refdes with a height of its own under the rim (J5S had one until step 25)
 # finding prefix -> reason (planning session decisions)
 EXCEPT = {
     "J25: body": "header between the control card edge and the 18 mm line (Fable 2026-11-23)",

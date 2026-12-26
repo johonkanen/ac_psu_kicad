@@ -66,13 +66,15 @@ def base_rows():
                         note=f"v6: switch-node net {b_} (V6_PLAN section 15)"))
     for ref, fp in V.FOOTPRINT.items():
         old = next((r["from"] for r in deviations.rows() if r["kind"] == "footprint"   # the rule footprint (v4 swaps from it too)
-                    and deviations.kref(r["ref"]) == deviations.kref(ref)), "")
-        out.append(dict(kind="footprint", ref=ref, pin="", **{"from": old}, to=fp, fix=FIX, note=V.FOOTPRINT_NOTE))
+                    and deviations.kref(r["ref"]) == deviations.kref(ref)), V.PE_RULE if ref.startswith("PE") else "")
+        out.append(dict(kind="footprint", ref=ref, pin="", **{"from": old}, to=fp, fix=FIX, note=V.FOOTPRINT_NOTES.get(ref, V.FOOTPRINT_NOTE)))
     back = {b: a for a, b in deviations.refdes_map().items()}
     for ref, note in V.MOVED.items():
         if ref in V.MOVED_NOT_PROTEUS:
             continue          # a v4 part: the Proteus comparison has no position for it
         out.append(dict(kind="moved", ref=back.get(ref, ref), pin="", **{"from": ""}, to="", fix=FIX, note=note))
+    for ref, (old, new, note) in V.VALUES.items():
+        out.append(dict(kind="value", ref=back.get(ref, ref), pin="", **{"from": old}, to=new, fix=FIX, note=note))
     for ref, sheet, sym, value, fp, note in V.PARTS:
         out.append(dict(kind="part", ref=ref, pin="", **{"from": ""}, to=fp, fix=FIX, note=note))
         out.append(dict(kind="value", ref=ref, pin="", **{"from": ""}, to=value, fix=FIX, note=""))

@@ -27,13 +27,15 @@ LID = CH_IN[2] - STANDOFF - PCB  # baseboard top to the lid: 70.4 mm
 CARD_W, CARD_H, CARD_BOT = 33.0, 58.0, 4.0
 CARD_A = 2.55                    # card side A from the heatsink face (TIM 0.25 + TOLT 2.3)
 CARD_X0, CARD_PITCH = 15.2, 34.0
+CARD_DX = {1: 0.0, -1: 2.0}      # shift of a wall's card row (1 primary, -1 ISO): the ISO row 2 mm towards the front panel
+                                 # and the inverter inductor 2 mm the other way make room for the DAB transformer (user 2026-12-23)
 CARDS_P = ["AFE leg 1", "AFE leg 2", "DAB primary"]              # primary wall (y min), west to east
 CARDS_I = ["Inverter leg B", "Inverter leg A", "DAB secondary"]  # ISO wall (y max)
 LS_C, HS_C = 23.2, 40.2          # package centres above the card's bottom edge = press bar heights
 CTRL_GAP = 5.3                   # control card above the baseboard
 U8_TILT = 18.0                   # degrees U8 leans away from the control card (assembly, not measured)
 CTRL_OFF = (-88.932, 98.054)     # control card file frame -> baseboard frame
-INDUCTORS = {"AFE choke": (-17.0, -63.85), "Inverter inductor": (-72.0, 57.0)}
+INDUCTORS = {"AFE choke": (-17.0, -63.85), "Inverter inductor": (-74.0, 57.0)}
 IND_R, IND_T, IND_SPACER = 26.6, 27.9, 5.0
 # ---- estimates (not in the design files; change here)
 EST = dict(
@@ -42,20 +44,24 @@ EST = dict(
     panel=(CH_OUT[1] - CH_IN[1]) / 2,                             # front / rear panel: the 11 mm split evenly
     insul=0.5,                   # insulating sheet on the floor (suggested 2026-12-05: C116 and U29 / U30 are 2 mm from it)
     bar=(CARD_W, 3.0, 6.0),      # press bar: along the wall, thickness, height
-    # DAB transformer: 2 x MP7109 (57.2 mm OD, 30.6 mm stack) + about 4.5 mm of litz and tape all round; it is not on
-    # the baseboard: standing beside the inverter inductor as in the built unit, place assumed, z0 = height of its underside
-    dab=dict(x=-11.4, ro=33.0, ri=14.0, t=40.0, z0=0.0),
+    # DAB transformer: 2 x MP7109 (57.2 mm OD, 37.4 mm ID, 30.6 mm stack) with 3.4 mm litz: one layer outside, three
+    # inside (DAB_4KW.md 2), and tape. Not on the baseboard: flat against the ISO wall, pressed there by a fibreglass
+    # plate and one bolt through its middle into a threaded hole in the wall (user 2026-12-23). Assumed, not measured:
+    # which wall, the bolt's place (x, zc = height above the baseboard's top; chosen for the most room), pad, plate and
+    # bolt size. The plate stays inside the transformer's outline; the head is countersunk because C72 is behind it.
+    dab=dict(x=-15.0, zc=37.25, ro=32.3, ri=9.0, t=40.0, pad=1.0, plate=(42.0, 4.0), bolt=6.0, tap=5.0, thread=8.0),
 )
 # part heights that the layout checks do not carry: (height, estimate?)
+# C_Disc: TDK CS45-E2GA222M-NKA (fab/hand_fit.csv), 8.0 mm diameter at most (TDK product page); 4 mm of leads assumed
 H_EXTRA = {
-    "CP_Radial_D35.0mm_P10.00mm_SnapIn_Proteus": (50.0, True), "C_Disc_D12.5mm_W5.0mm_P7.50mm": (16.0, True),
+    "CP_Radial_D35.0mm_P10.00mm_SnapIn_Proteus": (50.0, True), "C_Disc_D12.5mm_W5.0mm_P7.50mm": (12.0, True),
     "C_Rect_L33.0mm_W20.0mm_P27.50mm_MKS4": (39.5, True), "C_Rect_L33.0mm_W20.0mm_P27.50mm_MKS4_Proteus": (39.5, True),
-    "Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4": (10.2, False), "Converter_DCDC_RECOM_R-78E-0.5_THT_Proteus": (10.4, True),
+    "Converter_DCDC_B05xxLS-1WR3_SIP-4": (10.1, False), "Converter_DCDC_RECOM_R-78E-0.5_THT_Proteus": (10.4, True),
     "L_CommonMode_WE-CMBNC": (27.0, True), "Relay_SLA-12VDC-SL-A": (27.9, True),
     "R_Radial_Power_L13.0mm_W9.0mm_P5.00mm": (25.0, True), "Samtec_SHF-105-01-L-D-TH": (5.33, False),
     "Wuerth_REDCUBE-PressFit_7462810_M3": (7.0, False), "Wuerth_REDCUBE-THR_74650074_M4_PTH": (11.0, False),
     "PinHeader_2x19_P1.27mm_Vertical_Proteus": (CTRL_GAP, False), "PinHeader_2x03_P1.27mm_Vertical_Pins43-48": (CTRL_GAP, False),
-    "Terminal_D4.0mm_Drill3.0mm": (3.0, True), "Terminal_2x1_P5.00mm_D2.0mm_Drill1.4mm": (3.0, True),
+    "Terminal_D4.0mm_Drill3.2mm": (3.0, True), "Terminal_2x1_P5.00mm_D2.0mm_Drill1.4mm": (3.0, True),
     # card
     "C_2220_5750Metric": (2.5, False), "Infineon_PG-HDSOP-16_TOLT": (2.3, False), "SOIC-8_3.9x4.9mm_P1.27mm": (1.75, False),
     "Transformer_Wuerth_EP7_SMD_8": (9.5, True), "D_SOD-323": (1.1, False), "D_0603_1608Metric": (0.9, False),
@@ -178,7 +184,7 @@ def main(d):
     kx0, ky0, kx1, ky1 = card["edge"]
     for wall, names, sgn in ((wall_p, CARDS_P, 1), (wall_i, CARDS_I, -1)):       # sgn: direction from the wall into the unit
         for i, name in enumerate(names):
-            cx = CARD_X0 + CARD_PITCH * i + CARD_PITCH / 2
+            cx = CARD_X0 + CARD_DX[sgn] + CARD_PITCH * i + CARD_PITCH / 2
             g = f"Card: {name}"
             ya, yb = wall + sgn * CARD_A, wall + sgn * (CARD_A + PCB)
             wx = (lambda u, cx=cx, sgn=sgn: cx - sgn * CARD_W / 2 + sgn * u)       # card file x (0 ... 33) -> world x
@@ -210,10 +216,19 @@ def main(d):
                           note=f"upright toroid, 53.2 mm diameter x {IND_T} mm, on a {IND_SPACER:g} mm spacer",
                           lo=[x - IND_R, y - IND_T / 2, IND_SPACER], hi=[x + IND_R, y + IND_T / 2, IND_SPACER + 2 * IND_R]))
     dt = E["dab"]
-    dy = wall_i - 1.0 - dt["t"] / 2
-    items.append(dict(g="Magnetics", n="DAB transformer", t="ring", c=[dt["x"], dy, dt["z0"] + dt["ro"]], ro=dt["ro"], ri=dt["ri"], h=dt["t"], axis="y",
-                      col="#d8d2c4", est=True, note="two stacked MP7109 cores with the winding; not on the baseboard: place and size assumed",
-                      lo=[dt["x"] - dt["ro"], dy - dt["t"] / 2, dt["z0"]], hi=[dt["x"] + dt["ro"], dy + dt["t"] / 2, dt["z0"] + 2 * dt["ro"]]))
+    dy = wall_i - dt["pad"] - dt["t"] / 2
+    items.append(dict(g="Magnetics", n="DAB transformer", t="ring", c=[dt["x"], dy, dt["zc"]], ro=dt["ro"], ri=dt["ri"], h=dt["t"], axis="y",
+                      col="#d8d2c4", est=True, note=f"two stacked MP7109 cores with the winding, {2 * dt['ro']:g} mm across, bolted flat against the ISO wall; place and size assumed",
+                      lo=[dt["x"] - dt["ro"], dy - dt["t"] / 2, dt["zc"] - dt["ro"]], hi=[dt["x"] + dt["ro"], dy + dt["t"] / 2, dt["zc"] + dt["ro"]]))
+    yf, (pw, pt) = dy - dt["t"] / 2, dt["plate"]             # transformer's inner face; plate width and thickness
+    items.append(box("Magnetics", "DAB transformer wall pad", dt["x"] - pw / 2, wall_i - dt["pad"], dt["zc"] - pw / 2, dt["x"] + pw / 2, wall_i, dt["zc"] + pw / 2,
+                     "#c9b458", True, "insulation between the winding and the earthed wall; thickness and size assumed"))
+    items.append(box("Magnetics", "DAB transformer plate", dt["x"] - pw / 2, yf - pt, dt["zc"] - pw / 2, dt["x"] + pw / 2, yf, dt["zc"] + pw / 2,
+                     "#b9c98a", True, "fibreglass plate that presses the transformer against the wall (user); size assumed"))
+    ya, yb, br = yf - pt, wall_i + dt["thread"], dt["bolt"] / 2
+    items.append(dict(g="Magnetics", n="DAB transformer bolt", t="cyl", c=[dt["x"], round((ya + yb) / 2, 3), dt["zc"]], r=br, h=round(yb - ya, 3), axis="y", col=COL["term"], est=True,
+                      note=f"M{dt['bolt']:g} countersunk, into a threaded hole in the ISO wall {dt['zc'] + PCB + STANDOFF:g} mm above the floor; {yb - ya:g} mm long; size and place assumed",
+                      lo=[dt["x"] - br, ya, dt["zc"] - br], hi=[dt["x"] + br, yb, dt["zc"] + br]))
     # ---- wires (STATUS.md "Wiring list" with the step 5 / 5c landings); the routes are illustrative, not a harness drawing
     bpos = {p["ref"]: p for p in base["parts"]}
     WCOL = {"DC+": "#d0342c", "DC-": "#2a4fa8", "SW": "#e58a1f", "MID": "#8a4fc0", "lead": "#b0763a", "ribbon": "#9aa0a8"}
@@ -250,10 +265,10 @@ def main(d):
         ln = wire("Power wires", f"{cardname} {kind} wire", kind, term[(cardname, t)], land(ref), 2.0, f"card {t} to baseboard {ref}", lane)
         lengths.append((cardname, kind, ref, ln))
     dt = E["dab"]
-    dcy, dcz = wall_i - 1.0 - dt["t"] / 2, dt["z0"] + dt["ro"]
+    dcy, dcz = wall_i - dt["pad"] - dt["t"] / 2, dt["zc"]
     for cardname, face in (("DAB primary", -1), ("DAB secondary", 1)):
         for t, kind, dx in (("J3", "SW", 10.0), ("J4", "MID", 22.0)):
-            b = (dt["x"] + dx, dcy + face * (dt["t"] / 2 - 2), dcz + 22)
+            b = (dt["x"] + dx, dcy + face * (dt["t"] / 2 - 2), dcz + 8)
             ln = wire("Power wires", f"{cardname} {kind} wire", kind, term[(cardname, t)], b, 2.0, f"card {t} to the DAB transformer winding (place assumed)", 60.0)
             lengths.append((cardname, kind, "DAB transformer", ln))
     for name, (x, y) in INDUCTORS.items():
@@ -309,7 +324,7 @@ def main(d):
     for i, a in enumerate(solids):
         for b in solids[i + 1:]:
             if asm(a) != asm(b) and not {asm(a), asm(b)} <= {"Baseboard", "Baseboard parts"} and hit(a, b):
-                if {a["n"], b["n"]} & {"Control card J3", "Control card J6"}:
+                if {a["n"], b["n"]} & {"Control card J3", "Control card J6"} or {a["n"], b["n"]} == {"DAB transformer bolt", "ISO heatsink"}:
                     continue
                 ov = [round(min(a["hi"][k], b["hi"][k]) - max(a["lo"][k], b["lo"][k]), 2) for k in range(3)]
                 found.append(dict(a=a["n"], ga=a["g"], b=b["n"], gb=b["g"], overlap=ov, est=bool(a["est"] or b["est"])))

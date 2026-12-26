@@ -10,11 +10,11 @@ sh = sheet("01_afe.kicad_sch")
 # J5 stays as a wire landing point: the SW wire of the AFE leg 1 card and the lead of the AFE choke (J5 - FILTER_OUT1)
 # meet on it. AFE_OUT1 is deleted (user 2026-11-24): the leg 2 card's SW wire lands on FILTER_IN1 directly.
 # v6 step 5c (user 2026-11-27): J5 is a plain hole for the choke lead; the leg 1 card's SW wire is soldered into the
-# pigtail hole J5S between J32 and the wall, joined to J5 by copper (net SW_AFE_1)
+# terminal J5S (M3 press-fit) between J32 and the wall, joined to J5 by copper (net SW_AFE_1)
 for ref, y in (("J5", g(44)), ("J5S", g(52))):
     t = terminal(sh, ref, g(100), y, "right")
     net_at(sh, t.pin(1), "SW_AFE_1", "right", 4)
-sh.text("J5 = lead of the AFE choke (J5 - FILTER_OUT1, hole), J5S = SW wire of the leg-1 card (pigtail hole), net SW_AFE_1; the leg-2 card's SW wire lands on FILTER_IN1.", g(20), g(95))
+sh.text("J5 = lead of the AFE choke (J5 - FILTER_OUT1, hole), J5S = SW wire of the leg-1 card (M3 screw terminal), net SW_AFE_1; the leg-2 card's SW wire lands on FILTER_IN1.", g(20), g(95))
 
 # ---- R48 shunt, v6: at the filter end of the leg-1 choke (V6_PLAN.md section 9), sensed by U5 (sheet 8) -------
 SX, SY = g(118), g(36)
@@ -110,13 +110,13 @@ sh.text("EMI filter between the mains (ACIN1/ACIN2) and FILTER_IN/FILTER_OUT; R1
 
 # ---- difference amplifiers -----------------------------------------------------------------
 diff_amp(sh, XB, BOT, 2, ["R4", "R5", "R6"], ["R11", "R2", "R3"], ("R7", "10k"), "REF_1V65",
-         ("R8", "10k"), ("R9", "8.2k"), "ADA3", top_plus=TOP, par_caps=("C97", "C98", "1n C0G"))
+         ("R8", "10k"), ("R9", "820R"), "ADA3", top_plus=TOP, par_caps=("C97", "C98", "1n C0G"))
 sh.text("U1:B measures the filter voltage (LEMOUT - FILTER_INPUT) around REF_1V65 -> ADA3.", XB - g(6), BOT + g(50))
 r = diff_amp(sh, g(236), g(84), 1, ["R95", "R12", "R13"], ["R14", "R15", "R16"], ("R21", "10k"), "REF_1V65",
-                  ("R17", "10k"), ("R18", "8.2k"), "ADA2", par_caps=("C95", "C96", "1n C0G"))
+                  ("R17", "10k"), ("R18", "820R"), "ADA2", par_caps=("C95", "C96", "1n C0G"))
 sh.glabel("AC_IN2", *r["plus_top"], 90); sh.glabel("AC_IN_1", *r["minus_top"], 90)
 sh.text("v4: R7 10k (v3 1k: + leg unmatched, common-mode gain ~0.033 - ADA3 was FILTER_INPUT vs GND); "
-        "C95-C98 1n C0G across the 10k legs (15.9 kHz, tap-node HF filter); R18/R9 8.2k (v3 100R) with C88/C89 4.7n -> 4.1 kHz.",
+        "C95-C98 1n C0G across the 10k legs (15.9 kHz, tap-node HF filter); R18/R9 820R (v3 100R) with C88/C89 47n -> 4.1 kHz.",
         XB - g(6), BOT + g(54))
 sh.text("U1:A measures the mains voltage (AC_IN2 - AC_IN_1) around REF_1V65 -> ADA2.", g(230), g(84) + g(50))
 

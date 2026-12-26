@@ -1,0 +1,74 @@
+== v6 step 24: 3.2 mm screw holes, copper clear of the mounting screws and of PEC1
+  H1: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (-37.0, 67.3)
+  H2: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (-61.5, -7.2)
+  H3: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (34.1, -9.7)
+  H4: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (81.0, -14.5)
+  PE1: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (-50.3, -63.0)
+  PE2: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (-124.0, -46.5)
+  PE3: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (-96.0, -65.0)
+  PE4: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (-89.8, -43.5)
+  PE5: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (-55.4, 28.6)
+  PE6: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (-125.5, 55.0)
+  PE7: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (-125.0, 12.0)
+  PE8: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (36.5, -49.0)
+  PEC1: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (51.0, 17.6)
+  PEC2: Terminal_D4.0mm_Drill3.0mm -> Terminal_D4.0mm_Drill3.2mm at (104.5, -30.75)
+  pour 'v6 SW_INV_B F.Cu' (F.Cu, SW_INV_B) gives way to H1: 4.4 mm2 of fill
+  pour 'Proteus F.Cu pour 31 (fix 14)' (F.Cu, /05 VSI/AFE_RELAY) gives way to H2: 2.2 mm2 of fill
+  pour 'Proteus B.Cu pour 5 (fix 14)' (B.Cu, ISODC+) gives way to H2: 9.6 mm2 of fill
+  pour 'Proteus F.Cu pour 8 (fix 14)' (F.Cu, ISOPGND) gives way to H3: 4.4 mm2 of fill
+  pour 'Proteus B.Cu pour 5 (fix 14)' (B.Cu, ISODC+) gives way to H3: 7.4 mm2 of fill
+  deleted track B.Cu 15V (80.300,-21.650)-(79.600,-20.950) w0.500
+  deleted track B.Cu 15V (79.600,-20.950)-(79.600,-19.600) w0.500
+  deleted track B.Cu 15V (79.600,-19.600)-(78.400,-18.600) w0.500
+  deleted track B.Cu 15V (78.400,-18.600)-(77.000,-17.600) w0.500
+  deleted track B.Cu 15V (77.000,-17.600)-(75.900,-16.500) w0.500
+  deleted track B.Cu 15V (75.900,-16.500)-(74.450,-16.500) w0.500
+  C28: (72.2, -16.5) -> (71.9, -16.5); pads {'1': (74.15, -16.5), '2': (69.65, -16.5)}
+  track B.Cu 15V w0.5: (74.150,-16.500)-(74.450,-16.500)
+  via 15V at (74.850,-17.450) 0.4572/0.3
+  via 15V at (75.500,-17.450) 0.4572/0.3
+  track B.Cu 15V w0.5: (74.850,-16.600)-(74.850,-17.450)
+  track B.Cu 15V w0.5: (74.850,-17.450)-(75.500,-17.450)
+  track In3.Cu 15V w0.8: (80.300,-21.650)-(76.100,-17.450)
+  track In3.Cu 15V w0.8: (76.100,-17.450)-(74.850,-17.450)
+  deleted track B.Cu GND (76.500,-8.900)-(76.500,-12.000) w0.500
+  deleted track In2.Cu GND (76.500,-12.000)-(76.000,-12.500) w0.500
+  deleted via GND at (76.5, -12.0)
+  track B.Cu GND w0.5: (76.500,-8.900)-(76.500,-10.500)
+  track B.Cu GND w0.5: (76.500,-10.500)-(75.400,-11.600)
+  track B.Cu GND w0.5: (75.400,-11.600)-(75.400,-12.400)
+  via GND at (75.400,-12.400) 0.4572/0.3
+  deleted track F.Cu ADASEL2_ISO (53.400,15.000)-(53.750,14.650) w0.200
+  deleted track F.Cu ADASEL2_ISO (47.100,21.650)-(47.100,18.250) w0.200
+  deleted track F.Cu ADASEL2_ISO (53.750,14.650)-(53.750,14.250) w0.200
+  deleted track F.Cu ADASEL2_ISO (47.100,18.250)-(50.350,15.000) w0.200
+  deleted track F.Cu ADASEL2_ISO (53.750,14.250)-(53.050,13.550) w0.200
+  deleted track F.Cu ADASEL2_ISO (50.350,15.000)-(53.400,15.000) w0.200
+  deleted track F.Cu GPIO_BYPASS_RLY_ISOLATED (53.200,14.450)-(52.950,14.450) w0.200
+  deleted track F.Cu GPIO_BYPASS_RLY_ISOLATED (52.950,14.450)-(51.750,13.250) w0.200
+  deleted via GPIO_BYPASS_RLY_ISOLATED at (53.2, 14.45)
+  via GPIO_BYPASS_RLY_ISOLATED at (51.770,13.550) 0.4572/0.3
+  track In3.Cu GPIO_BYPASS_RLY_ISOLATED w0.2: (53.300,14.550)-(52.300,13.550)
+  track In3.Cu GPIO_BYPASS_RLY_ISOLATED w0.2: (52.300,13.550)-(51.770,13.550)
+  track F.Cu ADASEL2_ISO w0.2: (47.100,21.650)-(47.100,16.700)
+  track F.Cu ADASEL2_ISO w0.2: (47.100,16.700)-(49.550,14.250)
+  track F.Cu ADASEL2_ISO w0.2: (49.550,14.250)-(52.600,14.250)
+  track F.Cu ADASEL2_ISO w0.2: (52.600,14.250)-(53.030,13.820)
+  track F.Cu ADASEL2_ISO w0.2: (53.030,13.820)-(53.030,13.500)
+  deleted track F.Cu ADCLK_ISO (51.950,19.900)-(54.950,16.900) w0.200
+  deleted track F.Cu ADCLK_ISO (49.850,19.900)-(51.950,19.900) w0.200
+  deleted via ADCLK_ISO at (49.7, 19.75)
+  deleted track In3.Cu ADCLK_ISO (49.650,23.900)-(49.650,19.800) w0.200
+  via ADCLK_ISO at (49.750,20.900) 0.4572/0.3
+  track In3.Cu ADCLK_ISO w0.2: (49.650,23.900)-(49.650,21.000)
+  track In3.Cu ADCLK_ISO w0.2: (49.650,21.000)-(49.750,20.900)
+  track F.Cu ADCLK_ISO w0.2: (49.750,20.900)-(52.600,20.900)
+  track F.Cu ADCLK_ISO w0.2: (52.600,20.900)-(54.950,18.550)
+  track F.Cu ADCLK_ISO w0.2: (54.950,18.550)-(54.950,16.900)
+  deleted track B.Cu ISOADA1_OUT (48.600,23.100)-(52.100,19.600) w0.200
+  deleted track B.Cu ISOADA1_OUT (52.100,19.600)-(59.550,19.600) w0.200
+  track B.Cu ISOADA1_OUT w0.2: (48.600,23.100)-(50.500,21.200)
+  track B.Cu ISOADA1_OUT w0.2: (50.500,21.200)-(54.000,21.200)
+  track B.Cu ISOADA1_OUT w0.2: (54.000,21.200)-(55.600,19.600)
+  track B.Cu ISOADA1_OUT w0.2: (55.600,19.600)-(59.550,19.600)

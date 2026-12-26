@@ -2786,7 +2786,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "REF3025"
+		(property "Value" "REF3318"
 			(at 195.58 64.77 0)
 			(effects
 				(font
@@ -3173,7 +3173,7 @@
 				)
 			)
 		)
-		(property "Value" "422R"
+		(property "Value" "0R"
 			(at 231.14 53.34 270)
 			(effects
 				(font
@@ -4852,7 +4852,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "REF3025"
+		(property "Value" "REF3318"
 			(at 195.58 153.67 0)
 			(effects
 				(font
@@ -4998,8 +4998,8 @@
 				)
 			)
 		)
-		(property "Value" "1u"
-			(at 183.98 148.59 0)
+		(property "Value" "4.7u"
+			(at 185.08 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5239,7 +5239,7 @@
 				)
 			)
 		)
-		(property "Value" "422R"
+		(property "Value" "0R"
 			(at 231.14 142.24 270)
 			(effects
 				(font
@@ -5586,7 +5586,7 @@
 		)
 		(uuid "30185052-0856-5847-b521-ed9a10cd73af")
 	)
-	(text "REF3025 pin ids follow Proteus (1=GND 2=VIN 3=VOUT), not the TI datasheet - see STATUS.md."
+	(text "REF1/REF2 pin ids follow Proteus (1=GND 2=VIN 3=VOUT), not the TI datasheet - see STATUS.md."
 		(exclude_from_sim no)
 		(at 25.4 215.9 0)
 		(effects
@@ -5597,7 +5597,7 @@
 		)
 		(uuid "28d041f9-f6b8-5783-adef-3ba91a812941")
 	)
-	(text "v4: R19/R32 422R (E96, JLC stock) instead of 420R: 2.5 V x 820/(422+820) = 1.6506 V (420R: 1.6532 V)."
+	(text "v6: REF3318 = 1.8 V straight on REF_1V65 / REF_1V65_ISO (net names kept), R19/R32 0R; R30/R40 stay as its load (2.2 mA)."
 		(exclude_from_sim no)
 		(at 25.4 220.98 0)
 		(effects
@@ -5608,7 +5608,7 @@
 		)
 		(uuid "66e05b1b-2dd4-529a-8408-dbf90647b38c")
 	)
-	(text "v4: C109/C110 100n decouple REF_1V65 / REF_1V65_ISO (279 R source, 28 us; v3: no capacitor)."
+	(text "C109/C110 100n + C40/C6 1u: 1.1 uF at the reference output (0.1 to 10 uF allowed)."
 		(exclude_from_sim no)
 		(at 25.4 226.06 0)
 		(effects

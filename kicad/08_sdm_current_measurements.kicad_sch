@@ -6392,7 +6392,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B0512S-1WR3"
+		(property "Value" "B0512LS-1WR3"
 			(at 309.88 54.61 0)
 			(effects
 				(font
@@ -6401,7 +6401,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ac_psu:Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4"
+		(property "Footprint" "ac_psu:Converter_DCDC_B05xxLS-1WR3_SIP-4"
 			(at 317.5 50.8 0)
 			(effects
 				(font

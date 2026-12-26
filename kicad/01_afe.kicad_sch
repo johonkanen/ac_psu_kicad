@@ -1953,7 +1953,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ac_psu:WirePigtail_D6.0mm_Drill3.0mm"
+		(property "Footprint" "ac_psu:Wuerth_REDCUBE-PressFit_7462810_M3"
 			(at 127 71.12 0)
 			(effects
 				(font
@@ -2024,7 +2024,7 @@
 			)
 		)
 	)
-	(text "J5 = lead of the AFE choke (J5 - FILTER_OUT1, hole), J5S = SW wire of the leg-1 card (pigtail hole), net SW_AFE_1; the leg-2 card's SW wire lands on FILTER_IN1."
+	(text "J5 = lead of the AFE choke (J5 - FILTER_OUT1, hole), J5S = SW wire of the leg-1 card (M3 screw terminal), net SW_AFE_1; the leg-2 card's SW wire lands on FILTER_IN1."
 		(exclude_from_sim no)
 		(at 25.4 120.65 0)
 		(effects
@@ -2369,7 +2369,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ac_psu:WirePigtail_D6.0mm_Drill3.0mm"
+		(property "Footprint" "ac_psu:Wuerth_REDCUBE-PressFit_7462810_M3"
 			(at 210.82 60.96 0)
 			(effects
 				(font
@@ -4343,8 +4343,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 212.47 77.47 0)
+		(property "Value" "1M"
+			(at 211.92 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4420,8 +4420,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 212.47 87.63 0)
+		(property "Value" "1M"
+			(at 211.92 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4497,8 +4497,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 212.47 97.79 0)
+		(property "Value" "1M"
+			(at 211.92 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4574,8 +4574,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 196.47 77.47 0)
+		(property "Value" "1M"
+			(at 197.02 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4651,8 +4651,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 196.47 87.63 0)
+		(property "Value" "1M"
+			(at 197.02 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4728,8 +4728,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 196.47 97.79 0)
+		(property "Value" "1M"
+			(at 197.02 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5135,7 +5135,7 @@
 				)
 			)
 		)
-		(property "Value" "8.2k"
+		(property "Value" "820R"
 			(at 246.38 109.22 90)
 			(effects
 				(font
@@ -5475,8 +5475,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 311.53 123.19 0)
+		(property "Value" "1M"
+			(at 310.98 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5562,8 +5562,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 311.53 133.35 0)
+		(property "Value" "1M"
+			(at 310.98 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5639,8 +5639,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 311.53 143.51 0)
+		(property "Value" "1M"
+			(at 310.98 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5716,8 +5716,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 295.53 123.19 0)
+		(property "Value" "1M"
+			(at 296.08 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5793,8 +5793,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 295.53 133.35 0)
+		(property "Value" "1M"
+			(at 296.08 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5870,8 +5870,8 @@
 				)
 			)
 		)
-		(property "Value" "91K"
-			(at 295.53 143.51 0)
+		(property "Value" "1M"
+			(at 296.08 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6287,7 +6287,7 @@
 				)
 			)
 		)
-		(property "Value" "8.2k"
+		(property "Value" "820R"
 			(at 345.44 154.94 90)
 			(effects
 				(font
@@ -6623,7 +6623,7 @@
 			)
 		)
 	)
-	(text "v4: R7 10k (v3 1k: + leg unmatched, common-mode gain ~0.033 - ADA3 was FILTER_INPUT vs GND); C95-C98 1n C0G across the 10k legs (15.9 kHz, tap-node HF filter); R18/R9 8.2k (v3 100R) with C88/C89 4.7n -> 4.1 kHz."
+	(text "v4: R7 10k (v3 1k: + leg unmatched, common-mode gain ~0.033 - ADA3 was FILTER_INPUT vs GND); C95-C98 1n C0G across the 10k legs (15.9 kHz, tap-node HF filter); R18/R9 820R (v3 100R) with C88/C89 47n -> 4.1 kHz."
 		(exclude_from_sim no)
 		(at 193.04 129.54 0)
 		(effects
@@ -7115,7 +7115,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.0mm"
+		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.2mm"
 			(at 20.32 190.5 0)
 			(effects
 				(font
@@ -7211,7 +7211,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.0mm"
+		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.2mm"
 			(at 30.48 190.5 0)
 			(effects
 				(font
@@ -7307,7 +7307,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.0mm"
+		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.2mm"
 			(at 40.64 190.5 0)
 			(effects
 				(font
@@ -7403,7 +7403,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.0mm"
+		(property "Footprint" "ac_psu:Terminal_D4.0mm_Drill3.2mm"
 			(at 50.8 190.5 0)
 			(effects
 				(font

@@ -1,0 +1,43 @@
+== v6 step 22: U29 / U30 in the LS package, five small parts clear of their bodies
+  U29: Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4 -> Converter_DCDC_B05xxLS-1WR3_SIP-4 at (-23.5, -71.365) bottom
+  U30: Converter_DCDC_Mornsun_B05xxS-1WR3_SIP-4 -> Converter_DCDC_B05xxLS-1WR3_SIP-4 at (-58.25, 53.934) bottom
+  deleted track B.Cu SDM_RAW_VOLTAGE (-22.450,-70.550)-(-22.450,-66.050) w0.200
+  deleted track B.Cu SDM_RAW_VOLTAGE (-23.100,-71.200)-(-22.450,-70.550) w0.200
+  deleted track B.Cu SDM_RAW_VOLTAGE (-29.200,-72.450)-(-29.200,-70.500) w0.200
+  deleted track B.Cu SDM_RAW_VOLTAGE (-29.200,-70.500)-(-28.450,-69.750) w0.200
+  deleted track B.Cu SDM_RAW_VOLTAGE (-28.450,-69.750)-(-28.450,-66.250) w0.200
+  deleted track B.Cu SDM_RAW_VOLTAGE (-28.450,-66.250)-(-29.200,-65.500) w0.200
+  C161: (-28.41, -65.487) -> (-20.825, -70.09); pads {'1': (-20.05, -70.09), '2': (-21.6, -70.09)}
+  track B.Cu SHUNT1 w0.3: (-23.500,-70.090)-(-21.600,-70.090)
+  track B.Cu SDM_RAW_VOLTAGE w0.3: (-22.450,-66.050)-(-22.450,-67.700)
+  track B.Cu SDM_RAW_VOLTAGE w0.3: (-22.450,-67.700)-(-20.050,-70.100)
+  track B.Cu SDM_RAW_VOLTAGE w0.3: (-20.050,-70.090)-(-20.050,-70.800)
+  track B.Cu SDM_RAW_VOLTAGE w0.3: (-20.050,-70.800)-(-20.550,-71.300)
+  track B.Cu SDM_RAW_VOLTAGE w0.3: (-20.550,-71.300)-(-23.000,-71.300)
+  track B.Cu SDM_RAW_VOLTAGE w0.3: (-23.000,-71.300)-(-23.100,-71.200)
+  track B.Cu SDM_RAW_VOLTAGE w0.2: (-29.200,-72.450)-(-29.200,-71.200)
+  C71: (-30.736, -68.48) -> (-31.136, -68.48); pads {'1': (-31.136, -69.255), '2': (-31.136, -67.705)}
+  C73: (-29.181, -68.48) -> (-29.581, -68.48); pads {'1': (-29.581, -69.255), '2': (-29.581, -67.705)}
+  deleted track B.Cu MDATA (-27.490,-76.000)-(-26.300,-76.000) w0.200
+  deleted track B.Cu Net-(U5-MDAT) (-29.300,-76.600)-(-28.700,-76.000) w0.200
+  deleted track B.Cu Net-(U5-MDAT) (-29.300,-78.300)-(-29.300,-76.600) w0.200
+  deleted track B.Cu Net-(U5-MDAT) (-30.300,-79.300)-(-29.300,-78.300) w0.200
+  deleted track B.Cu Net-(U5-MDAT) (-28.700,-76.000)-(-28.510,-76.000) w0.200
+  R55: (-28.0, -76.0) -> (-29.81, -78.0); pads {'1': (-30.32, -78.0), '2': (-29.3, -78.0)}
+  track B.Cu MDATA w0.2: (-29.300,-78.000)-(-28.300,-78.000)
+  track B.Cu MDATA w0.2: (-28.300,-78.000)-(-26.300,-76.000)
+  track B.Cu Net-(U5-MDAT) w0.2: (-30.320,-78.000)-(-30.320,-79.280)
+  track B.Cu Net-(U5-MDAT) w0.2: (-30.320,-79.280)-(-30.300,-79.300)
+  deleted track B.Cu GND (-27.520,-82.300)-(-27.520,-78.500) w0.300
+  deleted track B.Cu VCC (-28.480,-78.500)-(-29.000,-79.400) w0.300
+  C64: (-28.0, -78.5) -> (-29.4, -80.83); pads {'1': (-29.4, -81.31), '2': (-29.4, -80.35)}
+  track B.Cu VCC w0.3: (-29.000,-79.400)-(-29.400,-79.800)
+  track B.Cu VCC w0.3: (-29.400,-79.800)-(-29.400,-80.350)
+  track B.Cu GND w0.3: (-29.400,-81.310)-(-29.400,-82.300)
+  deleted track B.Cu 5V_ISOL (-58.225,45.400)-(-58.250,47.584) w0.300
+  deleted track B.Cu ISOGND (-59.775,45.400)-(-59.775,49.450) w0.300
+  C162: (-59.0, 45.4) -> (-57.775, 44.1); pads {'1': (-57.0, 44.1), '2': (-58.55, 44.1)}
+  track B.Cu 5V_ISOL w0.3: (-57.000,44.100)-(-57.000,46.350)
+  track B.Cu 5V_ISOL w0.3: (-57.000,46.350)-(-58.250,47.580)
+  track B.Cu ISOGND w0.3: (-58.540,44.100)-(-59.770,45.330)
+  track B.Cu ISOGND w0.3: (-59.770,45.330)-(-59.770,49.450)
