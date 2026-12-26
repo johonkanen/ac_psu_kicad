@@ -29,8 +29,12 @@ def swap(b, refs, fpid, places=None):
         if name(old) == fpid.split(":")[1]:
             raise SystemExit(f"{ref} already has {fpid} (step already applied?)")
         net = {p.GetNumber(): p.GetNetname() for p in old.Pads()}
-        olds.append((ref, old, net))
-    for ref, old, net in olds:
+        gaps = {}                                       # local clearances live on the board's pads only (step 28)
+        for p in old.Pads():
+            if p.GetLocalClearance() is not None:
+                gaps[p.GetNumber()] = max(p.GetLocalClearance(), gaps.get(p.GetNumber(), 0))
+        olds.append((ref, old, net, gaps))
+    for ref, old, net, gaps in olds:
         new = load_fp(fpid)
         new.SetReference(ref)
         new.SetValue(b.comps[ref]["value"] if ref in b.comps else old.GetValue())
@@ -60,8 +64,10 @@ def swap(b, refs, fpid, places=None):
         for p in new.Pads():
             if net.get(p.GetNumber()):
                 p.SetNet(b.net(net[p.GetNumber()]))
+            if p.GetNumber() in gaps:
+                p.SetLocalClearance(gaps[p.GetNumber()])
         b.log.append(f"{ref}: {name(old)} -> {name(new)} at {at(new)}{' bottom' if new.IsFlipped() else ''}")
-    for ref, old, net in olds:
+    for ref, old, net, gaps in olds:
         b.b.Delete(old)
 
 

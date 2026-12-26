@@ -2,7 +2,7 @@
 
 | File | |
 |---|---|
-| `jlc_bom.csv` | Assembly BOM in JLC's format (Comment, Designator, Footprint, JLCPCB Part #): v6 (2026-12-01) 84 lines, 292 SMD parts (132 top, 160 bottom) that JLC places; v5 text: 82 lines, 277 SMD parts that JLC places (no THT: the user fits relays, Y caps, modules and connectors). v5 complete (2026-11-15): every schematic part is in this BOM or in `hand_fit.csv`, except TR1 (off-board) and U17 (spare, not fitted) |
+| `jlc_bom.csv` | Assembly BOM in JLC's format (Comment, Designator, Footprint, JLCPCB Part #): v6 86 lines, 292 SMD parts (132 top, 160 bottom) that JLC places; v5 text: 82 lines, 277 SMD parts that JLC places (no THT: the user fits relays, Y caps, modules and connectors). v5 complete (2026-11-15): every schematic part is in this BOM or in `hand_fit.csv`, except TR1 (off-board) and U17 (spare, not fitted) |
 | `jlc_cpl.csv` | Assembly CPL (Designator, Mid X, Mid Y, Layer, Rotation) for exactly those parts, made by `make_fab.sh` |
 | `hand_fit.csv` | Everything JLC does not assemble: source, JLC code where one exists, and why it is hand-fitted |
 | `check_fab.py` | Run by `make_fab.sh` first: every board part is in exactly one of `jlc_bom.csv` / `hand_fit.csv` (U4-U6 in both on purpose), JLC parts are SMD; lists the vias in pads to `out/via_in_pad.txt` |
@@ -49,7 +49,8 @@ inductance is measured.
 ## v6 baseboard (2026-12-01)
 
 Order flow: `flock ~/.cache/ac_psu_heavy.lock fab/make_fab.sh` (plots with the zones refilled), upload
-`fab/out/ac_psu_gerber.zip`: **6 layers, 1.6 mm, stack-up JLC06161H-3313**, 1 oz outer / 0.5 oz inner, milled slots
+`fab/out/ac_psu_gerber.zip`: **6 layers, 1.6 mm, stack-up JLC06161H-3313**, 1 oz outer / 0.5 oz inner, **ENIG**, PCB remark
+**"40 press-fit holes, 1.475 mm finished, ±0.05 mm"**, milled slots
 on Edge.Cuts, **"via in pad: yes, filled and capped"** for the 90 vias in SMD pads listed in `out/via_in_pad.txt`.
 Assembly on **both sides**: `fab/jlc_bom.csv` + `fab/jlc_cpl.csv` (292 parts), **check every rotation in JLC's
 preview** (the corrections in `make_cpl.py` have not been through a real order). Fiducials FID1-FID6
@@ -73,7 +74,7 @@ wire pigtails, J7S / J10 REDCUBE THR M4, U29 / U30 B0512LS-1WR3 (THT on the bott
 | R59, R75, R94 | 470R 0805 1/8 W C17710 | 470R 0805 0.5 W C441978 | 0.12-0.17 W in them |
 | Q13, Q14 | 2N7002 C8545 | AO3400A C20917 | Relay coils switched from 3.3 V logic; the 2N7002 may need 2.5 V just to start conducting. Same pins |
 | R30, R40 | 820R 5 % C54920831 | 820R 1 % C25135 | They set REF_1V65 (since v6 step 27: the load of the REF3318) |
-| C5 / C17 | 1 uF / 100 nF | 4.7 uF 10 V 0402 C23733 | U10 needs 2.2 uF at its output; AVDD of AD1 is its reference |
+| C5, C16, C39 / C17 | 1 uF / 100 nF | 4.7 uF 10 V 0402 C23733 | U10 and U3 need 2.2 uF at their outputs (C16, C39: v6 step 28); AVDD of AD1 is its reference |
 | D11 | BAS16WSQ C2942457 (gone) | BAS16WS C2919740 | same diode |
 | D14, D15 | ES2DA C698723 (gone) | ES2D C382964 | same diode, SMA |
 | C111, C112 | 47 nF 1 kV C54916903 (gone) | 47 nF 630 V Murata C97970 | 71 % at 450 V |
@@ -82,6 +83,10 @@ Rotation of the bottom-side parts: `make_cpl.py` now uses 180 - angle + correcti
 kicad-jlcpcb-tools; the packages of U18, U25 / U26 and R87 and the SMB diode D13 got their missing table entry. Parts with
 a polarity or pin 1 that change: C15, C28, C137, C138, D5, D9, D10, D13, D15, Q13, U5, U18-U21, U25-U27, R87. JLC's
 preview still decides.
+
+**Corrected 2026-12-26:** no correction for D_SMA, D_SMB and D_SOD-323 (180 before: all 13 diodes would have been placed
+backwards), 0 for C15, C28, C113 by JLC code, 270 for SOT-23-6 (U28). Source: the JLC previews recorded in
+kicad-jlcpcb-tools (`tests/fixtures/jlcfootprint/truth_presses.csv`) and JLC's drawing names. Unknown: C116, C137, C138.
 **Stock for 5 boards (2026-12-01, `jlc_stock_2026-12-01.json`):** every JLC BOM line in stock except AMC1306M05
 (U4-U6: 2 for 15, the user buys from Mouser/Digikey as before) and **ICE5AR0680AG (U18: 3 for 5; new shortage: buy
 from a distributor or order fewer boards)**. Hand-fit: FKK5R0020FE 0 at JLC (distributor, as planned). Rerun
@@ -127,7 +132,7 @@ Open items that need a decision or a measurement by the user. Tick them off here
 | U1, U7 | OPA2353EA (16 in stock) | TI OPA2350EA/2K5 (C115876) | Same family and VSSOP-8 pinout, rail-to-rail in/out, 2.7–5.5 V (3.3 V here), 38 MHz vs 44 MHz GBW: plenty for the 50 Hz voltage measurements. Cheaper fallback: TLV9062IDGKR (C398356, 10 MHz). |
 | REF1, REF2 | REF3025AIDBZR (2.5 V) | **TI REF3318AIDBZR (C115877)**, v6 step 27 (2026-12-26) | 1.8 V, straight on REF_1V65 / REF_1V65_ISO. Same SOT-23-3 (DBZ) pinout: 1 IN, 2 OUT, 3 GND. Output capacitor 0.1-10 uF (C40 / C6 1 uF + 100 nF), sources and sinks 5 mA. |
 | AD1 | ADS7056IRUGR | bought by the user, not in the JLC BOM (`hand_fit.csv`) | Consign the parts to JLC (X2QFN-8, 0.5 mm pitch) rather than hand-solder. |
-| R7 | 1k | **10k** (C25744), v4 fix 11 | U1B's + leg is now matched to its 10k feedback. With 1k, ADA3 measured about 0.0366·V(FILTER_INPUT) − 0.0038·V(LEMOUT) against GND: a common-mode gain of ≈ 0.033. Now it measures 0.0366 × (LEMOUT − FILTER_INPUT) around 1.65 V, so **the firmware scaling of ADA3 changes**. |
+| R7 | 1k | **10k** (C25744), v4 fix 11 | U1B's + leg is matched to its 10k feedback (with 1k, a common-mode gain of about 0.033). With the 1M dividers ADA3 is (LEMOUT − FILTER_INPUT) / 300 around 1.8 V. |
 | R18, R9 | 100R | 820R (C25135), v6 step 27 (8.2k in v4) | With C88/C89 47 nF X7R (C106260): 4.1 kHz output filter on ADA2/ADA3, low resistance for the multiplexer U11. |
 | C42 / C2 | 1n | 100 nF (C1525), v6 step 27 / 10 nF C0G (C22400107) | With R39 820R / R77 8.2k: 1.9 kHz DC-link filters (ADA1 = DC+, ISOADA3 = ISODC+). |
 | C95–C106 | (new, v4 fix 11) | 1 nF C0G 0402 (C307441) | Across every 10k leg of the six difference amplifiers (15.9 kHz): tap-node filter (reports/noise finding 1). |
@@ -164,7 +169,7 @@ spares from Mouser/DigiKey if more than 5 boards), U19/U20 ISO7760FDWR (C2878538
 CA-IS3742LW (C4944981), U22–U24 AMC1311BDWVR (C783598), U25/U26 OPA2350EA (C115876, with U1/U7), U27
 TPS73033DBVR (C57424, with U3/U10; the schematic names the DBVT reel, the same part). Picked: U28
 TPS54202DDCR (TI, C191884); D11 BAS16WSQ (Yangjie, C2942457); D12 US1M (MDD, basic, C412437); D13
-SMBJ170A (LGE, C713706); D14/D15 ES2DA (Yangjie, C698723); D16 SS310 (MDD, C15874); Q15 MMBT3904 (CJ,
+SMBJ170A (LGE, C713706; now SMBJ150A C123818); D14/D15 ES2DA (Yangjie, C698723); D16 SS310 (MDD, C15874); Q15 MMBT3904 (CJ,
 basic, C20526); Q16 MMBT3906LT1G (onsemi, C53444). Hand-fit (`hand_fit.csv`): T1 (wound by the user;
 W1 = its CTRL flying-lead holes), J13/J14 (1x2 header C32713268 + a double-insulated 2-wire cable),
 PEC1/PEC2 (PIN terminals, like PE1).

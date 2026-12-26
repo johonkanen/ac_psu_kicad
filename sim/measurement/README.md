@@ -24,8 +24,9 @@ the FPGA runs: 40 kHz for the bridges, 150 kHz for the DAB. All errors are volts
    with the duty, so no calibration could remove it. Now REF1 / REF2 are REF3318 (1.8 V, +-5 mA) straight on the node, R19 /
    R32 = 0R: 0.02 V or less in the same case. R30 / R40 **must stay fitted**: the 2.2 mA they draw keeps the reference's
    output impedance near 5 ohm (unloaded it is tens of ohms). What is left is the 1 % resistors: 1.8 V per 100 V on 95 % of
-   boards, none on average; 0.1 % resistors would lower it. Range +450 / -520 V. **The zero moves from about 8190 to about
-   8940 counts** (card: `zero` in the scaling table). The nets keep the names REF_1V65 / REF_1V65_ISO.
+   boards, none on average; 0.1 % resistors would lower it. Range +450 / -520 V in the model; the op-amps are only specified to
+   50 mV from the rail, so count on **+415 V** (3.3 V rail 2 % low) to +435 V. **The zero moves from about 8190 to about 8940
+   counts, 8900 on the isolated channels** (card: `zero` in the scaling table). The nets keep the names REF_1V65 / REF_1V65_ISO.
    The built board (220k : 2.2k) has this error too, 4.5 times larger.
 3. **Multiplexer U11: reduced in v6 step 27.** Its 23 pF common terminal takes the last position's voltage into the next
    channel. With the 8.2k sources used before, ADA2 read 9 V low (2.1 us a position) or 15 V low (1.17 us, the rate measured on
@@ -35,7 +36,8 @@ the FPGA runs: 40 kHz for the bridges, 150 kHz for the DAB. All errors are volts
    the reading of a 31.5 A peak current reaches only 22 A; at 10 nH it clips most of the time. No figure was found for
    the FKK5R0020FE. Measure it on the first board with a current step and set R73 / R74 / C92 to L / R. Also, the AMC1306M05 is
    linear to +-25 A and clips at +-32 A: the 4 kW, 1 s case peaks at 31.5 A.
-5. **Accuracy before calibration** (1 % resistors): gain within 1.9 %, zero within 4 V.
+5. **Accuracy before calibration** (1 % resistors): gain within 1.9 %, zero within 4 V, **plus the ADC's own
+   reference**: it is the 3.3 V rail (+-2 %), which adds 2 % of gain and up to 11 V of zero on the AC channels. Calibrate each board.
 6. **The noise on the first board's vac_in is not explained.** Its sense nodes picked up more from the DC link (0.19 V per
    volt of ripple, new board 0.0005), but +-19 V would need about 100 V of ripple, or 150 V of common mode. So another way in is
    likely, such as the ground between the boards or off-board wiring. The new filters take 150 kHz down by 53 dB if it comes in before

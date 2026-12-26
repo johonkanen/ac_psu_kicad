@@ -16,8 +16,9 @@ P <-> I reinforced, P/I <-> E basic; see STATUS.md "v4 fix 13/14"; v5: P/I <-> C
 none - CTRL is bonded to PE).
 """
 YCAPS = set("C7 C10 C13 C14 C19 C20 C22 C23 C29 C30 C31 C32 C59 C60".split())
-P_SEEDS = {"GND", "PGND", "DC+"}
-I_SEEDS = {"ISOGND", "ISOPGND", "ISODC+"}
+# the switch nodes of the cards reach the board only through their terminals, so no part joins them to a domain
+P_SEEDS = {"GND", "PGND", "DC+", "SW_AFE_1"}
+I_SEEDS = {"ISOGND", "ISOPGND", "ISODC+", "SW_INV_B"}
 C_SEEDS = {"CTRLGND", "CTRLGND_A"}
 # required copper gap (mm) between domains on one layer: reinforced P-I and P/I-C, basic to PE
 # (C-E: none, CTRL is bonded to PE)

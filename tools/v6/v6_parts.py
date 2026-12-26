@@ -156,4 +156,6 @@ VALUES_27 = {"REF1": ("REF3025", "REF3318", _REF), "REF2": ("REF3025", "REF3318"
              "R19": ("422R", "0R", _REF), "R32": ("422R", "0R", _REF),
              "R18": ("8.2k", "820R", _MUX), "R9": ("8.2k", "820R", _MUX), "R39": ("8.2k", "820R", _MUX),
              "C88": ("4.7n C0G", "47n", _MUX), "C89": ("4.7n C0G", "47n", _MUX), "C42": ("10n C0G", "100n", _MUX)}
-VALUES = {**VALUES_26, **VALUES_27}
+# step 28 (review 2026-12-26): U3 (TPS73033) needs 2.2 uF at its output; VCC had 2.7 uF, most of it 18 ... 35 mm away
+VALUES_28 = {r: ("1u", "4.7u", "v6 step 28: VCC regulator U3 needs 2.2 uF at least, as U10 (C5)") for r in ("C16", "C39")}
+VALUES = {**VALUES_26, **VALUES_27, **VALUES_28}

@@ -1,0 +1,104 @@
+layer,a,b,x,y,gap
+B.Cu,C112-1 [AUX_VIN],track [GND],73.5,-52.3,1.74
+B.Cu,C112-1 [AUX_VIN],via [GND],73.5,-52.3,1.71
+B.Cu,C112-1 [AUX_VIN],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],73.5,-52.3,1.50
+B.Cu,C112-2 [GND],R98-1 [DC+],68.0,-48.6,1.65
+B.Cu,C112-2 [GND],R98-2 [AUX_VIN],74.0,-48.6,2.49
+B.Cu,C112-2 [GND],track [AUX_VIN],73.7,-50.0,2.30
+B.Cu,C112-2 [GND],track [DC+],68.0,-50.0,1.65
+B.Cu,C112-2 [GND],track [DC+],68.0,-50.8,1.65
+B.Cu,C112-2 [GND],via [DC+],67.6,-51.4,2.12
+B.Cu,C61-2 [ISOPGND],zone 'Proteus B.Cu pour 5 (fix 14)' [ISODC+],-41.7,8.8,1.98
+B.Cu,C72-2 [ISOPGND],zone 'Proteus B.Cu pour 5 (fix 14)' [ISODC+],-6.2,8.9,1.98
+B.Cu,C8-2 [ISOPGND],zone 'Proteus B.Cu pour 5 (fix 14)' [ISODC+],29.7,8.7,1.95
+B.Cu,D12-A [AUX_DRAIN],R105-2 [GND],80.9,-45.1,1.52
+B.Cu,D12-A [AUX_DRAIN],track [GND],80.9,-45.1,1.79
+B.Cu,D13-A [AUX_VIN],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],77.0,-53.3,2.36
+B.Cu,R11-1 [Net-(R11-Pad1)],track [FILTER_INPUT],-32.1,-15.8,2.22
+B.Cu,R11-1 [Net-(R11-Pad1)],track [FILTER_INPUT],-37.9,-15.8,2.24
+B.Cu,R11-2 [FILTER_INPUT],track [Net-(R11-Pad1)],-32.1,-15.8,2.09
+B.Cu,R14-1 [Net-(R14-Pad1)],track [AC_IN_1],-28.4,-31.9,2.22
+B.Cu,R14-1 [Net-(R14-Pad1)],track [AC_IN_1],-28.4,-32.8,2.24
+B.Cu,R14-2 [AC_IN_1],track [Net-(R14-Pad1)],-28.4,-31.8,2.09
+B.Cu,R4-1 [Net-(R4-Pad1)],track [LEMOUT],-31.3,-19.9,2.22
+B.Cu,R4-1 [Net-(R4-Pad1)],track [LEMOUT],-32.2,-19.9,2.30
+B.Cu,R4-2 [LEMOUT],track [Net-(R4-Pad1)],-31.2,-19.8,2.09
+B.Cu,R41-1 [Net-(R27-Pad2)],track [DC+],59.5,-30.7,2.40
+B.Cu,R41-2 [DC+],track [Net-(R27-Pad2)],59.5,-30.7,2.40
+B.Cu,R41-2 [DC+],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],59.5,-30.7,1.39
+B.Cu,R60-1 [Net-(R60-Pad1)],track [INU_FILTER_INPUT],-49.1,43.7,2.40
+B.Cu,R60-2 [INU_FILTER_INPUT],track [Net-(R60-Pad1)],-20.1,43.7,2.40
+B.Cu,R62-2 [INDUCTOR_OUTPUT],track [Net-(R62-Pad1)],-20.1,48.0,2.40
+B.Cu,R65-1 [Net-(R65-Pad1)],track [AC_OUT_2],-18.8,37.3,2.40
+B.Cu,R65-2 [AC_OUT_2],track [Net-(R65-Pad1)],-18.8,37.3,2.40
+B.Cu,R70-1 [Net-(R69-Pad2)],track [AC_OUT_1],-27.2,33.7,2.40
+B.Cu,R70-2 [AC_OUT_1],track [Net-(R69-Pad2)],-18.7,33.7,2.40
+B.Cu,R79-5 [unconnected-(R79-COM_2-Pad5)],zone 'Proteus B.Cu pour 13 (fix 14)' [AC_OUT_1],-84.7,-4.1,2.07
+B.Cu,R81-1 [Net-(R80-Pad2)],track [ISODC+],-14.6,15.0,2.40
+B.Cu,R81-2 [ISODC+],R83-2 [ISOPGND],-14.6,15.0,2.35
+B.Cu,R81-2 [ISODC+],track [Net-(R80-Pad2)],-14.6,15.0,2.40
+B.Cu,R83-2 [ISOPGND],zone 'Proteus B.Cu pour 5 (fix 14)' [ISODC+],-10.5,15.2,1.95
+B.Cu,R91-2 [INU_SHUNT1],track [INU_CHOKE],-81.0,50.4,0.90
+B.Cu,R95-1 [Net-(R12-Pad2)],track [AC_IN2],-33.9,-24.6,2.22
+B.Cu,R95-2 [AC_IN2],track [Net-(R12-Pad2)],-33.9,-24.6,2.09
+B.Cu,R98-1 [DC+],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],68.0,-48.6,1.50
+B.Cu,R98-2 [AUX_VIN],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],74.0,-48.6,1.50
+B.Cu,track [AUX_VIN],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],73.7,-50.0,1.55
+B.Cu,track [AUX_VIN],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],74.0,-48.6,1.71
+B.Cu,track [DC+],track [GND],68.0,-50.0,2.40
+B.Cu,track [DC+],track [GND],68.0,-50.8,2.40
+B.Cu,track [DC+],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],59.5,-30.7,2.02
+B.Cu,track [DC+],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],59.5,-34.0,2.33
+B.Cu,track [DC+],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],68.0,-50.0,1.81
+B.Cu,track [DC+],zone 'Proteus B.Cu pour 0 (fix 14)' [PGND],68.0,-50.8,1.90
+B.Cu,track [ISOPGND],zone 'Proteus B.Cu pour 5 (fix 14)' [ISODC+],-10.5,15.2,2.00
+B.Cu,track [ISOPGND],zone 'Proteus B.Cu pour 5 (fix 14)' [ISODC+],-34.2,16.3,2.00
+B.Cu,via [15V_ISO],zone 'Proteus B.Cu pour 5 (fix 14)' [ISODC+],13.5,19.2,1.95
+B.Cu,via [Net-(U2-+)],zone 'Proteus B.Cu pour 5 (fix 14)' [ISODC+],14.2,29.5,1.95
+B.Cu,via [Net-(U2--)],zone 'Proteus B.Cu pour 5 (fix 14)' [ISODC+],14.1,27.4,1.95
+F.Cu,C111-1 [AUX_VIN],track [GND],77.5,-52.6,1.97
+F.Cu,C111-2 [GND],track [AUX_VIN],76.8,-48.9,2.10
+F.Cu,C12-2 [PGND],zone 'Proteus F.Cu pour 5 (fix 14)' [DC+],52.1,-36.6,1.50
+F.Cu,C68-1 [GND],track [DC+],68.8,-13.0,2.26
+F.Cu,C68-1 [GND],track [DC+],68.8,-6.1,2.26
+F.Cu,C68-2 [DC+],track [GND],68.8,-13.0,2.26
+F.Cu,C8-1 [ISODC+],zone 'Proteus F.Cu pour 8 (fix 14)' [ISOPGND],19.7,8.7,1.73
+F.Cu,R136-2 [AUX_ST1],R141-2 [AUX_LV1],71.0,-7.7,0.65
+F.Cu,R137-1 [AUX_ST1],R142-1 [AUX_LV1],72.8,-5.3,0.65
+F.Cu,R137-2 [AUX_ST2],R142-2 [AUX_LV2],75.8,-5.3,0.65
+F.Cu,R138-1 [AUX_ST2],R143-1 [AUX_LV2],77.6,-5.3,0.65
+F.Cu,R138-1 [AUX_ST2],R143-2 [AUX_LOVP],77.6,-7.7,2.07
+F.Cu,R138-1 [AUX_ST2],track [AUX_GATE],77.6,-7.7,2.21
+F.Cu,R138-2 [AUX_GATE],R143-1 [AUX_LV2],77.6,-5.3,2.07
+F.Cu,R138-2 [AUX_GATE],track [AUX_ST2],75.8,-7.7,2.16
+F.Cu,R141-2 [AUX_LV1],REF1-1 [GND],71.0,-5.3,2.13
+F.Cu,R142-1 [AUX_LV1],REF1-1 [GND],72.8,-5.3,2.02
+F.Cu,R142-1 [AUX_LV1],track [GND],72.8,-5.3,2.45
+F.Cu,R142-2 [AUX_LV2],via [REF_1V65],75.8,-5.3,2.44
+F.Cu,R143-1 [AUX_LV2],track [AUX_LOVP],77.6,-5.3,2.21
+F.Cu,R143-1 [AUX_LV2],track [REF_1V65],77.6,-5.3,2.14
+F.Cu,R143-1 [AUX_LV2],via [REF_1V65],77.6,-5.3,1.98
+F.Cu,R143-2 [AUX_LOVP],track [AUX_LV2],75.8,-5.3,2.16
+F.Cu,R79-2 [RELAY_DRIVE_ISO],zone 'Proteus F.Cu pour 31 (fix 14)' [AFE_RELAY],-72.0,9.9,1.99
+F.Cu,R79-5 [unconnected-(R79-COM_2-Pad5)],zone 'Proteus F.Cu pour 31 (fix 14)' [AFE_RELAY],-84.7,-4.1,1.95
+F.Cu,R79-6 [15V_ISO],zone 'Proteus F.Cu pour 31 (fix 14)' [AFE_RELAY],-72.0,-0.3,1.95
+F.Cu,track [AUX_VIN],track [GND],76.8,-48.9,2.35
+F.Cu,via [15V_ISO],zone 'Proteus F.Cu pour 11' [ISODC+],13.5,19.2,1.62
+F.Cu,via [DAB_PWM_PRI_HI],zone 'Proteus F.Cu pour 5 (fix 14)' [DC+],44.5,-25.5,1.50
+F.Cu,via [DAB_PWM_PRI_LO],zone 'Proteus F.Cu pour 5 (fix 14)' [DC+],45.1,-25.5,1.50
+F.Cu,via [GPIO_BYPASS_RLY_ISO],zone 'Proteus F.Cu pour 31 (fix 14)' [AFE_RELAY],-64.1,13.0,2.12
+F.Cu,via [ISOGND],zone 'Proteus F.Cu pour 31 (fix 14)' [AFE_RELAY],-67.8,11.7,1.99
+F.Cu,via [Net-(U7B--)],zone 'Proteus F.Cu pour 11' [ISODC+],2.8,34.1,2.39
+F.Cu,via [PWM_G2],zone 'Proteus F.Cu pour 5 (fix 14)' [DC+],43.5,-25.5,1.50
+F.Cu,via [PWM_G4],zone 'Proteus F.Cu pour 5 (fix 14)' [DC+],60.1,-23.9,1.80
+F.Cu,via [PWM_G4],zone 'Proteus F.Cu pour 5 (fix 14)' [DC+],61.6,-25.5,1.50
+F.Cu,zone 'Proteus F.Cu pour 11' [ISODC+],zone 'Proteus F.Cu pour 8 (fix 14)' [ISOPGND],0.0,0.0,2.00
+In1.Cu,C11-1 [DC+],track [GPIO_BYPASS_RLY],26.5,-33.2,2.02
+In1.Cu,via [GND],zone 'v6 aux P In1.Cu AUX_DRAIN' [AUX_DRAIN],79.1,-38.1,2.00
+In1.Cu,via [GND],zone 'v6 aux P In1.Cu AUX_DRAIN' [AUX_DRAIN],81.6,-40.4,2.00
+In2.Cu,C11-1 [DC+],track [VCC],26.5,-33.2,2.28
+In2.Cu,C12-1 [DC+],zone 'v5 aux P In2.Cu GND' [GND],62.1,-36.6,2.36
+In2.Cu,R79-1 [AFE_RELAY],track [15V_ISO],-69.5,4.8,2.16
+In2.Cu,T1-11 [AUX_VIN],zone 'v5 aux P In2.Cu GND' [GND],76.8,-48.9,2.00
+In4.Cu,via [GND],zone 'v6 aux P In4.Cu AUX_DRAIN' [AUX_DRAIN],79.1,-38.1,2.00
+In4.Cu,via [GND],zone 'v6 aux P In4.Cu AUX_DRAIN' [AUX_DRAIN],81.6,-40.4,2.00

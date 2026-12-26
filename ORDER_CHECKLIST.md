@@ -90,13 +90,16 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 26; card:
       list. The list is corrected (C2682419), the holes and outlines match its drawing, three small parts moved.
 - [x] **ISOPGND path from J38** (v6 step 23): 0.9 mm wide at its narrowest place before, 5.7 mm now.
 - [x] **Screw holes 3.2 mm** (v6 step 24) at H1-H4, PE1-PE8, PEC1 and PEC2; no track or via under the PEC1 screw any more.
-- [ ] **PEC2 lug:** 6 mm outer diameter at most (1.06 mm to the W1.1 pad after the move in step 18).
+- [ ] **PEC1 and PEC2 lugs:** 6 mm outer diameter at most (PEC1: tracks 3.2 mm from the centre; PEC2: 1.06 mm to the W1.1 pad).
+- [ ] **Lugs on J5S and FILTER_IN1:** insulating sleeve, and point the tail of the J5S lug away from the DC+ terminal of the AFE
+      leg 1 card (about 2.3 mm between 6.6 mm lugs, estimated from the 3D model).
+- [ ] **Tightening torque of the 7462810 terminals:** read it from the Wuerth datasheet (the review quotes 0.5 N.m) and use a torque driver.
 - [ ] **Board ends against the end panels.** The board is 246.9 mm in 249 mm (measured; 250 mm stated): about
       1 mm at each end. The control end has isolated-side copper 0.55 mm inside the edge, so 1.6-2.1 mm from the
       earthed panel (rule 2.5 mm). Fit an insulating strip on the panel there, or pull that copper back (layout
       change).
 - [x] **Mounting holes H1-H4: metal or nylon standoffs** (v6 step 24): the live copper is cut back to 5.5 mm or more from
-      the hole centre, so metal ones are possible. Check at H1: pad 1 of J7S is 2.3 mm from the corner of a 6.4 mm hex
+      the hole centre, so metal standoffs are possible. **At H3 use a nylon screw:** a 6 mm head is 0.2 mm from the can of C8. Check at H1: pad 1 of J7S is 2.3 mm from the corner of a 6.4 mm hex
       standoff; turn a flat towards it (2.7 mm) or use nylon there.
 - [ ] **Six body overlaps from the original placement:** U9 with C67 / C58, film capacitor C21 with C23 / C19,
       C24 with C13 / C23 (0.35-1.7 mm in the drawing). Compare with the built unit.
@@ -112,7 +115,9 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 26; card:
       of U1 / U2 / U7) with a meter.
 - [x] **Two parts-list changes from the simulation** (v6 step 27, 2026-12-26, no layout change): REF3318 with 0R in R19 / R32;
       820R with 47 nF / 100 nF at U11.
-- [ ] **At bring-up: set the AC channels' zero to about 8940 counts** in the card's scaling table (was about 8140-8150), then calibrate.
+- [ ] **At bring-up: set the AC channels' zero** in the card's scaling table: about 8940 counts for vac_in and vfilt_in, about 8900
+      for vac_out and vfilt_out (was about 8140-8150). Then **calibrate each board before trusting a voltage limit**: the 2 % tolerance of the
+      3.3 V rail alone moves the AC zero by up to 11 V. AC readings are good to about +415 V; keep trip levels below 410 V.
 - [ ] **DAB shunt inductance:** measure on the first board, then set R73 / R74 / C92 (the filter assumes 5 nH).
 - [ ] **Stock on the order day:** `python3 fab/jlc_bom_check.py <boards>`.
 - [ ] **X2 capacitors C21 and C24:** the 6.8 uF type is 22 mm thick, the outline 20 mm; the discs C13, C19 and C23 stand
@@ -120,14 +125,16 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 26; card:
 
 ### Check in JLC's preview when ordering
 
-- [ ] **Rotation of every part, both sides** (292 parts). The bottom-side formula was corrected on 2026-12-23; it has not been
-      through a real order. Look first at C15, C28, C137, C138, D5, D9, D10, D13, D15, Q13, U5, U18-U21, U25-U27, R87.
+- [ ] **Rotation of every part, both sides** (292 parts). Corrected on 2026-12-26 for all 13 diodes, C15, C28, C113 and U28 from
+      recorded JLC previews; not through a real order yet. **Not known: C116, C137, C138** (find the + end). Then look at Q13, Q14,
+      U1, U3, U7, U10, U11, U18, U21, U25-U27, R87.
 
 ### Checked and fine (2026-12-05)
 
 - [x] J11 / J12 pin nets against the control card: 44 of 44 agree.
-- [x] Bus-voltage gaps: the 0.15 mm and 0.55 mm spots are now 2.5 mm (v6 step 17). The 117 remaining pairs under
-      2.5 mm are 1.4 mm or more at bus voltage.
+- [x] Bus-voltage gaps: the 0.15 mm and 0.55 mm spots are now 2.5 mm (v6 step 17). 103 pairs under
+      2.5 mm remain (`lib/v6_hv_gaps.csv`), 1.4 mm or more at bus voltage. Step 25 had put J5S 0.30 mm from GND on In4.Cu; fixed
+      in step 28, and `tools/v6/hv_gaps.py` now checks every pair.
 - [x] Copper loss at 20 A: narrow joints fixed in steps 16 and 17.
 - [x] DAB shunt R64 on the bottom side (v6 step 19, 2026-12-07), under its old place; the three R64 paths are
       0.2-0.25 mOhm higher through the vias (ISOPGND from J40 1.14 W, DAB_GROUND 0.32 W at 20 A).
@@ -179,7 +186,15 @@ Follows from the measurements:
       capacitors; a bleeder on each DC bus (for example 100k, 3 W or more); insulating press bars (G10); an insulating
       sheet at the front panel by the DAB secondary card (its DC+ lug is about 1 mm from the panel).
 - [ ] **DAB cards stay charged** when they are pulled out: discharge the split capacitors before touching them.
-- [ ] **FPGA before power-up** (tz100_ac_psu): PWM Q7 is held low and sent to `pwm_q7_flywire`; the inverter current has
+- [ ] **FPGA before power-up: the gate signals now reach the switches they are named after; on the built unit they did not.** Its
+      gate cards plug in with odd and even pins exchanged (the supply pins only match that way), so there `DAB_PWM_HI_SEC` drives
+      the low side Q12, G1 / G2 drive leg 2 (Q3 / Q4), G3 / G4 leg 1, Q5 / Q6 drive Q7 / Q8 and the reverse. On the new unit:
+      - **DAB: the default "secondary inverted" (dhb_test register 7 bit 0 = 1) is probably wrong** and would give the -50 A of
+        issues.md item 15. Find the right setting at low voltage with a current limit; it also depends on how the transformer's leads
+        are connected.
+      - **AFE and inverter: the two legs are exchanged**, so the bridge voltage has the opposite sign against the current and voltage
+        readings. Exchange the legs in the FPGA, and check the sign at low voltage before closing a current loop.
+- [ ] **FPGA before power-up, other items** (tz100_ac_psu): PWM Q7 is held low and sent to `pwm_q7_flywire`; the inverter current has
       the wrong sign and the scale of a 0.5 mOhm shunt (2 mOhm is fitted); the output relay R79 is not driven.
 - [ ] Wiring: keep the cards' switch-node wires away from the voltage sense runs on the baseboard (strips
       x -15 ... 52, y -25 ... -5 and x -10 ... 110, y 2 ... 58, IPC frame); noise baseline of the first board in

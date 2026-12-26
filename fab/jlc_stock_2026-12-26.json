@@ -5,7 +5,7 @@
   "refs": "R1,R7,R8,R17,R21,R37,R38,R46,R51,R52,R53,R76",
   "code": "C25744",
   "need": 60,
-  "stock": 36579021,
+  "stock": 36581766,
   "type": "base",
   "mpn": "0402WGF1002TCE",
   "describe": "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
@@ -16,7 +16,7 @@
   "refs": "R22",
   "code": "C2909354",
   "need": 5,
-  "stock": 96888,
+  "stock": 96848,
   "type": "expand",
   "mpn": "FRC0402F39R0TS",
   "describe": "-55℃~+155℃ 39Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
@@ -49,7 +49,7 @@
   "refs": "R50,R55,R72",
   "code": "C25105",
   "need": 15,
-  "stock": 3668916,
+  "stock": 3668577,
   "type": "base",
   "mpn": "0402WGF330JTCE",
   "describe": "-55℃~+155℃ 33Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
@@ -60,7 +60,7 @@
   "refs": "R86",
   "code": "C25077",
   "need": 5,
-  "stock": 2182771,
+  "stock": 2184085,
   "type": "base",
   "mpn": "0402WGF100JTCE",
   "describe": "-55℃~+155℃ 10Ω 50V 62.5mW Thick Film Resistor ±1% ±200ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
@@ -82,7 +82,7 @@
   "refs": "R78,R88,R89,R90",
   "code": "C4190",
   "need": 20,
-  "stock": 4071031,
+  "stock": 4068605,
   "type": "base",
   "mpn": "0603WAF2201T5E",
   "describe": "-55℃~+155℃ 100mW 2.2kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
@@ -104,7 +104,7 @@
   "refs": "R2,R3,R4,R5,R6,R11,R12,R13,R14,R15,R16,R27,R28,R35,R36,R41,R42,R60,R61,R62,R63,R65,R66,R67,R68,R69,R70,R71,R80,R81,R82,R83,R84,R85,R95,R256",
   "code": "C17927",
   "need": 180,
-  "stock": 1818000,
+  "stock": 1817112,
   "type": "base",
   "mpn": "1206W4F1004T5E",
   "describe": "-55℃~+155℃ 1MΩ 200V 250mW Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
@@ -115,7 +115,7 @@
   "refs": "R96,R97",
   "code": "C17888",
   "need": 10,
-  "stock": 2090923,
+  "stock": 2090723,
   "type": "base",
   "mpn": "1206W4F0000T5E",
   "describe": "-55℃~+155℃ 0Ω 200V 250mW Thick Film Resistor ±1% ±800ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
@@ -126,7 +126,7 @@
   "refs": "C9",
   "code": "C1523",
   "need": 5,
-  "stock": 4117571,
+  "stock": 4121441,
   "type": "base",
   "mpn": "0402B102K500NT",
   "describe": "1nF 50V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -137,7 +137,7 @@
   "refs": "C95,C96,C97,C98,C99,C100,C101,C102,C103,C104,C105,C106",
   "code": "C307441",
   "need": 60,
-  "stock": 125703,
+  "stock": 125653,
   "type": "expand",
   "mpn": "CL05C102JB5NNNC",
   "describe": "1nF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -170,7 +170,7 @@
   "refs": "C3,C4,C18,C26,C27,C37,C38,C42,C56,C64,C69,C70,C80,C81,C82,C83,C84,C85,C86,C87,C109,C110,C117,C118,C119,C120,C121,C122,C123,C124,C125,C126,C127,C128,C132,C133",
   "code": "C1525",
   "need": 180,
-  "stock": 42192839,
+  "stock": 42198859,
   "type": "base",
   "mpn": "CL05B104KO5NNNC",
   "describe": "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -178,10 +178,10 @@
  {
   "source": "bom",
   "comment": "1uF",
-  "refs": "C6,C16,C39,C40",
+  "refs": "C6,C40",
   "code": "C52923",
-  "need": 20,
-  "stock": 11839491,
+  "need": 10,
+  "stock": 11827510,
   "type": "base",
   "mpn": "CL05A105KA5NQNC",
   "describe": "1uF 25V X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -189,10 +189,10 @@
  {
   "source": "bom",
   "comment": "4.7uF 10V",
-  "refs": "C5,C17",
+  "refs": "C5,C16,C17,C39",
   "code": "C23733",
-  "need": 10,
-  "stock": 3616304,
+  "need": 20,
+  "stock": 3617954,
   "type": "base",
   "mpn": "CL05A475MP5NRNC",
   "describe": "10V 4.7uF X5R ±20% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -203,7 +203,7 @@
   "refs": "C43,C44,C55,C71,C73,C76,C77,C78,C140,C141,C148,C149,C150,C151,C152,C153,C154,C155,C156,C157,C158,C159",
   "code": "C14663",
   "need": 110,
-  "stock": 31003271,
+  "stock": 30979102,
   "type": "base",
   "mpn": "CC0603KRX7R9BB104",
   "describe": "100nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -214,7 +214,7 @@
   "refs": "C51,C52,C53,C54,C74,C75",
   "code": "C1603",
   "need": 30,
-  "stock": 802306,
+  "stock": 800252,
   "type": "base",
   "mpn": "CL10B221KB8NNNC",
   "describe": "220pF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -236,7 +236,7 @@
   "refs": "C36,C41",
   "code": "C29823",
   "need": 10,
-  "stock": 981412,
+  "stock": 981352,
   "type": "base",
   "mpn": "1206B475K500NT",
   "describe": "4.7uF 50V X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -247,7 +247,7 @@
   "refs": "C57,C58,C142,C143",
   "code": "C12891",
   "need": 20,
-  "stock": 1761620,
+  "stock": 1761394,
   "type": "base",
   "mpn": "CL31A226KAHNNNE",
   "describe": "22uF 25V X5R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -302,7 +302,7 @@
   "refs": "D8,D9,D17",
   "code": "C75074",
   "need": 15,
-  "stock": 52193,
+  "stock": 52213,
   "type": "expand",
   "mpn": "MM3Z5V1T1G",
   "describe": "-65℃~+150℃ 1 Independent 2uA@2V 300mW 4.8V~5.4V 5.1V 500Ω 60Ω SOD-323 Zener Diodes ROHS"
@@ -313,7 +313,7 @@
   "refs": "Q13,Q14",
   "code": "C20917",
   "need": 10,
-  "stock": 1196598,
+  "stock": 1195420,
   "type": "base",
   "mpn": "AO3400A",
   "describe": "-55℃~+150℃ 1 N-channel 1.45V 1.4W 30V 48mΩ@2.5V 5.7A 50pF 630pF 75pF 7nC@10V N-Channel SOT-23 MOSFETs ROHS"
@@ -390,7 +390,7 @@
   "refs": "R19,R32",
   "code": "C17168",
   "need": 10,
-  "stock": 12370278,
+  "stock": 12371259,
   "type": "base",
   "mpn": "0402WGF0000TCE",
   "describe": "-55℃~+155℃ 0Ω 50V 62.5mW Thick Film Resistor ±1% ±800ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
@@ -401,7 +401,7 @@
   "refs": "C88,C89",
   "code": "C106260",
   "need": 10,
-  "stock": 222828,
+  "stock": 222808,
   "type": "expand",
   "mpn": "CC0402KRX7R7BB473",
   "describe": "16V 47nF X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -456,7 +456,7 @@
   "refs": "C93",
   "code": "C138687",
   "need": 5,
-  "stock": 147671,
+  "stock": 147586,
   "type": "expand",
   "mpn": "CL32B106KBJNNNE",
   "describe": "10uF 50V X7R ±10% 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -489,7 +489,7 @@
   "refs": "R100",
   "code": "C22859",
   "need": 5,
-  "stock": 4444720,
+  "stock": 4443826,
   "type": "base",
   "mpn": "0603WAF100JT5E",
   "describe": "-55℃~+155℃ 100mW 10Ω 75V Thick Film Resistor ±1% ±400ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
@@ -511,7 +511,7 @@
   "refs": "R102",
   "code": "C23184",
   "need": 5,
-  "stock": 770304,
+  "stock": 770212,
   "type": "base",
   "mpn": "0603WAF4992T5E",
   "describe": "-55℃~+155℃ 100mW 49.9kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
@@ -522,7 +522,7 @@
   "refs": "R136,R137,R138,R141,R142,R143",
   "code": "C26119",
   "need": 30,
-  "stock": 73806,
+  "stock": 73606,
   "type": "expand",
   "mpn": "1206W4F1005T5E",
   "describe": "-55℃~+155℃ 10MΩ 200V 250mW Thick Film Resistor ±1% ±100ppm/℃ 1206 Chip Resistor - Surface Mount ROHS"
@@ -555,7 +555,7 @@
   "refs": "R140",
   "code": "C23162",
   "need": 5,
-  "stock": 21432439,
+  "stock": 21433964,
   "type": "base",
   "mpn": "0603WAF4701T5E",
   "describe": "-55℃~+155℃ 100mW 4.7kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
@@ -577,7 +577,7 @@
   "refs": "R109",
   "code": "C17673",
   "need": 5,
-  "stock": 4751704,
+  "stock": 4750753,
   "type": "base",
   "mpn": "0805W8F4701T5E",
   "describe": "-55℃~+155℃ 125mW 150V 4.7kΩ Thick Film Resistor ±1% ±100ppm/℃ 0805 Chip Resistor - Surface Mount ROHS"
@@ -588,7 +588,7 @@
   "refs": "R108",
   "code": "C26010",
   "need": 5,
-  "stock": 1087893,
+  "stock": 1087903,
   "type": "base",
   "mpn": "0805W8F3301T5E",
   "describe": "-55℃~+155℃ 125mW 150V 3.3kΩ Thick Film Resistor ±1% ±100ppm/℃ 0805 Chip Resistor - Surface Mount ROHS"
@@ -621,7 +621,7 @@
   "refs": "R133",
   "code": "C16840",
   "need": 5,
-  "stock": 274145,
+  "stock": 274165,
   "type": "expand",
   "mpn": "0603WAF1053T5E",
   "describe": "-55℃~+155℃ 100mW 105kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
@@ -632,7 +632,7 @@
   "refs": "R134",
   "code": "C25803",
   "need": 5,
-  "stock": 15830222,
+  "stock": 15826844,
   "type": "base",
   "mpn": "0603WAF1003T5E",
   "describe": "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
@@ -654,7 +654,7 @@
   "refs": "R110,R112,R114",
   "code": "C861539",
   "need": 15,
-  "stock": 64327,
+  "stock": 64350,
   "type": "expand",
   "mpn": "RT0603BRD076K8L",
   "describe": "-55℃~+155℃ 100mW 6.8kΩ 75V Thin Film Resistor ±0.1% ±25ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
@@ -665,7 +665,7 @@
   "refs": "R111,R113,R115,R116,R118,R120,R122,R124,R126",
   "code": "C95204",
   "need": 45,
-  "stock": 1635610,
+  "stock": 1635749,
   "type": "expand",
   "mpn": "RT0603BRD0710KL",
   "describe": "-55℃~+155℃ 100mW 10kΩ 75V Thin Film Resistor ±0.1% ±25ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
@@ -709,7 +709,7 @@
   "refs": "C145",
   "code": "C57112",
   "need": 5,
-  "stock": 6989439,
+  "stock": 6984133,
   "type": "base",
   "mpn": "0603B103K500NT",
   "describe": "10nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -720,7 +720,7 @@
   "refs": "C146",
   "code": "C1604",
   "need": 5,
-  "stock": 858389,
+  "stock": 857135,
   "type": "base",
   "mpn": "0603B222K500NT",
   "describe": "2.2nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -731,7 +731,7 @@
   "refs": "C147",
   "code": "C1588",
   "need": 5,
-  "stock": 2686020,
+  "stock": 2684202,
   "type": "base",
   "mpn": "CL10B102KB8NNNC",
   "describe": "-55℃~+125℃ 1nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -742,7 +742,7 @@
   "refs": "C139",
   "code": "C14860",
   "need": 5,
-  "stock": 958588,
+  "stock": 958586,
   "type": "expand",
   "mpn": "CL31B106KAHNNNE",
   "describe": "10uF 25V X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -764,7 +764,7 @@
   "refs": "C134",
   "code": "C15195",
   "need": 5,
-  "stock": 4070178,
+  "stock": 4070080,
   "type": "base",
   "mpn": "CL05B103KB5NNNC",
   "describe": "10nF 50V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -775,7 +775,7 @@
   "refs": "C135",
   "code": "C23630",
   "need": 5,
-  "stock": 2293242,
+  "stock": 2294188,
   "type": "base",
   "mpn": "CL10A225KO8NNNC",
   "describe": "16V 2.2uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -786,7 +786,7 @@
   "refs": "C136,C114,C160,C161,C162,C163",
   "code": "C15849",
   "need": 30,
-  "stock": 11916929,
+  "stock": 11916787,
   "type": "base",
   "mpn": "CL10A105KB8NNNC",
   "describe": "1uF 50V X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
@@ -819,7 +819,7 @@
   "refs": "C137,C138",
   "code": "C46550462",
   "need": 10,
-  "stock": 12147,
+  "stock": 12142,
   "type": "expand",
   "mpn": "MA16V470M8x10",
   "describe": "-55℃~+105℃ 10mm 16V 18mΩ@100kHz 2000hrs@105℃ 4.1A@100kHz 470uF 8mm Polarized Polymer SMD ±20% SMD,D8xL10mm Polymer Aluminum Capacitors ROHS"
@@ -863,7 +863,7 @@
   "refs": "U28",
   "code": "C191884",
   "need": 5,
-  "stock": 80991,
+  "stock": 80952,
   "type": "expand",
   "mpn": "TPS54202DDCR",
   "describe": "-40℃~+125℃@(TJ) 1 2A 4.5V~28V 45uA 500kHz Adjustable Buck Buck Built-in Yes SOT-23-6 DC-DC Converters ROHS"
@@ -885,7 +885,7 @@
   "refs": "D12",
   "code": "C412437",
   "need": 5,
-  "stock": 1713989,
+  "stock": 1714001,
   "type": "base",
   "mpn": "US1M",
   "describe": "-55℃~+150℃ 1 Independent 1.65V@1A 1A 1kV 30A 5uA@1kV 75ns SMA Fast Recovery / High Efficiency Diodes ROHS"
@@ -940,7 +940,7 @@
   "refs": "R258",
   "code": "C23140",
   "need": 5,
-  "stock": 3781083,
+  "stock": 3779031,
   "type": "base",
   "mpn": "0603WAF330JT5E",
   "describe": "-55℃~+155℃ 100mW 33Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
@@ -1050,7 +1050,7 @@
   "refs": "J13,J14",
   "code": "C32713268",
   "need": 10,
-  "stock": 155244,
+  "stock": 155234,
   "type": "expand",
   "mpn": "HX PZ2.54-1x2P ZZ",
   "describe": "-40℃~+105℃ 1 1kV 1x2P 2.54mm 2.5mm 2P 3A 3mm 6mm Black Brass Gold Square pin Through Hole Plugin,P=2.54mm Pin Headers ROHS"

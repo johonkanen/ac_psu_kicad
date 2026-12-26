@@ -104,7 +104,7 @@ sh = sheet("03_regulators.kicad_sch")
 # primary side
 ldo(sh, "U3", g(80), g(40), "5V", "GND", "VCC", ("C70", "100n"), ("C69", "100n"))
 vxo(sh, "U9", "VXO7805-500", g(84), g(68), "15V", "GND", "5V")
-vref(sh, "REF1", g(160), g(40), "VCC", "GND", "REF_1V65", ("C16", "1u"), ("C40", "1u"),
+vref(sh, "REF1", g(160), g(40), "VCC", "GND", "REF_1V65", ("C16", "4.7u"), ("C40", "1u"),
      ("R19", "0R"), ("R30", "820R"), rcap=("C109", "100n"))
 # isolated side
 ldo(sh, "U10", g(80), g(110), "5V_ISOL", "ISOGND", "3V3_ISO", ("C4", "100n"), ("C3", "100n"))

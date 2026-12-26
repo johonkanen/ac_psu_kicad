@@ -7,7 +7,7 @@ from _common import *  # noqa: F401,F403
 sh = sheet("09_primary_side_adc.kicad_sch")
 
 # C39 decoupling + the AGND/DC- note (top left in the PDF)
-_, ct, cb = vert2(sh, "C", "C39", g(20), g(30), "1u", top=2)
+_, ct, cb = vert2(sh, "C", "C39", g(20), g(30), "4.7u", top=2)
 sh.wire(ct, up(ct, 2)); power_at(sh, "VCC", up(ct, 2), "up")
 sh.wire(cb, down(cb, 2)); power_at(sh, "GND", down(cb, 2), "down")
 sh.text("AGND and DC- in the Proteus schematic are both net GND; 3V3 = VCC.", g(30), g(32))

@@ -128,6 +128,8 @@ value,R39,,8.2k,820R,v6,v6 step 27: U11 carries charge between channels; 820R + 
 value,C88,,4.7n C0G,47n,v6,v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance
 value,C89,,4.7n C0G,47n,v6,v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance
 value,C42,,10n C0G,100n,v6,v6 step 27: U11 carries charge between channels; 820R + 47n / 100n keeps the corner at a tenth of the resistance
+value,C16,,1u,4.7u,v6,"v6 step 28: VCC regulator U3 needs 2.2 uF at least, as U10 (C5)"
+value,C39,,1u,4.7u,v6,"v6 step 28: VCC regulator U3 needs 2.2 uF at least, as U10 (C5)"
 part,J21,,,ac_psu:Samtec_SHF-105-01-L-D-TH,v6,"CTRL header of the AFE leg 1 card: Samtec SHF-105-01-L-D-TH, ribbon 1:1"
 value,J21,,,CTRL AFE leg 1,v6,
 part,J31,,,ac_psu:Wuerth_REDCUBE-PressFit_7462810_M3,v6,"DC+ terminal of the AFE leg 1 card: Wuerth 7462810, M3 press-fit"

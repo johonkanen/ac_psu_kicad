@@ -1340,6 +1340,14 @@
       },
       {
         "netclass": "DOM_P",
+        "pattern": "SW_AFE_1"
+      },
+      {
+        "netclass": "DOM_I",
+        "pattern": "SW_INV_B"
+      },
+      {
+        "netclass": "DOM_P",
         "pattern": "VCC"
       },
       {

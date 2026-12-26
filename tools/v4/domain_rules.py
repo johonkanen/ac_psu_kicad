@@ -80,7 +80,8 @@ def main():
         # the board must resolve every net to its class (pattern matching is KiCad's)
         import pcbnew
         board = pcbnew.LoadBoard(bc.BOARD)
-        bad = []
+        bad = [f"{net}: in no domain, so no spacing rule covers it (tools/v4/domains.py)"
+               for net, d in dom.items() if not d and not net.startswith("unconnected-")]
         for net, d in dom.items():
             ni = board.FindNet(net)
             if ni is not None and ni.GetNetClassName() != CLASS.get(d, "Default"):
