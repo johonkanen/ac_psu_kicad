@@ -110,6 +110,10 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 26; card:
       measured 16.86 counts/V, about 2.2k below: a ratio of 1 : 300. The new board has 10k below, and 1M gives the same
       ratio. 220k with 10k would read full scale at about 220 V. Confirm the 2.2k on the built board (R in the feedback
       of U1 / U2 / U7) with a meter.
+- [ ] **Decide: two parts-list changes from the simulation** (2026-12-26, `sim/measurement/README.md`; no layout change).
+      (a) REF1 / REF2 = REF3318AIDBZR (C115877) with R19 / R32 = 0R: removes a 5-9 V shift of the AC readings.
+      (b) R18, R9, R39 = 820R, C88, C89 = 47 nF, C42 = 100 nF: cuts the multiplexer's error on ADA2 from 8-14 V to about 1 V.
+- [ ] **DAB shunt inductance:** measure on the first board, then set R73 / R74 / C92 (the filter assumes 5 nH).
 - [ ] **Stock on the order day:** `python3 fab/jlc_bom_check.py <boards>`.
 - [ ] **X2 capacitors C21 and C24:** the 6.8 uF type is 22 mm thick, the outline 20 mm; the discs C13, C19 and C23 stand
       in the way. Buy a 20 mm type for these two, or bend the discs.
