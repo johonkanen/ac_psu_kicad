@@ -8,21 +8,22 @@ Order files: `C:\dev\ac_psu_revb\half_bridge\` (card) and `C:\dev\ac_psu_revb\ba
 `C:\dev\ac_psu_revb\hb_card\` is an older copy: delete it.
 
 **Do not order from those two folders yet:** they hold the files from before the design review. The review fixes and
-the EE10 gate transformer are on `main` in both repositories since 2026-12-26: make new files from there before ordering.
+the through-hole EE10 gate transformer are on `main` in both repositories since 2026-12-28: make new files from there before ordering.
 
-State: both boards routed, all checks pass on both. Baseboard: v6 step 28; card: R5 not fitted, J4 3.0 mm, T1 on an EE10.
+State: both boards routed, all checks pass on both. Baseboard: v6 step 28; card: R5 not fitted, J4 3.0 mm, T1 on a through-hole EE10.
 
 ## 1. Half-bridge card (order 10-12 boards)
 
 ### Must be settled before the PCB order
 
 - [ ] **Wind and test-fit one gate transformer T1 before ordering the cards:** EE10 core and lying ("horizontal")
-      through-hole bobbin, its pins bent flat and soldered like an SMD part (bobbin chosen 2026-12-28; not tried yet). On a spare check:
-      - 4 + 4 pins, 2.5 to 2.6 mm apart in the row; rows 10.4 mm apart; bend the pins inwards, tips at least 6.5 mm apart;
+      bobbin, pins through the card and trimmed on the heatsink side (user 2026-12-28: bending the pins flat was tried, the
+      bobbin breaks or the pins come loose). On a spare check:
+      - 4 + 4 pins, 2.5 mm apart in the row, rows 10.4 mm apart (2.54 and 10.16 mm fit too), at most 0.8 mm thick (holes 1.0 mm);
       - with the core at most 13 mm across the pin rows, 11 mm along them and 12 mm high (this size is checked in the 3D model);
-      - the pins bend flat without coming loose and stay clear of the winding and the core;
+      - pin 8 can be cut off at the bobbin (the card has no hole for it: 1.6 mm from DC+ copper on the heatsink side);
       - no air gap in the core: 10 turns give about 85 uH (much less means a gap);
-      - 10 turns and 2 x (20 + 4) turns with tape fit. Winding table and bending: `hb_power_card/fab/ORDER.md`.
+      - 10 turns and 2 x (20 + 4) turns with tape fit. Winding table and pin numbers (new): `hb_power_card/fab/ORDER.md`.
 - [ ] **Copper build.** Ask JLC: how thick is the prepreg between layers 1-2 and 3-4 with 2 oz outer and 1 oz inner
       copper? The bus voltage stands across it where DC+, SW and DC- copper overlap (about 75 mm2 each); 0.2 mm is
       assumed. JLC's page offers these copper weights and shows 0.21 mm for JLC04161H-7628, but drawn with 1 oz outer
@@ -34,15 +35,15 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 28; card:
       ripple current between the capacitor bank and Q1 uses the same passage and is not calculated. Accept (proposed
       2026-12-23), or order 2 oz inner copper.
 - [ ] **Terminal pins on the heatsink side.** They stand 1.9 mm out, 2.55 mm from the earthed heatsink. Proposed
-      2026-12-23: cut them after pressing and cover them with the thermal pad. If that is not acceptable, the terminals
-      move to the other side (layout change).
-- [ ] **Via in pad.** 7 vias: order "filled and capped". JLC's page does not say whether it is offered on 4 layers: ask.
+      2026-12-23: cut them after pressing and cover them with the insulating pad ("Thermal pad, oversized" in section 4).
+      If that is not acceptable, the terminals move to the other side (layout change).
+- [ ] **Via in pad.** 6 vias: order "filled and capped". JLC's page does not say whether it is offered on 4 layers: ask.
 
 ### Must be settled before the assembly order
 
 - [ ] **Q1 / Q2 (IMLT65R020M2H): buy 24 for 12 cards** at DigiKey (1 111 on 2026-12-05, 52 weeks lead time).
-      Hand-soldered (user 2026-12-23): JLC has 0, and they are not in the JLC files. Ask JLC to print no paste on Q1,
-      Q2 and T1. Proposed: solder two cards first and run the double-pulse test before the rest.
+      Hand-soldered (user 2026-12-23): JLC has 0, and they are not in the JLC files. Ask JLC to print no paste on Q1
+      and Q2. Proposed: solder two cards first and run the double-pulse test before the rest.
 - [x] **Bank capacitors C7-C9, C11-C13: fitted by JLC** (user 2026-12-23). C2168251: 500 in stock, 72 needed for 12
       cards.
 - [ ] **Stock on the order day.** Order files regenerated 2026-12-23 (`fab/stock_2026-12-23.csv`); every other part JLC
@@ -207,12 +208,16 @@ Follows from the measurements:
       x -15 ... 52, y -25 ... -5 and x -10 ... 110, y 2 ... 58, IPC frame); noise baseline of the first board in
       `~/dev/tz100_ac_psu/bringup/measurements/2026-12-08_noise/`.
 - [ ] Clamp hardware for the cards: press bar, spacers, spring washers (concept only).
-- [ ] Thermal pad: at least 4 kV and 3 W/m·K, covering the whole card face.
+- [ ] **Thermal pad, oversized:** at least 4 kV and 3 W/m·K, under the whole card face and **at least 3 mm past the card's top edge and
+      outer side edges** (T1's pins 1 to 4 are 0.5 mm from the top edge). Best one piece for the three cards of a wall, with no
+      other holes than the four clamp screws of each card.
+- [ ] **T1's pins on the heatsink side:** trimmed before soldering to at most 0.7 mm, with solder at most 1.0 mm, no spikes (the gap is
+      2.55 mm; pins 5 to 7 carry the switch node). Insulation test from the pins to the heatsink before the bus is switched on.
 - [ ] Heatsink drilling: four M2.5 threaded holes per card, 24 in total (positions in section 3).
 - [ ] **Gate transformer T1, 12 to wind:** 2 lots of the AliExpress kit "EE10 Ferrite Magnetic Core + 4+4Pins Bobbin,
       Horizontal", pin pitch 2.5 mm, array pitch 10.4 mm, 15 sets a lot (9.79 EUR shown 2026-12-28). No air gap allowed (AL about
-      850 nH); the listing does not say, so ask the seller or measure (section 1). Also a thin sleeve for the wire from
-      pad 5 and lacquer for the gap between pads 5 and 6 (low side beside high side, 1.85 mm).
+      850 nH); the listing does not say, so ask the seller or measure (section 1). Also polyimide tape, for between
+      the windings and between the core and the pins.
 - [ ] Würth 7462810 press-fit terminals: 46 (36 for 12 cards, 10 for the baseboard). DigiKey had 4 071 on
       2026-12-05; JLC has 4. Pressed in by hand: a press and a flat support are needed. Samtec SHF headers:
       DigiKey.

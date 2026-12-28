@@ -64,7 +64,7 @@ H_EXTRA = {
     "Terminal_D4.0mm_Drill3.2mm": (3.0, True), "Terminal_2x1_P5.00mm_D2.0mm_Drill1.4mm": (3.0, True),
     # card
     "C_2220_5750Metric": (2.5, False), "Infineon_PG-HDSOP-16_TOLT": (2.3, False), "SOIC-8_3.9x4.9mm_P1.27mm": (1.75, False),
-    "Transformer_EE10_THT8_PinsBent": (12.0, True), "D_SOD-323": (1.1, False), "D_0603_1608Metric": (0.9, False),
+    "Transformer_EE10_THT7_P2.5mm_Row10.4mm": (12.0, True), "D_SOD-323": (1.1, False), "D_0603_1608Metric": (0.9, False),
     # control card
     "RJ45_Hanrun_HR911130A_Horizontal": (13.4, True), "PinSocket_2x19_P1.27mm_Vertical_Drill0.6": (4.3, False),
     "PinSocket_2x03_P1.27mm_Vertical": (4.3, False), "LFBGA-484_18x18mm_Layout22x22_P0.8mm": (1.5, True),
