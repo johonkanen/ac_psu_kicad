@@ -59,8 +59,9 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 28; card:
 ### Checked and fine (2026-12-05)
 
 - [x] IXDN609SIATR pinout against the datasheet (one pin diagram for the SI and SIA packages).
-- [x] Insulation gaps measured from the copper: 2.5 mm or more between the bus nets on the outer layers (one spot
-      2.17 mm, next to the gate transformer's own 1.33 mm pin gap, now 1.85 mm between T1 pads 5 and 6), 1.0 mm inside.
+- [x] Insulation gaps measured from the copper: 2.5 mm or more between the bus nets on the outer layers, 1.0 mm
+      inside. Measured again 2026-12-28 with the through-hole T1: the high side keeps 4.1 mm (side A) and 2.73 mm (side B) to every
+      other group, so the old 2.17 mm spot and the narrow pin gap at T1 are gone.
 - [x] Header hole 0.74 mm against Samtec's footprint drawing. The pin tail is 1.91 mm: only 0.3 mm shows through a
       1.6 mm board.
 - [x] Header pinout against the baseboard headers J21-J26 (2026-12-02).
