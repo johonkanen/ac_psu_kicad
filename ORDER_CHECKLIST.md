@@ -16,11 +16,12 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 28; card:
 
 ### Must be settled before the PCB order
 
-- [ ] **Wind and test-fit one gate transformer T1 before ordering the cards:** EE10 core and through-hole bobbin as in the built
-      unit, its pins bent flat and soldered like an SMD part (2026-12-26; not tried yet). On a spare bobbin check:
-      - 4 + 4 pins, 2.5 to 2.6 mm apart in the row; rows 10.16 mm apart (bend the pins inwards) or 8.0 mm (bend outwards);
-      - with the core at most 11 x 11 mm seen from above, and at most 18 mm high;
-      - the pins bend flat without coming loose; no air gap between the core halves;
+- [ ] **Wind and test-fit one gate transformer T1 before ordering the cards:** EE10 core and lying ("horizontal")
+      through-hole bobbin, its pins bent flat and soldered like an SMD part (bobbin chosen 2026-12-28; not tried yet). On a spare check:
+      - 4 + 4 pins, 2.5 to 2.6 mm apart in the row; rows 10.4 mm apart; bend the pins inwards, tips at least 6.5 mm apart;
+      - with the core at most 13 mm across the pin rows, 11 mm along them and 12 mm high (this size is checked in the 3D model);
+      - the pins bend flat without coming loose and stay clear of the winding and the core;
+      - no air gap in the core: 10 turns give about 85 uH (much less means a gap);
       - 10 turns and 2 x (20 + 4) turns with tape fit. Winding table and bending: `hb_power_card/fab/ORDER.md`.
 - [ ] **Copper build.** Ask JLC: how thick is the prepreg between layers 1-2 and 3-4 with 2 oz outer and 1 oz inner
       copper? The bus voltage stands across it where DC+, SW and DC- copper overlap (about 75 mm2 each); 0.2 mm is
@@ -208,8 +209,9 @@ Follows from the measurements:
 - [ ] Clamp hardware for the cards: press bar, spacers, spring washers (concept only).
 - [ ] Thermal pad: at least 4 kV and 3 W/m·K, covering the whole card face.
 - [ ] Heatsink drilling: four M2.5 threaded holes per card, 24 in total (positions in section 3).
-- [ ] **Gate transformer T1, 12 to wind:** about 20 EE10 core sets without air gap (PC40 or similar, AL about 850 nH) and 20
-      through-hole bobbins, the kind used in the built unit; order more only after section 1's test. Also a thin sleeve for the wire from
+- [ ] **Gate transformer T1, 12 to wind:** 2 lots of the AliExpress kit "EE10 Ferrite Magnetic Core + 4+4Pins Bobbin,
+      Horizontal", pin pitch 2.5 mm, array pitch 10.4 mm, 15 sets a lot (9.79 EUR shown 2026-12-28). No air gap allowed (AL about
+      850 nH); the listing does not say, so ask the seller or measure (section 1). Also a thin sleeve for the wire from
       pad 5 and lacquer for the gap between pads 5 and 6 (low side beside high side, 1.85 mm).
 - [ ] Würth 7462810 press-fit terminals: 46 (36 for 12 cards, 10 for the baseboard). DigiKey had 4 071 on
       2026-12-05; JLC has 4. Pressed in by hand: a press and a flat support are needed. Samtec SHF headers:
