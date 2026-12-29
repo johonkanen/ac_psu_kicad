@@ -11,6 +11,10 @@ on, and the shared git data is in `.bare/`. New one: `git -C ~/dev/ac_psu_kicad/
 `git submodule update --init` in it. Older entries name the former places: `ac_psu_kicad-fixes` is `wt_main`, `ac_psu_kicad-v6` is
 `wt_v6-baseboard`, `ac_psu_kicad-v4term` is `wt_v4-terminals`, `ac_psu_kicad-ctrliso` is `wt_ctrl-isolation`.
 
+`~/dev/hb_power_card/` is laid out the same way: `hb_power_card-fixes` is `wt_main`, the former checkout in the folder itself is `wt_dab-4kw` (the
+datasheets, papers and SPICE models that are not in git are in its `reference/`). `wt_main/hb_power_card` here borrows git objects from
+`~/dev/hb_power_card/.bare`: do not delete or move that folder.
+
 ## 2026-12-28: power card with a through-hole gate transformer (Claude Opus 5.6)
 
 Bending the EE10 bobbin's pins flat does not work (user: the bobbin breaks or the pins come loose). `hb_power_card` now has T1 through the
