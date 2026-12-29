@@ -4,7 +4,7 @@ Written 2026-12-05. What is still open before the two JLCPCB orders, most import
 settled and write the answer next to it. The full design review, with the measurements behind these items, is
 `REVIEW_CHECKLIST.md`. Order settings: `hb_power_card/fab/ORDER.md` (card) and `fab/README.md` (baseboard).
 
-Order files, made 2026-12-29 from `main` (card 009d4b7, baseboard b4abb0e), kept only in the Linux work folders (user 2026-12-29; not
+Order files, made 2026-12-29 from `main` (card 27363cb, baseboard b4abb0e), kept only in the Linux work folders (user 2026-12-29; not
 in git): `~/dev/hb_power_card-fixes/fab/out/` (card) and `~/dev/ac_psu_kicad-fixes/fab/out/` (baseboard). If a board or parts list changes,
 run `fab/make_fab.sh` in that folder again. The hand-fit list of the baseboard is `fab/hand_fit.csv`.
 
@@ -49,7 +49,8 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 28; card:
 - [ ] **Stock on the order day.** Last stock check 2026-12-23 (`fab/stock_2026-12-23.csv`); every other part JLC
       fits has at least 700 in stock. If the order is much later: new stock file, `python3 fab/bom.py`,
       `fab/make_fab.sh`.
-- [ ] **Two assembly orders**, standard and DAB (folders `standard` and `dab`). One unit needs 4 standard and 2 DAB cards.
+- [x] **One assembly order for all cards** (user 2026-12-29): the balance resistors R1 / R2 are fitted on the DAB cards too, so the split
+      capacitors are balanced before the DAB starts. Only J4 differs: the DAB transformer's lead, soldered by hand on two of the six cards.
 
 ### Check in JLC's preview when ordering
 
@@ -194,7 +195,8 @@ Follows from the measurements:
 - [ ] **From the design review, outside the boards:** an inlet fuse and a 275 VAC varistor; about 100k across the X
       capacitors; a bleeder on each DC bus (for example 100k, 3 W or more); insulating press bars (G10); an insulating
       sheet at the front panel by the DAB secondary card (its DC+ lug is about 1 mm from the panel).
-- [ ] **DAB cards stay charged** when they are pulled out: discharge the split capacitors before touching them.
+- [ ] **All cards stay charged for a while** when they are pulled out: R1 / R2 empty the bank in about 15 to 20 s (450 V to below 50 V,
+      calculated). Measure DC+ to DC- before touching a card.
 - [ ] **FPGA before power-up: the gate signals now reach the switches they are named after; on the built unit they did not.** Its
       gate cards plug in with odd and even pins exchanged (the supply pins only match that way), so there `DAB_PWM_HI_SEC` drives
       the low side Q12, G1 / G2 drive leg 2 (Q3 / Q4), G3 / G4 leg 1, Q5 / Q6 drive Q7 / Q8 and the reverse. On the new unit:
@@ -233,5 +235,7 @@ Follows from the measurements:
 - [ ] Terminal, lug and wire ratings at 20 A; relay, shunt and choke dissipation.
 - [x] U29 / U30 minimum load: about 15 mA drawn, 8.4 mA needed (10 %).
 - [ ] Aux flyback winding design; U18 temperature.
+- [ ] **First start of the DAB:** wait about 20 s after the bus has come up, so that R1 / R2 can bring the midpoint to half the bus (time
+      constant at most about 7 s). Measure J4 to DC- on both DAB cards the first time: half of DC+ to DC-, within about 10 %.
 - [ ] Power-up plan: aux supply alone, logic rails, gate signals without bus voltage, double-pulse on one card,
       low voltage, full voltage.
