@@ -1,7 +1,7 @@
 """Copper of 'victim' nets vs 'aggressor' nets: overlap area on adjacent layers (parallel-plate
 coupling) and same-layer proximity. Output: TSV lines."""
 import pcbnew, re, sys, json
-b = pcbnew.LoadBoard("/home/jari/dev/ac_psu_kicad/kicad/ac_psu.kicad_pcb")
+b = pcbnew.LoadBoard(__file__.rsplit("/reports/", 1)[0] + "/kicad/ac_psu.kicad_pcb")
 F, T = pcbnew.FromMM, pcbnew.ToMM
 LAYERS = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
 LN = {pcbnew.F_Cu: "F", pcbnew.In1_Cu: "In1", pcbnew.In2_Cu: "In2", pcbnew.B_Cu: "B"}

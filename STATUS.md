@@ -4,6 +4,13 @@
 
 Updated (v5 history): 2026-11-19 (v5 step 14: R108 3.3k; U7 / U2 not moved, see there; v5 step 13: PE6 / PE7 accepted as they are; v5 step 12: PE screw holes 3.0 mm; v5 step 11: cable ties removed, blade tabs for the DAB wires; v5 step 10: spare isolator U17 removed); 2026-11-18 (v5 step 9: aux flyback area placed; v5 step 8: aux flyback on the EEL19 with the SMD controller ICE5AR0680AG; v5 step 7: aux flyback controller ICE5AR0680BZS; v5 step 6: DC bus wire link past J11); 2026-11-17 (v5 step 5: card-area placement revision 2, routing open); 2026-11-15 (v5 steps 3–4: six layers, card area placed in three isolated domains, routing open); 2026-11-15 (BOM complete, REF3125 for REF3025); 2026-11-12 (v5 passives: JLC codes in fab/jlc_bom.csv); 2026-11-09 (v5 step 2: refdes AFE_OUT1, FILTER_IN1, FILTER_OUT1 so the GUI "Update PCB from Schematic" works); 2026-11-05 (v5 step 1: aux flyback + CTRL isolation in the schematic, board staged for the GUI layout); 2026-11-05 (v4 fix 16: pours without holes, KiCad clearances, domain DRC rules); 2026-11-01 (v4 fix 15: cable-tie anchors at 8 soldered lead pins; user confirmed IEC 61010-1 and the 5.0 / 2.5 mm spacing); 2026-10-31 (v4 fix 13/14 on branch `v4-terminals`: M4 terminals on 7 lead connections, insulation spacing P-I 5.0 mm / P,I-PE 2.5 mm; tools/v4/domain_gaps.py in check_all); 2026-10-30 (v4 fix 11/12: measurement filters from reports/noise, AMC1306M05 in the BOM); 2026-10-29: U8 → K7805-2000R3 with C93/C94, fix 10; user answers to the JLC questions recorded; v5 aux flyback planned, decisions taken except D4; board frozen, edited by tools/v4/fix_*.py)
 
+## 2026-12-29: worktrees in one folder (Claude Opus 5.6)
+
+`~/dev/ac_psu_kicad/` is no longer a checkout itself: every branch that is checked out has a worktree in it, `wt_main`, `wt_step-assembly` and so
+on, and the shared git data is in `.bare/`. New one: `git -C ~/dev/ac_psu_kicad/wt_main worktree add ../wt_<name> -b <branch>`, then
+`git submodule update --init` in it. Older entries name the former places: `ac_psu_kicad-fixes` is `wt_main`, `ac_psu_kicad-v6` is
+`wt_v6-baseboard`, `ac_psu_kicad-v4term` is `wt_v4-terminals`, `ac_psu_kicad-ctrliso` is `wt_ctrl-isolation`.
+
 ## 2026-12-28: power card with a through-hole gate transformer (Claude Opus 5.6)
 
 Bending the EE10 bobbin's pins flat does not work (user: the bobbin breaks or the pins come loose). `hb_power_card` now has T1 through the

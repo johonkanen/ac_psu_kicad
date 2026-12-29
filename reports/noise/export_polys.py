@@ -1,6 +1,6 @@
 """kipy: export copper polygons (IPC frame, mm) of nets matching a regex -> JSON {net: {layer: [[ring...]...]}}"""
 import pcbnew, re, sys, json
-b = pcbnew.LoadBoard("/home/jari/dev/ac_psu_kicad/kicad/ac_psu.kicad_pcb")
+b = pcbnew.LoadBoard(__file__.rsplit("/reports/", 1)[0] + "/kicad/ac_psu.kicad_pcb")
 F, T = pcbnew.FromMM, pcbnew.ToMM
 LAYERS = {pcbnew.F_Cu: "F", pcbnew.In1_Cu: "In1", pcbnew.In2_Cu: "In2", pcbnew.B_Cu: "B"}
 ERR = F(0.01)
