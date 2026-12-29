@@ -5,7 +5,7 @@ settled and write the answer next to it. The full design review, with the measur
 `REVIEW_CHECKLIST.md`. Order settings: `hb_power_card/fab/ORDER.md` (card) and `fab/README.md` (baseboard).
 
 Order files, made 2026-12-29 from `main` (card 27363cb, baseboard b4abb0e), kept only in the Linux work folders (user 2026-12-29; not
-in git): `~/dev/hb_power_card/wt_main/fab/out/` (card) and `~/dev/ac_psu_kicad/wt_main/fab/out/` (baseboard). If a board or parts list changes,
+in git): `~/dev/ac_psu_kicad/hb_power_card/wt_main/fab/out/` (card) and `~/dev/ac_psu_kicad/base_board/wt_main/fab/out/` (baseboard). If a board or parts list changes,
 run `fab/make_fab.sh` in that folder again. The hand-fit list of the baseboard is `fab/hand_fit.csv`.
 
 **Do not order from `C:\dev\ac_psu_revb\`:** its three folders hold files from before the design review.

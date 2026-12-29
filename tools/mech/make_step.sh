@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 OUT=build/mech
-CTRL_PCB=${CTRL_PCB:-$HOME/dev/efinix_soc_board/kicad/ti135_card.kicad_pcb}
+CTRL_PCB=${CTRL_PCB:-$HOME/dev/ac_psu_kicad/control_card/titanium_soc/wt_main/kicad/ti135_card.kicad_pcb}
 CQ_PYTHON=${CQ_PYTHON:-$HOME/.venvs/cq/bin/python}
 mkdir -p "$OUT"
 
