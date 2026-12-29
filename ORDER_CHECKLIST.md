@@ -4,11 +4,11 @@ Written 2026-12-05. What is still open before the two JLCPCB orders, most import
 settled and write the answer next to it. The full design review, with the measurements behind these items, is
 `REVIEW_CHECKLIST.md`. Order settings: `hb_power_card/fab/ORDER.md` (card) and `fab/README.md` (baseboard).
 
-Order files: `C:\dev\ac_psu_revb\half_bridge\` (card) and `C:\dev\ac_psu_revb\baseboard\`. The folder
-`C:\dev\ac_psu_revb\hb_card\` is an older copy: delete it.
+Order files, made 2026-12-29 from `main` (card 009d4b7, baseboard b4abb0e), kept only in the Linux work folders (user 2026-12-29; not
+in git): `~/dev/hb_power_card-fixes/fab/out/` (card) and `~/dev/ac_psu_kicad-fixes/fab/out/` (baseboard). If a board or parts list changes,
+run `fab/make_fab.sh` in that folder again. The hand-fit list of the baseboard is `fab/hand_fit.csv`.
 
-**Do not order from those two folders yet:** they hold the files from before the design review. The review fixes and
-the through-hole EE10 gate transformer are on `main` in both repositories since 2026-12-28: make new files from there before ordering.
+**Do not order from `C:\dev\ac_psu_revb\`:** its three folders hold files from before the design review.
 
 State: both boards routed, all checks pass on both. Baseboard: v6 step 28; card: R5 not fitted, J4 3.0 mm, T1 on a through-hole EE10.
 
@@ -46,7 +46,7 @@ State: both boards routed, all checks pass on both. Baseboard: v6 step 28; card:
       and Q2. Proposed: solder two cards first and run the double-pulse test before the rest.
 - [x] **Bank capacitors C7-C9, C11-C13: fitted by JLC** (user 2026-12-23). C2168251: 500 in stock, 72 needed for 12
       cards.
-- [ ] **Stock on the order day.** Order files regenerated 2026-12-23 (`fab/stock_2026-12-23.csv`); every other part JLC
+- [ ] **Stock on the order day.** Last stock check 2026-12-23 (`fab/stock_2026-12-23.csv`); every other part JLC
       fits has at least 700 in stock. If the order is much later: new stock file, `python3 fab/bom.py`,
       `fab/make_fab.sh`.
 - [ ] **Two assembly orders**, standard and DAB (folders `standard` and `dab`). One unit needs 4 standard and 2 DAB cards.
